@@ -1,54 +1,54 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import classNames from "classnames";
 import "./Loading.scss";
 
-export const Loading = ({ className, message }) => {
+/**
+ * Full-screen loading overlay.
+ * Dark glass panel, F1-red comet ring around the site logo, a status message
+ * and an indeterminate "racing line" progress bar.
+ *
+ * The overlay only appears if loading takes longer than `delay` ms, so fast
+ * (cached) loads don't cause a distracting flash.
+ */
+export const Loading = ({ className, message, delay = 200 }) => {
+  const [visible, setVisible] = useState(delay <= 0);
+
+  useEffect(() => {
+    if (delay <= 0) return undefined;
+    const timer = setTimeout(() => setVisible(true), delay);
+    return () => clearTimeout(timer);
+  }, [delay]);
+
+  if (!visible) return null;
+
+  const label = message || "Loading data";
+
   return (
-    <div className={classNames("loading-screen-overlay", className)}>
-      <div className="f1-dash-container">
-        <div className="shift-lights">
-          <div className="led green"></div>
-          <div className="led green"></div>
-          <div className="led red"></div>
-          <div className="led red"></div>
-          <div className="led red"></div>
-          <div className="led blue"></div>
-          <div className="led blue"></div>
+    <div
+      className={classNames("loading-screen-overlay", className)}
+      role="status"
+      aria-live="polite"
+      aria-busy="true"
+    >
+      <div className="f1-loader">
+        <div className="f1-loader__ring" aria-hidden="true">
+          <span className="f1-loader__track" />
+          <span className="f1-loader__comet" />
+          <span className="f1-loader__core">
+            <img src="/logos/header.png" alt="" draggable="false" />
+          </span>
         </div>
 
-        <div className="main-display">
-          <div className="side-metrics">
-            <div className="metric">
-              <span>ERS</span>
-              <div className="bar-fill ers-bar"></div>
-            </div>
-            <div className="metric">
-              <span>FUEL</span>
-              <div className="bar-fill fuel-bar"></div>
-            </div>
-          </div>
-
-          <div className="center-gear">
-            <div className="gear-box"></div>
-            <div className="dash-title">
-              {message ? message.toUpperCase() : "F1-TELEMETRY"}
-            </div>
-          </div>
-
-          <div className="side-metrics">
-            <div className="metric">
-              <span>LAP</span>
-              <strong>24</strong>
-            </div>
-            <div className="metric">
-              <span>INT</span>
-              <strong>+1.2</strong>
-            </div>
-          </div>
+        <div className="f1-loader__text">
+          <span className="f1-loader__eyebrow">
+            <span className="f1-loader__live-dot" />
+            F1 Telemetry
+          </span>
+          <p className="f1-loader__message">{label}</p>
         </div>
 
-        <div className="data-stream">
-          <span className="stream-text">DOWNLOADING DATA PACKETS...</span>
+        <div className="f1-loader__bar" aria-hidden="true">
+          <span />
         </div>
       </div>
     </div>
