@@ -13,7 +13,7 @@ const teamPrincipals = {
     year: "2026 – Present",
   },
   audi: {
-    name: "Mattia Binotto / Allan McNish",
+    name: "Mattia Binotto",
     nat: "Italian",
     year: "2026 – Present",
   },
@@ -201,283 +201,284 @@ export const TeamCards = ({ selectedYear }) => {
               </div>
             ))
           : teamsData.map((team, idx) => {
-          const principal = teamPrincipals[team.name];
-          const activeThemeColor = team.color;
-          const constructorTitlesCount = team?.constructorTitles?.length || 0;
-          const driversChampionshipsCount =
-            team?.driversChampionships?.length || 0;
+              const principal = teamPrincipals[team.name];
+              const activeThemeColor = team.color;
+              const constructorTitlesCount =
+                team?.constructorTitles?.length || 0;
+              const driversChampionshipsCount =
+                team?.driversChampionships?.length || 0;
 
-          return (
-            <div key={team.name} className="flex flex-col gap-20">
-              <div className="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-12 border-b border-neutral-800 pb-12">
-                <div className="flex items-center gap-16">
-                  {/* Team Logo (using car image as fallback F1 logo styling) */}
-                  <img
-                    src={`/images/${year}/cars/${team.name}.png`}
-                    alt={`${team.name} Logo`}
-                    className="h-[60px] object-contain"
-                    onError={(e) => {
-                      // fallback logic or simply hide if missing
-                      e.target.style.display = "none";
-                    }}
-                  />
-                  <div className="flex flex-col">
-                    <h2
-                      className="text-3xl font-display uppercase tracking-widest text-white m-0"
-                      style={{ color: activeThemeColor }}
-                    >
-                      {team.name === "rb"
-                        ? "Racing Bulls"
-                        : team.name.replace(/_/g, " ")}
-                    </h2>
-                    <div className="flex items-center gap-2 mt-1">
-                      {team.teamExistedSince && (
-                        <span className="text-[10px] uppercase tracking-widest opacity-60">
-                          {team.teamExistedSince} – Present
-                        </span>
-                      )}
-                      {team.baseNationality &&
-                        nationalityToFlag(team.baseNationality) && (
-                          <img
-                            src={nationalityToFlag(team.baseNationality)}
-                            alt={`${team.baseNationality} flag`}
-                            className="w-14 h-9 object-cover rounded-[4px] opacity-80"
-                          />
+              return (
+                <div key={team.name} className="flex flex-col gap-20">
+                  <div className="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-12 border-b border-neutral-800 pb-12">
+                    <div className="flex items-center gap-16">
+                      {/* Team Logo (using car image as fallback F1 logo styling) */}
+                      <img
+                        src={`/images/${year}/cars/${team.name}.png`}
+                        alt={`${team.name} Logo`}
+                        className="h-[60px] object-contain"
+                        onError={(e) => {
+                          // fallback logic or simply hide if missing
+                          e.target.style.display = "none";
+                        }}
+                      />
+                      <div className="flex flex-col">
+                        <h2
+                          className="text-3xl font-display uppercase tracking-widest text-white m-0"
+                          style={{ color: activeThemeColor }}
+                        >
+                          {team.name === "rb"
+                            ? "Racing Bulls"
+                            : team.name.replace(/_/g, " ")}
+                        </h2>
+                        <div className="flex items-center gap-2 mt-1">
+                          {team.teamExistedSince && (
+                            <span className="text-[10px] uppercase tracking-widest opacity-60">
+                              {team.teamExistedSince} – Present
+                            </span>
+                          )}
+                          {team.baseNationality &&
+                            nationalityToFlag(team.baseNationality) && (
+                              <img
+                                src={nationalityToFlag(team.baseNationality)}
+                                alt={`${team.baseNationality} flag`}
+                                className="w-14 h-9 object-cover rounded-[4px] opacity-80"
+                              />
+                            )}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap sm:flex-nowrap gap-12 w-full sm:w-auto mt-16 sm:mt-0 text-left sm:text-right">
+                      {/* Constructor Titles Card */}
+                      <div className="flex-1 sm:flex-none relative overflow-hidden rounded-xl border border-white/5 p-12 min-w-[140px] bg-gradient-to-br from-[#1a1a1f] to-[#0f0f13] shadow-lg">
+                        <div
+                          className="absolute inset-0 opacity-15 pointer-events-none transition-opacity duration-300"
+                          style={{
+                            background: `radial-gradient(circle at top right, ${activeThemeColor}, transparent 80%)`,
+                          }}
+                        />
+                        <div
+                          className="absolute top-0 left-0 w-full h-[3px]"
+                          style={{
+                            backgroundColor: activeThemeColor,
+                            opacity: 0.6,
+                          }}
+                        />
+                        <div className="relative z-10 text-[10px] sm:text-[11px] font-bold uppercase font-display leading-[1.1] opacity-60">
+                          Constructor
+                          <br />
+                          Titles
+                        </div>
+                        <div
+                          className="relative z-10 font-display font-bold leading-[1] text-[32px] sm:text-[42px] mt-8"
+                          style={{ color: activeThemeColor }}
+                        >
+                          {constructorTitlesCount}
+                        </div>
+                        {constructorTitlesCount > 0 && (
+                          <div className="relative z-10 flex flex-wrap justify-start sm:justify-end gap-x-2 gap-y-1 mt-6 max-w-[140px] sm:ml-auto">
+                            {team.constructorTitles.map((year) => (
+                              <span
+                                key={year}
+                                className="text-[9px] font-mono opacity-50 leading-none"
+                              >
+                                {year}
+                              </span>
+                            ))}
+                          </div>
                         )}
+                      </div>
+
+                      {/* Drivers' Championships Card */}
+                      <div className="flex-1 sm:flex-none relative overflow-hidden rounded-xl border border-white/5 p-12 min-w-[140px] bg-gradient-to-br from-[#1a1a1f] to-[#0f0f13] shadow-lg">
+                        <div
+                          className="absolute inset-0 opacity-15 pointer-events-none transition-opacity duration-300"
+                          style={{
+                            background: `radial-gradient(circle at top right, ${activeThemeColor}, transparent 80%)`,
+                          }}
+                        />
+                        <div
+                          className="absolute top-0 left-0 w-full h-[3px]"
+                          style={{
+                            backgroundColor: activeThemeColor,
+                            opacity: 0.6,
+                          }}
+                        />
+                        <div className="relative z-10 text-[10px] sm:text-[11px] font-bold uppercase font-display leading-[1.1] opacity-60">
+                          Drivers'
+                          <br />
+                          Championships
+                        </div>
+                        <div
+                          className="relative z-10 font-display font-bold leading-[1] text-[32px] sm:text-[42px] mt-8"
+                          style={{ color: activeThemeColor }}
+                        >
+                          {driversChampionshipsCount}
+                        </div>
+                        {driversChampionshipsCount > 0 && (
+                          <div className="relative z-10 flex flex-wrap justify-start sm:justify-end gap-x-2 gap-y-1 mt-6 max-w-[140px] sm:ml-auto">
+                            {team.driversChampionships.map((year) => (
+                              <span
+                                key={year}
+                                className="text-[9px] font-mono opacity-50 leading-none"
+                              >
+                                {year}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <div className="flex flex-wrap sm:flex-nowrap gap-12 w-full sm:w-auto mt-16 sm:mt-0 text-left sm:text-right">
-                  {/* Constructor Titles Card */}
-                  <div className="flex-1 sm:flex-none relative overflow-hidden rounded-xl border border-white/5 p-12 min-w-[140px] bg-gradient-to-br from-[#1a1a1f] to-[#0f0f13] shadow-lg">
-                    <div
-                      className="absolute inset-0 opacity-15 pointer-events-none transition-opacity duration-300"
-                      style={{
-                        background: `radial-gradient(circle at top right, ${activeThemeColor}, transparent 80%)`,
-                      }}
-                    />
-                    <div
-                      className="absolute top-0 left-0 w-full h-[3px]"
-                      style={{
-                        backgroundColor: activeThemeColor,
-                        opacity: 0.6,
-                      }}
-                    />
-                    <div className="relative z-10 text-[10px] sm:text-[11px] font-bold uppercase font-display leading-[1.1] opacity-60">
-                      Constructor
-                      <br />
-                      Titles
-                    </div>
-                    <div
-                      className="relative z-10 font-display font-bold leading-[1] text-[32px] sm:text-[42px] mt-8"
-                      style={{ color: activeThemeColor }}
-                    >
-                      {constructorTitlesCount}
-                    </div>
-                    {constructorTitlesCount > 0 && (
-                      <div className="relative z-10 flex flex-wrap justify-start sm:justify-end gap-x-2 gap-y-1 mt-6 max-w-[140px] sm:ml-auto">
-                        {team.constructorTitles.map((year) => (
-                          <span
-                            key={year}
-                            className="text-[9px] font-mono opacity-50 leading-none"
-                          >
-                            {year}
-                          </span>
-                        ))}
+                  <div className="flex flex-row flex-wrap justify-center sm:justify-start gap-16 w-full">
+                    {/* Driver 1 */}
+                    {team.drivers[0] && (
+                      <div className="w-full md:w-[calc(33%-12px)] max-w-[400px]">
+                        <TeamDriverCard
+                          year={year}
+                          code={team.drivers[0].code}
+                          number={team.drivers[0].number}
+                          firstName={team.drivers[0].firstName}
+                          lastName={team.drivers[0].lastName}
+                          nationality={team.drivers[0].nationality}
+                          points={team.drivers[0].points}
+                          position={team.drivers[0].position}
+                          wins={team.drivers[0].wins}
+                          teamLabel={team.name.replace(/_/g, " ")}
+                          color={activeThemeColor}
+                          index={idx * 3}
+                        />
                       </div>
                     )}
-                  </div>
 
-                  {/* Drivers' Championships Card */}
-                  <div className="flex-1 sm:flex-none relative overflow-hidden rounded-xl border border-white/5 p-12 min-w-[140px] bg-gradient-to-br from-[#1a1a1f] to-[#0f0f13] shadow-lg">
-                    <div
-                      className="absolute inset-0 opacity-15 pointer-events-none transition-opacity duration-300"
-                      style={{
-                        background: `radial-gradient(circle at top right, ${activeThemeColor}, transparent 80%)`,
-                      }}
-                    />
-                    <div
-                      className="absolute top-0 left-0 w-full h-[3px]"
-                      style={{
-                        backgroundColor: activeThemeColor,
-                        opacity: 0.6,
-                      }}
-                    />
-                    <div className="relative z-10 text-[10px] sm:text-[11px] font-bold uppercase font-display leading-[1.1] opacity-60">
-                      Drivers'
-                      <br />
-                      Championships
-                    </div>
-                    <div
-                      className="relative z-10 font-display font-bold leading-[1] text-[32px] sm:text-[42px] mt-8"
-                      style={{ color: activeThemeColor }}
-                    >
-                      {driversChampionshipsCount}
-                    </div>
-                    {driversChampionshipsCount > 0 && (
-                      <div className="relative z-10 flex flex-wrap justify-start sm:justify-end gap-x-2 gap-y-1 mt-6 max-w-[140px] sm:ml-auto">
-                        {team.driversChampionships.map((year) => (
-                          <span
-                            key={year}
-                            className="text-[9px] font-mono opacity-50 leading-none"
-                          >
-                            {year}
-                          </span>
-                        ))}
+                    {/* Driver 2 */}
+                    {team.drivers[1] && (
+                      <div className="w-full md:w-[calc(33%-12px)] max-w-[400px]">
+                        <TeamDriverCard
+                          year={year}
+                          code={team.drivers[1].code}
+                          number={team.drivers[1].number}
+                          firstName={team.drivers[1].firstName}
+                          lastName={team.drivers[1].lastName}
+                          nationality={team.drivers[1].nationality}
+                          points={team.drivers[1].points}
+                          position={team.drivers[1].position}
+                          wins={team.drivers[1].wins}
+                          teamLabel={team.name.replace(/_/g, " ")}
+                          color={activeThemeColor}
+                          index={idx * 3 + 1}
+                        />
                       </div>
                     )}
+
+                    {/* Team Principal Card */}
+                    <div className="w-full md:w-[calc(33%-12px)] max-w-[400px]">
+                      <TeamDriverCard
+                        year={year}
+                        code={"TP"}
+                        number={""}
+                        firstName={
+                          principal?.name.includes("/")
+                            ? principal.name.split("/")[0].trim()
+                            : principal?.name.split(" ")[0]
+                        }
+                        lastName={
+                          principal?.name.includes("/")
+                            ? `/ ${principal.name.split("/")[1].trim()}`
+                            : principal?.name.split(" ").slice(1).join(" ")
+                        }
+                        nationality={principal?.nat}
+                        points={team.constructorPoints || "0"}
+                        position={"TP"}
+                        wins={"-"}
+                        teamLabel={
+                          team.name === "rb"
+                            ? "Racing Bulls"
+                            : team.name.replace(/_/g, " ")
+                        }
+                        color={activeThemeColor}
+                        index={idx * 3 + 2}
+                        isPrincipal={true}
+                        teamId={team.name}
+                        roleYear={principal?.year}
+                        powerUnit={powerUnits[team.name]}
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
-
-              <div className="flex flex-row flex-wrap justify-center sm:justify-start gap-16 w-full">
-                {/* Driver 1 */}
-                {team.drivers[0] && (
-                  <div className="w-full md:w-[calc(33%-12px)] max-w-[400px]">
-                    <TeamDriverCard
-                      year={year}
-                      code={team.drivers[0].code}
-                      number={team.drivers[0].number}
-                      firstName={team.drivers[0].firstName}
-                      lastName={team.drivers[0].lastName}
-                      nationality={team.drivers[0].nationality}
-                      points={team.drivers[0].points}
-                      position={team.drivers[0].position}
-                      wins={team.drivers[0].wins}
-                      teamLabel={team.name.replace(/_/g, " ")}
-                      color={activeThemeColor}
-                      index={idx * 3}
-                    />
-                  </div>
-                )}
-
-                {/* Driver 2 */}
-                {team.drivers[1] && (
-                  <div className="w-full md:w-[calc(33%-12px)] max-w-[400px]">
-                    <TeamDriverCard
-                      year={year}
-                      code={team.drivers[1].code}
-                      number={team.drivers[1].number}
-                      firstName={team.drivers[1].firstName}
-                      lastName={team.drivers[1].lastName}
-                      nationality={team.drivers[1].nationality}
-                      points={team.drivers[1].points}
-                      position={team.drivers[1].position}
-                      wins={team.drivers[1].wins}
-                      teamLabel={team.name.replace(/_/g, " ")}
-                      color={activeThemeColor}
-                      index={idx * 3 + 1}
-                    />
-                  </div>
-                )}
-
-                {/* Team Principal Card */}
-                <div className="w-full md:w-[calc(33%-12px)] max-w-[400px]">
-                  <TeamDriverCard
-                    year={year}
-                    code={"TP"}
-                    number={""}
-                    firstName={
-                      principal?.name.includes("/")
-                        ? principal.name.split("/")[0].trim()
-                        : principal?.name.split(" ")[0]
-                    }
-                    lastName={
-                      principal?.name.includes("/")
-                        ? `/ ${principal.name.split("/")[1].trim()}`
-                        : principal?.name.split(" ").slice(1).join(" ")
-                    }
-                    nationality={principal?.nat}
-                    points={team.constructorPoints || "0"}
-                    position={"TP"}
-                    wins={"-"}
-                    teamLabel={
-                      team.name === "rb"
-                        ? "Racing Bulls"
-                        : team.name.replace(/_/g, " ")
-                    }
-                    color={activeThemeColor}
-                    index={idx * 3 + 2}
-                    isPrincipal={true}
-                    teamId={team.name}
-                    roleYear={principal?.year}
-                    powerUnit={powerUnits[team.name]}
-                  />
-                </div>
-              </div>
-            </div>
-          );
-        })}
+              );
+            })}
       </div>
 
       {/* 2026 Pirelli Tyre Compounds Section */}
       {teamsData.length > 0 && (
-      <div className="w-full px-16 mt-64 flex flex-col items-center">
-        <article
-          className="team-driver-card w-full max-w-[900px] px-24 py-24 flex flex-col items-center gap-16"
-          style={{
-            "--team": "#FFD100",
-            "--team-dark": "#5C4B00",
-            aspectRatio: "auto",
-          }}
-          onPointerMove={(event) => {
-            if (event.pointerType === "touch") return;
-            const card = event.currentTarget;
-            const rect = card.getBoundingClientRect();
-            const px = (event.clientX - rect.left) / rect.width;
-            const py = (event.clientY - rect.top) / rect.height;
-            card.style.setProperty("--ry", `${(px - 0.5) * 6}deg`);
-            card.style.setProperty("--rx", `${(0.5 - py) * 6}deg`);
-            card.style.setProperty("--mx", `${px * 100}%`);
-            card.style.setProperty("--my", `${py * 100}%`);
-          }}
-          onPointerLeave={(event) => {
-            const card = event.currentTarget;
-            card.style.setProperty("--ry", "0deg");
-            card.style.setProperty("--rx", "0deg");
-          }}
-        >
-          {/* Driver-card background layers (carbon weave, Pirelli yellow livery stripes, tech grid) */}
-          <div className="team-driver-card__livery" aria-hidden="true" />
-          <div className="team-driver-card__grid" aria-hidden="true" />
-          <div
-            className="absolute inset-0 z-[2] bg-gradient-to-t from-[#08080a]/90 via-[#08080a]/55 to-transparent pointer-events-none"
-            aria-hidden="true"
-          />
+        <div className="w-full px-16 mt-64 flex flex-col items-center">
+          <article
+            className="team-driver-card w-full max-w-[900px] px-24 py-24 flex flex-col items-center gap-16"
+            style={{
+              "--team": "#FFD100",
+              "--team-dark": "#5C4B00",
+              aspectRatio: "auto",
+            }}
+            onPointerMove={(event) => {
+              if (event.pointerType === "touch") return;
+              const card = event.currentTarget;
+              const rect = card.getBoundingClientRect();
+              const px = (event.clientX - rect.left) / rect.width;
+              const py = (event.clientY - rect.top) / rect.height;
+              card.style.setProperty("--ry", `${(px - 0.5) * 6}deg`);
+              card.style.setProperty("--rx", `${(0.5 - py) * 6}deg`);
+              card.style.setProperty("--mx", `${px * 100}%`);
+              card.style.setProperty("--my", `${py * 100}%`);
+            }}
+            onPointerLeave={(event) => {
+              const card = event.currentTarget;
+              card.style.setProperty("--ry", "0deg");
+              card.style.setProperty("--rx", "0deg");
+            }}
+          >
+            {/* Driver-card background layers (carbon weave, Pirelli yellow livery stripes, tech grid) */}
+            <div className="team-driver-card__livery" aria-hidden="true" />
+            <div className="team-driver-card__grid" aria-hidden="true" />
+            <div
+              className="absolute inset-0 z-[2] bg-gradient-to-t from-[#08080a]/90 via-[#08080a]/55 to-transparent pointer-events-none"
+              aria-hidden="true"
+            />
 
-          {/* Top badges matching driver card style */}
-          <div className="team-driver-card__top-left">
-            <span
-              className="team-driver-card__car-number"
-              style={{ color: "#0a0a0c", fontWeight: 700 }}
-            >
-              PIRELLI
+            {/* Top badges matching driver card style */}
+            <div className="team-driver-card__top-left">
+              <span
+                className="team-driver-card__car-number"
+                style={{ color: "#0a0a0c", fontWeight: 700 }}
+              >
+                PIRELLI
+              </span>
+            </div>
+            <div className="team-driver-card__top">
+              <span
+                className="team-driver-card__code"
+                style={{ color: "#0a0a0c", fontWeight: 700 }}
+              >
+                2026
+              </span>
+            </div>
+
+            {/* Header & Tyres Image */}
+            <span className="relative z-10 text-14 sm:text-18 font-display uppercase tracking-sm gradient-text-light text-center mt-8">
+              2026 Pirelli Tyre Compounds
             </span>
-          </div>
-          <div className="team-driver-card__top">
-            <span
-              className="team-driver-card__code"
-              style={{ color: "#0a0a0c", fontWeight: 700 }}
-            >
-              2026
-            </span>
-          </div>
+            <img
+              src="/images/f1_tyres_2026.png"
+              alt="2026 F1 Pirelli Tyre Compounds"
+              loading="lazy"
+              className="relative z-10 w-full max-w-[760px] h-auto object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.85)] transition-transform duration-500 hover:scale-[1.02]"
+            />
 
-          {/* Header & Tyres Image */}
-          <span className="relative z-10 text-14 sm:text-18 font-display uppercase tracking-sm gradient-text-light text-center mt-8">
-            2026 Pirelli Tyre Compounds
-          </span>
-          <img
-            src="/images/f1_tyres_2026.png"
-            alt="2026 F1 Pirelli Tyre Compounds"
-            loading="lazy"
-            className="relative z-10 w-full max-w-[760px] h-auto object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.85)] transition-transform duration-500 hover:scale-[1.02]"
-          />
-
-          <div className="team-driver-card__sheen" aria-hidden="true" />
-        </article>
-      </div>
+            <div className="team-driver-card__sheen" aria-hidden="true" />
+          </article>
+        </div>
       )}
     </div>
   );
