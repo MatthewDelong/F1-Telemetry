@@ -22,22 +22,17 @@ export function DriverStandingsF1a({ selectedYear, championshipLevel }) {
     let isCancelled = false;
     const fetchData = async () => {
       setIsLoading(true);
-      const hasOfficial = ["2024", "2025", "2026"].includes(
-        selectedYear.toString(),
-      );
-      const suffix =
-        selectedYear.toString() === "2026" ? "" : `_${selectedYear}`;
+      const yearStr = selectedYear.toString();
 
       const fetchOfficial = async () => {
-        if (!hasOfficial) return null;
         try {
           let offRes = await fetch(
-            `${getSeriesBaseUrl(championshipLevel)}official_driver_standings${suffix}.json`,
+            `${getSeriesBaseUrl(championshipLevel)}${yearStr}/official_driver_standings.json`,
             { cache: "no-cache" },
           );
           if (!offRes.ok) {
             offRes = await fetch(
-              `https://raw.githubusercontent.com/MatthewDelong/F1-Telemetry/main/src/config/${championshipLevel.toLowerCase()}/official_driver_standings${suffix}.json`,
+              `https://raw.githubusercontent.com/MatthewDelong/F1-Telemetry/main/src/config/${championshipLevel.toLowerCase()}/${yearStr}/official_driver_standings.json`,
               { cache: "no-cache" },
             );
           }

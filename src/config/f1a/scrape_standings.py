@@ -3,23 +3,31 @@ from bs4 import BeautifulSoup
 import json
 import re
 import os
+import sys
+import datetime
 
 def parse_standings(url):
     html = requests.get(url).text
     soup = BeautifulSoup(html, 'html.parser')
     standings = []
+    season = None
     
     # Check for NEXT_DATA
     m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', html, re.S)
     if m:
         try:
             data = json.loads(m.group(1))
-            st = data.get('props', {}).get('pageProps', {}).get('pageData', {}).get('Standings', [])
+            page_data = data.get('props', {}).get('pageProps', {}).get('pageData', {})
+            season_raw = str(page_data.get('SeasonName') or page_data.get('Season') or '')
+            ym = re.search(r'\b(20\d{2})\b', season_raw)
+            if ym:
+                season = ym.group(1)
+            st = page_data.get('Standings', [])
             for item in st:
                 name = item.get('FullName') or item.get('DisplayName') or item.get('TeamName') or str(item.get('Position'))
                 pts = item.get('TotalPoints', 0)
                 standings.append({"name": name, "points": pts})
-            return standings
+            return standings, season
         except:
             pass
 
@@ -47,21 +55,25 @@ def parse_standings(url):
             except:
                 pass
                 
-    return standings
+    return standings, season
 
 def main():
     driver_url = 'https://www.f1academy.com/Racing-Series/Standings/Driver'
     team_url = 'https://www.f1academy.com/Racing-Series/Standings/Team'
     
-    drivers = parse_standings(driver_url)
-    teams = parse_standings(team_url)
+    drivers, d_season = parse_standings(driver_url)
+    teams, t_season = parse_standings(team_url)
     
-    print(f"Scraped {len(drivers)} F1A drivers and {len(teams)} F1A teams.")
+    season = sys.argv[1] if len(sys.argv) > 1 else (d_season or t_season or str(datetime.date.today().year))
+    out_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), season)
+    os.makedirs(out_dir, exist_ok=True)
     
-    with open('official_driver_standings.json', 'w', encoding='utf-8') as f:
+    print(f"Scraped {len(drivers)} F1A drivers and {len(teams)} F1A teams for {season}.")
+    
+    with open(os.path.join(out_dir, 'official_driver_standings.json'), 'w', encoding='utf-8') as f:
         json.dump(drivers, f, indent=2, ensure_ascii=False)
         
-    with open('official_team_standings.json', 'w', encoding='utf-8') as f:
+    with open(os.path.join(out_dir, 'official_team_standings.json'), 'w', encoding='utf-8') as f:
         json.dump(teams, f, indent=2, ensure_ascii=False)
 
 if __name__ == '__main__':

@@ -15,24 +15,17 @@ export function ConstructorStandingsF2({ selectedYear, championshipLevel }) {
   useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true);
-      const hasOfficial =
-        selectedYear.toString() === "2026" ||
-        selectedYear.toString() === "2025";
-      const fileName =
-        selectedYear.toString() === "2026"
-          ? "official_team_standings.json"
-          : `official_team_standings_${selectedYear}.json`;
+      const yearStr = selectedYear.toString();
 
       const fetchOfficial = async () => {
-        if (!hasOfficial) return null;
         try {
           let offRes = await fetch(
-            `${getSeriesBaseUrl(championshipLevel)}${fileName}`,
+            `${getSeriesBaseUrl(championshipLevel)}${yearStr}/official_team_standings.json`,
             { cache: "no-cache" },
           );
           if (!offRes.ok) {
             offRes = await fetch(
-              `https://raw.githubusercontent.com/MatthewDelong/F1-Telemetry/main/src/config/${championshipLevel.toLowerCase()}/${fileName}`,
+              `https://raw.githubusercontent.com/MatthewDelong/F1-Telemetry/main/src/config/${championshipLevel.toLowerCase()}/${yearStr}/official_team_standings.json`,
               { cache: "no-cache" },
             );
           }
