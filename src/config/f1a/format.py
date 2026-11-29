@@ -1,9 +1,7 @@
+import glob
 import json
-
-PATH = '2026/results.json'
-
-with open(PATH, 'r', encoding='utf-8') as f:
-    data = json.load(f)
+import os
+import sys
 
 
 def q(value):
@@ -30,34 +28,61 @@ def race_sort_key(key):
     return int(digits) if digits else 999
 
 
-output_lines = ['[']
-for idx, season_data in enumerate(data):
-    c_name = season_data['Circuit']['circuitName']
-    c_name_str = c_name.get('CircuitName', '') if isinstance(c_name, dict) else str(c_name)
+def format_file(path):
+    with open(path, 'r', encoding='utf-8') as f:
+        data = json.load(f)
 
-    lines = []
-    lines.append('    {')
-    lines.append('        "season": ' + q(season_data['season']) + ',')
-    lines.append('        "round": ' + q(season_data['round']) + ',')
-    lines.append('        "raceName": ' + q(season_data['raceName']) + ',')
-    lines.append('        "Circuit": {')
-    lines.append('            "circuitId": ' + q(season_data['Circuit']['circuitId']) + ',')
-    lines.append('            "circuitName": ' + q(c_name_str))
-    lines.append('        },')
-    lines.append('        "Results": {')
+    if not isinstance(data, list) or not data:
+        return
 
-    # Keep EVERY race that exists (race0, race1, race2, race3, ...)
-    race_keys = sorted(season_data['Results'].keys(), key=race_sort_key)
-    for n, key in enumerate(race_keys):
-        comma = ',' if n < len(race_keys) - 1 else ''
-        lines.append('            ' + q(key) + ': ' + format_race_results(season_data['Results'][key]) + comma)
+    output_lines = ['[']
+    for idx, season_data in enumerate(data):
+        c_name = season_data['Circuit']['circuitName']
+        c_name_str = c_name.get('CircuitName', '') if isinstance(c_name, dict) else str(c_name)
 
-    lines.append('        }')
-    lines.append('    },' if idx < len(data) - 1 else '    }')
-    output_lines.extend(lines)
-output_lines.append(']')
+        lines = []
+        lines.append('    {')
+        lines.append('        "season": ' + q(season_data['season']) + ',')
+        lines.append('        "round": ' + q(season_data['round']) + ',')
+        lines.append('        "raceName": ' + q(season_data['raceName']) + ',')
+        lines.append('        "Circuit": {')
+        lines.append('            "circuitId": ' + q(season_data['Circuit']['circuitId']) + ',')
+        lines.append('            "circuitName": ' + q(c_name_str))
+        lines.append('        },')
+        lines.append('        "Results": {')
 
-with open(PATH, 'w', encoding='utf-8') as f:
-    f.write('\n'.join(output_lines) + '\n')
+        # Keep EVERY race that exists (race0, race1, race2, race3, ...)
+        race_keys = sorted(season_data['Results'].keys(), key=race_sort_key)
+        for n, key in enumerate(race_keys):
+            comma = ',' if n < len(race_keys) - 1 else ''
+            lines.append('            ' + q(key) + ': ' + format_race_results(season_data['Results'][key]) + comma)
 
-print("Formatted results.json horizontally")
+        lines.append('        }')
+        lines.append('    },' if idx < len(data) - 1 else '    }')
+        output_lines.extend(lines)
+    output_lines.append(']')
+
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(output_lines) + '\n')
+
+    print(f"Formatted {path} horizontally")
+
+
+def main():
+    if len(sys.argv) > 1:
+        targets = [sys.argv[1]]
+    else:
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        targets = sorted(glob.glob(os.path.join(base_dir, '*', 'results.json')))
+        if not targets and os.path.exists('results.json'):
+            targets = ['results.json']
+
+    if not targets:
+        raise FileNotFoundError("No results.json file found to format")
+
+    for target in targets:
+        format_file(target)
+
+
+if __name__ == '__main__':
+    main()
