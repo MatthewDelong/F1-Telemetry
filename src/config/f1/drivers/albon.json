@@ -2,16 +2,16 @@
     "driverId": "albon",
     "driverCode": "ALB",
     "driverNumber": "23",
-    "lastUpdate": "2026-11-23T21:26:54.992155",
+    "lastUpdate": "2026-11-29T22:30:50.338108",
     "totalWins": 0,
     "totalPodiums": 1,
     "totalPoles": 0,
     "totalDNFs": 40,
     "totalRaces": 144,
     "winRate": 0.0,
-    "podiumRate": 0.006711409395973154,
+    "podiumRate": 0.006666666666666667,
     "poleRate": 0.0,
-    "dnfRate": 0.2684563758389262,
+    "dnfRate": 0.26666666666666666,
     "seasonWins": {
         "2019": 0,
         "2020": 0,
@@ -286,7 +286,8 @@
             "United States Grand Prix": "1:41.132",
             "Mexico Grand Prix": "1:21.114",
             "Brazil Grand Prix": "1:14.464",
-            "Las Vegas Grand Prix": -1
+            "Las Vegas Grand Prix": -1,
+            "Qatar Grand Prix": "1:28.498"
         }
     },
     "finalStandings": {
@@ -806,6 +807,9 @@
                 },
                 "Las Vegas Grand Prix": {
                     "points": 5
+                },
+                "Qatar Grand Prix": {
+                    "points": 5
                 }
             }
         }
@@ -986,7 +990,8 @@
                 "United States Grand Prix": "17",
                 "Mexico Grand Prix": "11",
                 "Brazil Grand Prix": "15",
-                "Las Vegas Grand Prix": "22"
+                "Las Vegas Grand Prix": "22",
+                "Qatar Grand Prix": "17"
             }
         }
     },
@@ -1165,7 +1170,8 @@
                 "United States Grand Prix": "17",
                 "Mexico Grand Prix": "16",
                 "Brazil Grand Prix": "9",
-                "Las Vegas Grand Prix": "14"
+                "Las Vegas Grand Prix": "14",
+                "Qatar Grand Prix": "17"
             }
         }
     },
@@ -1330,7 +1336,8 @@
             "United States Grand Prix": 0,
             "Mexico Grand Prix": 5,
             "Brazil Grand Prix": -6,
-            "Las Vegas Grand Prix": -8
+            "Las Vegas Grand Prix": -8,
+            "Qatar Grand Prix": 0
         }
     },
     "driverQualifyingTimes": {
@@ -2100,6 +2107,11 @@
                     "1:35.856",
                     "1:36.125",
                     "N/A"
+                ],
+                "Qatar Grand Prix": [
+                    "",
+                    "N/A",
+                    "N/A"
                 ]
             }
         }
@@ -2111,7 +2123,7 @@
         "2023": 12.409090909090908,
         "2024": 14.541666666666666,
         "2025": 11.041666666666666,
-        "2026": 16.857142857142858
+        "2026": 16.863636363636363
     },
     "avgQualiPositions": {
         "2019": 10.55,
@@ -2120,7 +2132,7 @@
         "2023": 12.409090909090908,
         "2024": 12.583333333333334,
         "2025": 12.916666666666666,
-        "2026": 16.095238095238095
+        "2026": 16.136363636363637
     },
     "rates": {
         "wins": {

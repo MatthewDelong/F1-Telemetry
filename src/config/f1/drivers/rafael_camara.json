@@ -2,7 +2,7 @@
     "driverId": "rafael_camara",
     "driverCode": "CAM",
     "driverNumber": "51",
-    "lastUpdate": "2026-11-23T21:26:54.992033",
+    "lastUpdate": "2026-11-29T22:30:50.338021",
     "totalWins": 0,
     "totalPodiums": 0,
     "totalPoles": 0,
@@ -31,7 +31,8 @@
     "fastLaps": {
         "2026": {
             "Brazil Grand Prix": "1:14.369",
-            "Las Vegas Grand Prix": "1:37.900"
+            "Las Vegas Grand Prix": "1:37.900",
+            "Qatar Grand Prix": "1:27.596"
         }
     },
     "finalStandings": {
@@ -50,6 +51,9 @@
                 },
                 "Las Vegas Grand Prix": {
                     "points": 0
+                },
+                "Qatar Grand Prix": {
+                    "points": 0
                 }
             }
         }
@@ -59,7 +63,8 @@
             "year": "2026",
             "positions": {
                 "Brazil Grand Prix": "20",
-                "Las Vegas Grand Prix": "16"
+                "Las Vegas Grand Prix": "16",
+                "Qatar Grand Prix": "16"
             }
         }
     },
@@ -68,7 +73,8 @@
             "year": "2026",
             "positions": {
                 "Brazil Grand Prix": "11",
-                "Las Vegas Grand Prix": "15"
+                "Las Vegas Grand Prix": "15",
+                "Qatar Grand Prix": "18"
             }
         }
     },
@@ -84,6 +90,11 @@
                 "Las Vegas Grand Prix": [
                     "1:36.220",
                     "N/A",
+                    "N/A"
+                ],
+                "Qatar Grand Prix": [
+                    "",
+                    "",
                     "N/A"
                 ]
             }
@@ -124,10 +135,10 @@
         }
     },
     "avgRacePositions": {
-        "2026": 18.0
+        "2026": 17.333333333333332
     },
     "avgQualiPositions": {
-        "2026": 13.0
+        "2026": 14.666666666666666
     },
     "rates": {
         "wins": {
@@ -153,7 +164,8 @@
     "positionsGainLost": {
         "2026": {
             "Brazil Grand Prix": -9,
-            "Las Vegas Grand Prix": -1
+            "Las Vegas Grand Prix": -1,
+            "Qatar Grand Prix": 2
         }
     }
 }

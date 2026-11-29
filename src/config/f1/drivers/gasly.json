@@ -2,16 +2,16 @@
     "driverId": "gasly",
     "driverCode": "GAS",
     "driverNumber": "10",
-    "lastUpdate": "2026-11-23T21:26:54.991856",
+    "lastUpdate": "2026-11-29T22:30:50.337864",
     "totalWins": 1,
     "totalPodiums": 5,
     "totalPoles": 1,
     "totalDNFs": 46,
     "totalRaces": 193,
-    "winRate": 0.005050505050505051,
-    "podiumRate": 0.025252525252525252,
-    "poleRate": 0.005050505050505051,
-    "dnfRate": 0.23232323232323232,
+    "winRate": 0.005025125628140704,
+    "podiumRate": 0.02512562814070352,
+    "poleRate": 0.005025125628140704,
+    "dnfRate": 0.23115577889447236,
     "seasonWins": {
         "2017": 0,
         "2018": 0,
@@ -379,7 +379,8 @@
             "United States Grand Prix": "1:40.193",
             "Mexico Grand Prix": "1:20.754",
             "Brazil Grand Prix": "1:14.462",
-            "Las Vegas Grand Prix": "1:36.057"
+            "Las Vegas Grand Prix": "1:36.057",
+            "Qatar Grand Prix": "1:27.292"
         }
     },
     "finalStandings": {
@@ -1076,6 +1077,9 @@
                 },
                 "Las Vegas Grand Prix": {
                     "points": 52
+                },
+                "Qatar Grand Prix": {
+                    "points": 52
                 }
             }
         }
@@ -1317,7 +1321,8 @@
                 "United States Grand Prix": "10",
                 "Mexico Grand Prix": "17",
                 "Brazil Grand Prix": "14",
-                "Las Vegas Grand Prix": "5"
+                "Las Vegas Grand Prix": "5",
+                "Qatar Grand Prix": "14"
             }
         }
     },
@@ -1557,7 +1562,8 @@
                 "United States Grand Prix": "10",
                 "Mexico Grand Prix": "9",
                 "Brazil Grand Prix": "15",
-                "Las Vegas Grand Prix": "8"
+                "Las Vegas Grand Prix": "8",
+                "Qatar Grand Prix": "12"
             }
         }
     },
@@ -1777,7 +1783,8 @@
             "United States Grand Prix": 0,
             "Mexico Grand Prix": -8,
             "Brazil Grand Prix": 1,
-            "Las Vegas Grand Prix": 3
+            "Las Vegas Grand Prix": 3,
+            "Qatar Grand Prix": -2
         }
     },
     "driverQualifyingTimes": {
@@ -2804,6 +2811,11 @@
                     "1:35.718",
                     "1:34.559",
                     "1:35.105"
+                ],
+                "Qatar Grand Prix": [
+                    "",
+                    "",
+                    "N/A"
                 ]
             }
         }
@@ -2818,7 +2830,7 @@
         "2023": 10.681818181818182,
         "2024": 12.875,
         "2025": 14.583333333333334,
-        "2026": 11.047619047619047
+        "2026": 11.181818181818182
     },
     "avgQualiPositions": {
         "2017": 16.5,
@@ -2830,7 +2842,7 @@
         "2023": 11.045454545454545,
         "2024": 13.208333333333334,
         "2025": 13.416666666666666,
-        "2026": 10.142857142857142
+        "2026": 10.227272727272727
     },
     "rates": {
         "wins": {
@@ -2867,7 +2879,7 @@
             "2023": 0.0,
             "2024": 0.0,
             "2025": 0.0,
-            "2026": 0.047619047619047616
+            "2026": 0.045454545454545456
         },
         "DNFs": {
             "2017": 0.0,

@@ -2,16 +2,16 @@
     "driverId": "bottas",
     "driverCode": "BOT",
     "driverNumber": "77",
-    "lastUpdate": "2026-11-23T21:26:54.992078",
+    "lastUpdate": "2026-11-29T22:30:50.338074",
     "totalWins": 10,
     "totalPodiums": 67,
     "totalPoles": 19,
     "totalDNFs": 54,
     "totalRaces": 262,
-    "winRate": 0.03745318352059925,
-    "podiumRate": 0.250936329588015,
-    "poleRate": 0.07116104868913857,
-    "dnfRate": 0.20224719101123595,
+    "winRate": 0.03731343283582089,
+    "podiumRate": 0.25,
+    "poleRate": 0.0708955223880597,
+    "dnfRate": 0.20149253731343283,
     "seasonWins": {
         "2013": 0,
         "2014": 0,
@@ -574,7 +574,8 @@
             "United States Grand Prix": "1:42.012",
             "Mexico Grand Prix": "1:22.487",
             "Brazil Grand Prix": -1,
-            "Las Vegas Grand Prix": "1:38.443"
+            "Las Vegas Grand Prix": "1:38.443",
+            "Qatar Grand Prix": "1:30.563"
         }
     },
     "finalStandings": {
@@ -1508,6 +1509,9 @@
                 },
                 "Las Vegas Grand Prix": {
                     "points": 0
+                },
+                "Qatar Grand Prix": {
+                    "points": 0
                 }
             }
         }
@@ -1830,7 +1834,8 @@
                 "United States Grand Prix": "20",
                 "Mexico Grand Prix": "20",
                 "Brazil Grand Prix": "22",
-                "Las Vegas Grand Prix": "18"
+                "Las Vegas Grand Prix": "18",
+                "Qatar Grand Prix": "19"
             }
         }
     },
@@ -2152,7 +2157,8 @@
                 "United States Grand Prix": "19",
                 "Mexico Grand Prix": "21",
                 "Brazil Grand Prix": "17",
-                "Las Vegas Grand Prix": "19"
+                "Las Vegas Grand Prix": "19",
+                "Qatar Grand Prix": "21"
             }
         }
     },
@@ -2448,7 +2454,8 @@
             "United States Grand Prix": -1,
             "Mexico Grand Prix": 1,
             "Brazil Grand Prix": -5,
-            "Las Vegas Grand Prix": 1
+            "Las Vegas Grand Prix": 1,
+            "Qatar Grand Prix": 2
         }
     },
     "driverQualifyingTimes": {
@@ -3837,6 +3844,11 @@
                     "1:37.601",
                     "N/A",
                     "N/A"
+                ],
+                "Qatar Grand Prix": [
+                    "",
+                    "N/A",
+                    "N/A"
                 ]
             }
         }
@@ -3854,7 +3866,7 @@
         "2022": 12.090909090909092,
         "2023": 13.954545454545455,
         "2024": 15.833333333333334,
-        "2026": 18.904761904761905
+        "2026": 18.90909090909091
     },
     "avgQualiPositions": {
         "2013": 15.105263157894736,
@@ -3869,7 +3881,7 @@
         "2022": 11.681818181818182,
         "2023": 13.863636363636363,
         "2024": 15.125,
-        "2026": 19.142857142857142
+        "2026": 19.227272727272727
     },
     "rates": {
         "wins": {

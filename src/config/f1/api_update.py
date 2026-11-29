@@ -424,7 +424,10 @@ def analyse_driverData():
 
     def process(input_file):
         with open(input_file, 'r', encoding='utf-8-sig') as file:
-            data = json.load(file)
+            raw = file.read().strip()
+        if not raw:
+            return None
+        data = json.loads(raw)
         if(data):
             seasons = sorted(data['seasonWins'].keys())
 
@@ -573,11 +576,18 @@ def analyse_driverData():
         files_done += 1
         print("Current file: ", input_file)
 
-        processed_data = process(input_file)
+        try:
+            processed_data = process(input_file)
+        except json.JSONDecodeError as e:
+            print(f"Skipping invalid JSON in {input_file}: {e}")
+            continue
+        if processed_data is None:
+            print(f"Skipping empty file {input_file}")
+            continue
 
-        f = open(output_file, "w", encoding='utf-8')
-        json.dump(processed_data, f, indent=4, ensure_ascii=False, cls=NpEncoder)
-        f.close()
+        serialized = json.dumps(processed_data, indent=4, ensure_ascii=False, cls=NpEncoder)
+        with open(output_file, "w", encoding='utf-8') as f:
+            f.write(serialized)
         print(files_done, input_file, output_file)
         print("---------------------------------------------")
 
@@ -616,13 +626,23 @@ def replace_NaN():
         files_done += 1
         print("Current file: ", input_file)
 
-        with open(input_file, 'r', encoding='utf-8-sig') as file:
-            data = json.load(file)
-        if(data):
-            updated_data = replace_nan_with_minus_one(data)
-        f = open(output_file, "w", encoding='utf-8')
-        json.dump(updated_data, f, indent=4, ensure_ascii=False, cls=NpEncoder)
-        f.close()
+        try:
+            with open(input_file, 'r', encoding='utf-8-sig') as file:
+                raw = file.read().strip()
+            if not raw:
+                print(f"Skipping empty file {input_file}")
+                continue
+            data = json.loads(raw)
+        except json.JSONDecodeError as e:
+            print(f"Skipping invalid JSON in {input_file}: {e}")
+            continue
+
+        if not data:
+            continue
+        updated_data = replace_nan_with_minus_one(data)
+        serialized = json.dumps(updated_data, indent=4, ensure_ascii=False, cls=NpEncoder)
+        with open(output_file, "w", encoding='utf-8') as f:
+            f.write(serialized)
         print(files_done, input_file, output_file)
         print("-----------------------------------")
         

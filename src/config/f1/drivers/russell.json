@@ -2,16 +2,16 @@
     "driverId": "russell",
     "driverCode": "RUS",
     "driverNumber": "63",
-    "lastUpdate": "2026-11-23T21:26:54.991924",
+    "lastUpdate": "2026-11-29T22:30:50.336714",
     "totalWins": 8,
-    "totalPodiums": 32,
-    "totalPoles": 11,
+    "totalPodiums": 33,
+    "totalPoles": 12,
     "totalDNFs": 20,
     "totalRaces": 167,
-    "winRate": 0.046511627906976744,
-    "podiumRate": 0.18604651162790697,
-    "poleRate": 0.06395348837209303,
-    "dnfRate": 0.11627906976744186,
+    "winRate": 0.046242774566473986,
+    "podiumRate": 0.1907514450867052,
+    "poleRate": 0.06936416184971098,
+    "dnfRate": 0.11560693641618497,
     "seasonWins": {
         "2019": 0,
         "2020": 0,
@@ -30,7 +30,7 @@
         "2023": 2,
         "2024": 4,
         "2025": 9,
-        "2026": 8
+        "2026": 9
     },
     "seasonPoles": {
         "2019": 0,
@@ -40,7 +40,7 @@
         "2023": 0,
         "2024": 3,
         "2025": 2,
-        "2026": 5
+        "2026": 6
     },
     "seasonDNFs": {
         "2019": 2,
@@ -74,7 +74,8 @@
             "Canada Grand Prix",
             "Barcelona-Catalunya Grand Prix",
             "Austria Grand Prix",
-            "Azerbaijan Grand Prix"
+            "Azerbaijan Grand Prix",
+            "Qatar Grand Prix"
         ]
     },
     "podiums": {
@@ -122,7 +123,8 @@
             "Great Britain Grand Prix": "2",
             "Netherlands Grand Prix": "3",
             "Italy Grand Prix": "2",
-            "Azerbaijan Grand Prix": "1"
+            "Azerbaijan Grand Prix": "1",
+            "Qatar Grand Prix": "2"
         }
     },
     "DNFs": {
@@ -349,7 +351,8 @@
             "United States Grand Prix": "1:39.928",
             "Mexico Grand Prix": "1:20.147",
             "Brazil Grand Prix": "1:14.040",
-            "Las Vegas Grand Prix": "1:36.331"
+            "Las Vegas Grand Prix": "1:36.331",
+            "Qatar Grand Prix": "1:26.444"
         }
     },
     "finalStandings": {
@@ -390,8 +393,8 @@
         },
         "2026": {
             "year": "2026",
-            "position": "4",
-            "points": "264"
+            "position": "3",
+            "points": "282"
         }
     },
     "posAfterRace": {
@@ -948,6 +951,9 @@
                 },
                 "Las Vegas Grand Prix": {
                     "points": 264
+                },
+                "Qatar Grand Prix": {
+                    "points": 282
                 }
             }
         }
@@ -1155,7 +1161,8 @@
                 "United States Grand Prix": "8",
                 "Mexico Grand Prix": "6",
                 "Brazil Grand Prix": "4",
-                "Las Vegas Grand Prix": "9"
+                "Las Vegas Grand Prix": "9",
+                "Qatar Grand Prix": "2"
             }
         }
     },
@@ -1362,7 +1369,8 @@
                 "United States Grand Prix": "6",
                 "Mexico Grand Prix": "2",
                 "Brazil Grand Prix": "7",
-                "Las Vegas Grand Prix": "2"
+                "Las Vegas Grand Prix": "2",
+                "Qatar Grand Prix": "1"
             }
         }
     },
@@ -1553,7 +1561,8 @@
             "United States Grand Prix": -2,
             "Mexico Grand Prix": -4,
             "Brazil Grand Prix": 3,
-            "Las Vegas Grand Prix": -7
+            "Las Vegas Grand Prix": -7,
+            "Qatar Grand Prix": -1
         }
     },
     "driverQualifyingTimes": {
@@ -2447,6 +2456,11 @@
                     "1:34.664",
                     "1:34.617",
                     "1:34.224"
+                ],
+                "Qatar Grand Prix": [
+                    "",
+                    "",
+                    ""
                 ]
             }
         }
@@ -2459,7 +2473,7 @@
         "2023": 8.090909090909092,
         "2024": 6.75,
         "2025": 4.541666666666667,
-        "2026": 6.809523809523809
+        "2026": 6.590909090909091
     },
     "avgQualiPositions": {
         "2019": 18.285714285714285,
@@ -2469,7 +2483,7 @@
         "2023": 6.5,
         "2024": 5.166666666666667,
         "2025": 4.375,
-        "2026": 4.095238095238095
+        "2026": 3.9545454545454546
     },
     "rates": {
         "wins": {
@@ -2480,7 +2494,7 @@
             "2023": 0.0,
             "2024": 0.08333333333333333,
             "2025": 0.08333333333333333,
-            "2026": 0.14285714285714285
+            "2026": 0.13636363636363635
         },
         "podiums": {
             "2019": 0.0,
@@ -2490,7 +2504,7 @@
             "2023": 0.09090909090909091,
             "2024": 0.16666666666666666,
             "2025": 0.375,
-            "2026": 0.38095238095238093
+            "2026": 0.4090909090909091
         },
         "poles": {
             "2019": 0.0,
@@ -2500,7 +2514,7 @@
             "2023": 0.0,
             "2024": 0.125,
             "2025": 0.08333333333333333,
-            "2026": 0.23809523809523808
+            "2026": 0.2727272727272727
         },
         "DNFs": {
             "2019": 0.09523809523809523,
@@ -2516,21 +2530,21 @@
     "consistency": {
         "mean": {
             "wins": 1.0,
-            "podiums": 4.0,
-            "poles": 1.375,
-            "points": 162.125
+            "podiums": 4.125,
+            "poles": 1.5,
+            "points": 164.375
         },
         "std": {
             "wins": 1.118033988749895,
-            "podiums": 3.570714214271425,
-            "poles": 1.7275343701356567,
-            "points": 126.35311383183242
+            "podiums": 3.7228181529588578,
+            "poles": 2.0,
+            "points": 128.2925733431207
         },
         "cv": {
             "wins": 1.118033988749895,
-            "podiums": 0.8926785535678563,
-            "poles": 1.2563886328259322,
-            "points": 0.779356137744533
+            "podiums": 0.9025013704142686,
+            "poles": 1.3333333333333333,
+            "points": 0.7804871382090993
         }
     },
     "peakSeason": {
@@ -2544,7 +2558,7 @@
         },
         "poles": {
             "season": "2026",
-            "poles": 5
+            "poles": 6
         }
     },
     "ptwConRate": {
@@ -2555,6 +2569,6 @@
         "2023": -1,
         "2024": 0.3333333333333333,
         "2025": 1.0,
-        "2026": 0.6
+        "2026": 0.5
     }
 }
