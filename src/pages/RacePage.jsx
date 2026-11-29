@@ -1367,7 +1367,7 @@ export function RacePage() {
                       fastestLap={r.FastestLap}
                       layoutSmall={false}
                       mobileSmall={false}
-                      isRace={true}
+                      isRace={false}
                       speedUnit={speedUnit}
                     />
                   ))}
