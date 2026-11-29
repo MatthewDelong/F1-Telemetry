@@ -13,29 +13,50 @@ export const StartingGrid = (props) => {
     driversColor,
     className,
     driverTeamMap,
+    mode = "grid",
   } = props;
+
+  const isResults = mode === "results";
+
+  const entries = isResults
+    ? [...(raceResults || [])]
+        .sort((a, b) => {
+          const posA = parseInt(a.position, 10) || 999;
+          const posB = parseInt(b.position, 10) || 999;
+          return posA - posB;
+        })
+        .map((r, idx) => ({
+          position: !isNaN(parseInt(r.position, 10))
+            ? String(parseInt(r.position, 10))
+            : String(idx + 1),
+          driver_number: r.number || r.Driver?.permanentNumber || "",
+          driver_acronym: r.Driver?.code || "",
+        }))
+    : [...(startingGrid || [])].sort((a, b) => {
+        const posA = a.position === "PL" ? 100 : parseInt(a.position, 10) || 99;
+        const posB = b.position === "PL" ? 100 : parseInt(b.position, 10) || 99;
+        return posA - posB;
+      });
 
   return (
     <div
       className={classNames(
         className,
-        "py-32 px-20 sm:px-0 h-fit rounded-md sm:rounded-xlarge",
+        "race-glass-card py-20 px-16 h-fit",
       )}
-      style={{
-        background: "rgba(255, 255, 255, 0.02)",
-        border: "1px solid rgba(255, 255, 255, 0.05)",
-      }}
     >
+      <div className="flex items-center justify-between pb-12 mb-20 border-b border-white/10">
+        <h3 className="font-display text-sm sm:text-base font-bold uppercase tracking-widest text-white/80">
+          {isResults ? "Race Results" : "Starting Grid"}
+        </h3>
+        {entries.length > 0 && (
+          <span className="text-xs uppercase tracking-wider text-white/40">
+            {entries.length} Cars
+          </span>
+        )}
+      </div>
       <ul className="flex flex-col w-fit m-auto">
-        {startingGrid
-          .sort((a, b) => {
-            const posA =
-              a.position === "PL" ? 100 : parseInt(a.position, 10) || 99;
-            const posB =
-              b.position === "PL" ? 100 : parseInt(b.position, 10) || 99;
-            return posA - posB;
-          })
-          .map((gridPosition, index) => {
+        {entries.map((gridPosition, index) => {
             const currentDriverAcronym = driversDetails[gridPosition.driver_number] || gridPosition.driver_acronym || "";
             const isSelected = String(driverNumber) === String(gridPosition.driver_number);
             const currentDriverColor = driversColor[currentDriverAcronym];
@@ -169,9 +190,11 @@ export const StartingGrid = (props) => {
             );
           })}
       </ul>
-      <p className="text-[8px] text-white-500 mt-8 text-center uppercase tracking-wider">
-        PL denotes Starting from pitlane
-      </p>
+      {!isResults && (
+        <p className="text-[8px] text-white-500 mt-8 text-center uppercase tracking-wider">
+          PL denotes Starting from pitlane
+        </p>
+      )}
     </div>
   );
 };

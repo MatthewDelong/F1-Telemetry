@@ -5,11 +5,13 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Popover } from "flowbite-react";
 import { useInView } from "framer-motion";
 import { ChampionBadge } from "./ChampionBadge";
+import { darkenColor } from "../utils/colorUtils";
 
 export const DriverCard = (props) => {
   const {
     championshipLevel,
     className,
+    constructorId,
     driver,
     driverColor,
     stint,
@@ -128,20 +130,45 @@ export const DriverCard = (props) => {
     };
   }, [rawAverageSpeed, isMph, displayUnit]);
 
+  const teamHex = driverColor
+    ? driverColor.startsWith("#")
+      ? driverColor
+      : `#${driverColor}`
+    : null;
+  const showTeamLivery = !layoutSmall && Boolean(teamHex);
+
   return (
     <div
       ref={cardRef}
       className={classNames(
         className,
-        "driver-card-glass",
+        "driver-card-glass relative",
         {
           "driver-card-glass--canvas": mobileSmall,
+          "driver-card-glass--hero-livery": showTeamLivery,
           hidden: status === "cancelled",
           "active": isActive,
         }
       )}
-      style={{ borderLeftColor: isActive ? `#${driverColor}` : undefined }}
+      style={{
+        borderLeftColor: isActive && teamHex ? teamHex : undefined,
+        ...(showTeamLivery
+          ? {
+              "--team": teamHex,
+              "--team-dark": darkenColor(teamHex, 45),
+            }
+          : {}),
+      }}
     >
+      {showTeamLivery && (
+        <div
+          className="driver-card-glass__livery-wrap"
+          aria-hidden="true"
+        >
+          <div className="driver-card-glass__livery" />
+          <div className="driver-card-glass__scrim" />
+        </div>
+      )}
       {/* Layout for List Items (P4+) */}
       <div
         className={classNames(
@@ -244,7 +271,7 @@ export const DriverCard = (props) => {
       >
         <div
           className={classNames(
-            "driver-card-position text-[11px] font-display px-2 py-0 bg-neutral-700/80 rounded-l-md flex items-center h-full min-h-[22px]",
+            "driver-card-position text-[11px] font-display px-2 py-0 bg-neutral-700/80 rounded-l-md flex items-center h-full min-h-[22px] relative z-10",
           )}
         >
           {isRace && isNaN(endPosition) ? "DNF" : `P${isRace ? endPosition : index + 1}`}

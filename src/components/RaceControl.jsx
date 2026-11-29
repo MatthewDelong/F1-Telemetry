@@ -40,9 +40,9 @@ const RaceControl = ({ messages, isLive = false }) => {
   };
 
   return (
-    <div className="race-control mt-64 px-8 sm:px-0 w-full overflow-visible">
-      <div className="flex items-center justify-between mb-16">
-        <h3 className="heading-6 uppercase tracking-widest text-neutral-400 flex items-center gap-8">
+    <div className="race-control race-glass-card p-16 sm:p-20 w-full overflow-visible">
+      <div className="flex items-center justify-between pb-12 mb-12 border-b border-white/10">
+        <h3 className="font-display text-sm sm:text-base font-bold uppercase tracking-widest text-white/80 flex items-center gap-8">
           <FontAwesomeIcon icon="tower-broadcast" className="text-brand-blue-400" />
           Race Control
         </h3>
@@ -66,7 +66,7 @@ const RaceControl = ({ messages, isLive = false }) => {
         </div>
       </div>
 
-      <div className="rounded-xlarge overflow-hidden w-full" style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
+      <div className="rounded-[1.2rem] overflow-hidden w-full bg-white/[0.02] border border-white/[0.05]">
         <div className={classNames(
           "overflow-y-auto custom-scrollbar transition-all duration-300",
           isExpanded ? "max-h-[60rem]" : "max-h-[25rem]"

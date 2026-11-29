@@ -102,7 +102,7 @@ export function RacePage() {
   const [hasQualifyingSession, sethasQualifyingSession] = useState(false);
   const [hasSprintSession, sethasSprintSession] = useState(false);
   const [driverDrawerOpen, setDriverDrawerOpen] = useState(false);
-  const [showStartingGrid, setShowStartingGrid] = useState(false);
+  const [showStartingGrid, setShowStartingGrid] = useState(true);
   const [hudSlot, setHudSlot] = useState(null);
   const [raceControlMessages, setRaceControlMessages] = useState([]);
   const [isSessionLive, setIsSessionLive] = useState(false);
@@ -195,13 +195,6 @@ export function RacePage() {
     if (!raceName && raceId) {
       fetchByMeetingKey();
     }
-
-    const handleResize = () => {
-      setShowStartingGrid(window.innerWidth > 640 && true);
-    };
-    window.addEventListener("resize", handleResize);
-    // Cleanup event listener on unmount
-    return () => window.removeEventListener("resize", handleResize);
   }, [raceId, raceName]);
 
   const animatedLocations = [
@@ -1028,7 +1021,7 @@ export function RacePage() {
           className="block w-full mb-0 relative transition-all"
           onClick={() => {
             handleDriverSelectionClick(index);
-            setIsDrawerOpen(false);
+            setDriverDrawerOpen(false);
           }}
         >
           <DriverCard
@@ -1036,6 +1029,7 @@ export function RacePage() {
             isActive={activeButtonIndex === index}
             index={index}
             driver={result.Driver}
+            constructorId={result.Constructor?.constructorId}
             stint={drivers}
             driverColor={driversColor[result.Driver?.code] || driversColor[driverCode]}
             startPosition={parseInt(result.grid, 10) || 0}
@@ -1167,227 +1161,196 @@ export function RacePage() {
     ],
   );
 
+  const sessionTabs = [
+    hasRaceSession && { id: "Race", label: "Race" },
+    hasQualifyingSession && { id: "Qualifying", label: "Qualifying" },
+    hasSprintSession && { id: "Sprint", label: "Sprint" },
+  ].filter(Boolean);
+
   return (
     <div className="race-page">
-      <div
-        className={classNames(
-          "race-page__track-view relative flex flex-col w-full shrink-0",
-          selectedSession === "Race" || selectedSession === "Sprint"
-            ? "h-[calc(100dvh-64px)]"
-            : "h-auto pb-4",
-        )}
+      <Drawer
+        isOpen={driverDrawerOpen}
+        onClose={() => setDriverDrawerOpen(false)}
       >
-        <Drawer
-          isOpen={driverDrawerOpen}
-          onClose={() => setDriverDrawerOpen(false)}
-        >
-          <div className="w-full tracking-xs text-center text-neutral-300 py-24 leading-none">
-            Select driver from the leaderboard to activate race mode
-          </div>
-          {driverButtons(true)}
-        </Drawer>
+        <div className="w-full tracking-xs text-center text-neutral-300 py-24 leading-none">
+          Select driver from the leaderboard to activate race mode
+        </div>
+        {driverButtons(true)}
+      </Drawer>
 
-        {/* TOP BAR BANNER */}
-        <div className="relative w-full z-[9999] flex items-stretch pt-4 pb-2 drop-shadow-2xl pointer-events-none">
-          {/* Track Name Block - Blue angled */}
-          <div
-            className="bg-brand-blue-500 pl-4 sm:pl-6 py-2 sm:py-3 flex flex-col justify-center pointer-events-auto max-w-[55%] sm:max-w-none"
-            style={{
-              paddingRight: "50px",
-              clipPath: "polygon(0 0, 100% 0, calc(100% - 20px) 100%, 0 100%)",
-            }}
-          >
-            <div className="font-display text-[8px] sm:text-[9px] font-bold tracking-widest uppercase text-white/70 leading-none mb-1 truncate">
-              {year} Season
+      {/* RACE HEADER BAR */}
+      <header className="race-header">
+        <div className="race-header__card">
+          <div className="race-header__identity">
+            <span className="race-header__accent" aria-hidden="true" />
+            <div className="race-header__titles">
+              <div className="race-header__meta">
+                <span className="race-header__season">{year} Season</span>
+                <span className="race-header__session-tag">{selectedSession}</span>
+              </div>
+              <h1 className="race-header__title">{raceName}</h1>
             </div>
-            <h1 className="font-display text-xs sm:text-base font-black uppercase tracking-widest text-white leading-none drop-shadow-md truncate">
-              {raceName}
-            </h1>
           </div>
 
-          {/* Session Selectors - Dark angled */}
-          <div
-            className="bg-black/70 backdrop-blur-md flex items-center gap-1 sm:gap-2 pr-4 sm:pr-6 py-1 sm:py-2 pointer-events-auto flex-1 overflow-x-auto no-scrollbar"
-            style={{
-              paddingLeft: "20px",
-              marginLeft: "-20px",
-              clipPath: "polygon(20px 0, 100% 0, 100% 100%, 0 100%)",
-            }}
-          >
-            {hasRaceSession && (
-              <button
-                className={classNames(
-                  "px-3 sm:px-4 py-1.5 font-display text-[9px] sm:text-xs font-bold tracking-widest uppercase transition-all rounded-sm shrink-0",
-                  selectedSession === "Race"
-                    ? "bg-white text-black"
-                    : "text-white/60 hover:text-white hover:bg-white/10",
-                )}
-                onClick={() => setSelectedSession("Race")}
-              >
-                Race
-              </button>
-            )}
-            {hasQualifyingSession && (
-              <button
-                className={classNames(
-                  "px-3 sm:px-4 py-1.5 font-display text-[9px] sm:text-xs font-bold tracking-widest uppercase transition-all rounded-sm shrink-0",
-                  selectedSession === "Qualifying"
-                    ? "bg-white text-black"
-                    : "text-white/60 hover:text-white hover:bg-white/10",
-                )}
-                onClick={() => setSelectedSession("Qualifying")}
-              >
-                Qualifying
-              </button>
-            )}
-            {hasSprintSession && (
-              <button
-                className={classNames(
-                  "px-3 sm:px-4 py-1.5 font-display text-[9px] sm:text-xs font-bold tracking-widest uppercase transition-all rounded-sm shrink-0",
-                  selectedSession === "Sprint"
-                    ? "bg-white text-black"
-                    : "text-white/60 hover:text-white hover:bg-white/10",
-                )}
-                onClick={() => setSelectedSession("Sprint")}
-              >
-                Sprint
-              </button>
+          <div className="race-header__actions">
+            {sessionTabs.length > 0 && (
+              <nav className="race-session-nav" aria-label="Session selector">
+                {sessionTabs.map((session) => (
+                  <button
+                    key={session.id}
+                    type="button"
+                    className={classNames("race-session-btn", {
+                      "race-session-btn--active": selectedSession === session.id,
+                    })}
+                    onClick={() => setSelectedSession(session.id)}
+                  >
+                    {session.label}
+                  </button>
+                ))}
+              </nav>
             )}
 
-            {/* Mobile: open driver list */}
-            <div className="flex-1 flex justify-end sm:hidden ml-1">
+            {(selectedSession === "Race" || selectedSession === "Sprint") && (
               <button
                 id="race-mobile-driver-list"
-                className="w-7 h-7 bg-white/10 text-white hover:bg-brand-blue-500 rounded-sm flex items-center justify-center transition-all shrink-0"
+                type="button"
+                aria-label="Open driver leaderboard"
+                className="sm:hidden w-[3.6rem] h-[3.6rem] rounded-[0.9rem] bg-white/5 border border-white/10 text-white hover:bg-brand-blue-500 flex items-center justify-center transition-all shrink-0"
                 onClick={() => setDriverDrawerOpen(true)}
               >
-                <FontAwesomeIcon icon="user" className="text-xs" />
+                <FontAwesomeIcon icon="user" className="text-sm" />
               </button>
-            </div>
+            )}
           </div>
         </div>
+      </header>
 
-        {(selectedSession === "Race" || selectedSession === "Sprint") && (
-          <div className="flex flex-col w-full h-full relative min-h-0">
-            {/* MAIN CONTENT SPLIT */}
-            <div className="flex-1 flex flex-col sm:flex-row min-h-0 w-full">
-              {/* SIDEBAR */}
-              <div className="race-page__leaderboard-desktop-wrapper max-sm:hidden shrink-0 w-auto h-full z-10 px-2 sm:px-4 pb-4">
-                <div className="race-leaderboard-glass pointer-events-auto flex flex-col h-full max-h-full w-full">
-                  <div className="race-leaderboard-glass__header shrink-0">
+      {/* PRIMARY 3D TRACK STAGE (Race / Sprint) */}
+      {(selectedSession === "Race" || selectedSession === "Sprint") && (
+        <section className="race-stage" aria-label="Race telemetry viewer">
+          <div className="race-stage__grid">
+            {/* SIDEBAR LEADERBOARD */}
+            <aside className="race-stage__sidebar">
+              <div className="race-leaderboard-glass">
+                <div className="race-leaderboard-glass__header">
+                  <span>
                     {selectedSession === "Race"
                       ? "Race Results"
-                      : selectedSession === "Qualifying"
-                        ? "Qualifying Results"
-                        : "Sprint Results"}
-                  </div>
-                  <div className="overflow-y-auto overflow-x-hidden grow custom-scrollbar">
-                    {driverButtons(true)}
-                  </div>
-                </div>
-              </div>
-
-              {/* TRACK + HUD COLUMN */}
-              <div className="flex-1 flex flex-col min-w-0 h-full relative z-10 pr-2 sm:pr-4 pb-2 sm:pb-4 gap-3 overflow-y-auto overflow-x-hidden custom-scrollbar">
-                {/* TRACK WINDOW */}
-                <div className="flex-1 shrink-0 relative rounded-xl border border-white/10 bg-[#060608] overflow-hidden shadow-2xl min-h-[250px]">
-                  {/* Top Telemetry Prompts */}
-                  <div className="absolute top-[20px] w-full flex flex-col items-center z-[20] pointer-events-none">
-                    {apiRestricted ? (
-                      <div className="bg-red-900/80 border border-red-500/50 text-white text-center py-4 px-6 rounded-md pointer-events-auto text-sm shadow-xl">
-                        Live F1 session in progress. Telemetry data is
-                        restricted globally by OpenF1 until the session ends.
-                      </div>
-                    ) : !driverSelected ? (
-                      <div className="text-center px-6 py-2 rounded-full bg-black/40 border border-white/10 font-display text-sm tracking-wider uppercase text-white backdrop-blur-md max-sm:hidden shadow-lg pointer-events-auto">
-                        <span className="text-brand-blue-500 mr-2 animate-pulse">
-                          ●
-                        </span>{" "}
-                        Select a driver to activate telemetry
-                      </div>
-                    ) : null}
-                  </div>
-
-                  {hasTrackData ? (
-                    <ThreeCanvas
-                      className="race-page__track-view__display__canvas w-full h-full"
-                      trackReferenceData={trackReferenceData}
-                      circuitId={circuitIdCanonical}
-                      locData={locData}
-                      driverSelected={driverSelected}
-                      constructorId={
-                        selectedDriverRaceData?.Constructor?.constructorId || ""
-                      }
-                      driverCode={driverCode}
-                      driverColor={driversColor[driverCode]}
-                      isPaused={isPaused}
-                      haloView={haloView}
-                      topFollowView={topFollowView}
-                      speedFactor={speedFactor}
-                      year={year}
-                      speedUnit={speedUnit}
-                      onSpeedUnitChange={setSpeedUnit}
-                      onPausedChange={setIsPaused}
-                      onSpeedFactorChange={setSpeedFactor}
-                      onCameraViewChange={(view) => {
-                        setHaloView(view === "halo");
-                        setTopFollowView(view === "top");
-                      }}
-                      hudContainer={hudSlot}
-                    />
-                  ) : (
-                    <div className="absolute inset-0 flex flex-col gap-4 items-center justify-center bg-[#0a0a0a]">
-                      {trackLoadError ? (
-                        <>
-                          <div className="text-red-500 font-display font-bold">
-                            TRACK UNAVAILABLE
-                          </div>
-                          <div className="text-white/50 font-display text-sm">
-                            OpenF1 API Rate Limited (429)
-                          </div>
-                        </>
-                      ) : (
-                        <div className="text-white/50 font-display">
-                          Loading track data...
-                        </div>
-                      )}
-                    </div>
+                      : "Sprint Results"}
+                  </span>
+                  {fullRaceResults.length > 0 && (
+                    <span className="race-leaderboard-glass__count">
+                      {fullRaceResults.length} Drivers
+                    </span>
                   )}
                 </div>
-
-                {/* HUD SLOT */}
-                <div className="w-full shrink-0 flex justify-center pt-1">
-                  <div
-                    ref={setHudSlot}
-                    className="race-hud-slot w-full flex justify-center"
-                  />
+                <div className="race-leaderboard-glass__list custom-scrollbar">
+                  {driverButtons(true)}
                 </div>
+              </div>
+            </aside>
+
+            {/* TRACK CANVAS + DOCKED HUD */}
+            <div className="race-stage__main">
+              <div className="race-stage__canvas-wrap">
+                {/* Top Telemetry Prompts */}
+                <div className="absolute top-[1.6rem] inset-x-0 flex flex-col items-center z-[20] pointer-events-none px-4">
+                  {apiRestricted ? (
+                    <div className="bg-red-950/85 border border-red-500/40 backdrop-blur-md text-white text-center py-3 px-6 rounded-[1.2rem] pointer-events-auto text-sm shadow-xl max-w-xl">
+                      Live F1 session in progress. Telemetry data is restricted
+                      globally by OpenF1 until the session ends.
+                    </div>
+                  ) : !driverSelected ? (
+                    <div className="text-center px-6 py-2 rounded-full bg-black/55 border border-white/10 font-display text-xs sm:text-sm tracking-wider uppercase text-white/90 backdrop-blur-md max-sm:hidden shadow-lg pointer-events-auto">
+                      <span className="text-brand-blue-400 mr-2 animate-pulse">
+                        ●
+                      </span>
+                      Select a driver to activate telemetry
+                    </div>
+                  ) : null}
+                </div>
+
+                {hasTrackData ? (
+                  <ThreeCanvas
+                    className="race-page__track-view__display__canvas w-full h-full"
+                    trackReferenceData={trackReferenceData}
+                    circuitId={circuitIdCanonical}
+                    locData={locData}
+                    driverSelected={driverSelected}
+                    constructorId={
+                      selectedDriverRaceData?.Constructor?.constructorId || ""
+                    }
+                    driverCode={driverCode}
+                    driverColor={driversColor[driverCode]}
+                    isPaused={isPaused}
+                    haloView={haloView}
+                    topFollowView={topFollowView}
+                    speedFactor={speedFactor}
+                    year={year}
+                    speedUnit={speedUnit}
+                    onSpeedUnitChange={setSpeedUnit}
+                    onPausedChange={setIsPaused}
+                    onSpeedFactorChange={setSpeedFactor}
+                    onCameraViewChange={(view) => {
+                      setHaloView(view === "halo");
+                      setTopFollowView(view === "top");
+                    }}
+                    hudContainer={hudSlot}
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex flex-col gap-3 items-center justify-center bg-[#06070b]">
+                    {trackLoadError ? (
+                      <>
+                        <div className="text-red-500 font-display font-bold tracking-widest uppercase">
+                          TRACK UNAVAILABLE
+                        </div>
+                        <div className="text-white/50 font-display text-sm">
+                          OpenF1 API Rate Limited (429)
+                        </div>
+                      </>
+                    ) : (
+                      <div className="text-white/50 font-display text-sm tracking-widest uppercase">
+                        Loading track data...
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* HUD SLOT */}
+              <div className="w-full shrink-0 flex justify-center">
+                <div
+                  ref={setHudSlot}
+                  className="race-hud-slot w-full flex justify-center"
+                />
               </div>
             </div>
           </div>
-        )}
-      </div>
+        </section>
+      )}
 
-      <div className="race-page__scroll-container">
+      {/* LOWER ANALYTICS SECTION */}
+      <div className="race-analytics">
         {selectedSession === "Race" && (
-          <div className="page-container-centered mb-32">
-            <CircuitDetails
-              circuitId={location && locationMaps[location.toLowerCase()]}
-            />
-          </div>
+          <CircuitDetails
+            circuitId={location && locationMaps[location.toLowerCase()]}
+          />
         )}
 
         {selectedSession === "Qualifying" && (
-          <div className="flex items-start justify-center gap-8 sm:gap-32 mx-8 mb-32 max-md:overflow-x-auto max-md:justify-start max-md:w-full max-md:px-8 max-md:snap-x max-md:snap-mandatory no-scrollbar">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[q1Results, q2Results, q3Results].map((res, i) => (
-              <div
-                key={i}
-                className="p-16 bg-glow-dark rounded-md sm:rounded-xlarge max-md:min-w-[85vw] max-md:snap-center max-md:shrink-0"
-              >
-                <h3 className="heading-3 mb-32 gradient-text-light text-center">
-                  Q{i + 1}
-                </h3>
-                <ul className="w-full min-w-[150px] max-w-[200px] mx-auto flex flex-col gap-1">
+              <div key={i} className="race-glass-card p-6 sm:p-8">
+                <div className="flex items-center justify-between pb-4 mb-6 border-b border-white/10">
+                  <h3 className="font-display text-xl font-bold uppercase tracking-wider text-white">
+                    Q{i + 1}
+                  </h3>
+                  <span className="text-xs uppercase tracking-widest text-white/40">
+                    {res.length} Drivers
+                  </span>
+                </div>
+                <ul className="w-full flex flex-col gap-1">
                   {res.map((r, idx) => (
                     <DriverCard
                       key={idx}
@@ -1414,9 +1377,15 @@ export function RacePage() {
           </div>
         )}
 
-        <div className="page-container-centered flex flex-col justify-center sm:flex-row gap-16 mt-32">
+        <div
+          className={classNames(
+            selectedSession === "Race" || selectedSession === "Sprint"
+              ? "race-analytics__grid"
+              : "w-full",
+          )}
+        >
           {(selectedSession === "Race" || selectedSession === "Sprint") && (
-            <div className="sm:w-[26rem]">
+            <div className="race-analytics__left">
               {driverSelected && (
                 <SelectedDriverStats
                   selectedDriverData={selectedDriverData}
@@ -1427,38 +1396,33 @@ export function RacePage() {
                   onToggleUnit={handleUnitToggle}
                 />
               )}
-              <div className="flex flex-row gap-4 sm:hidden max-sm:mb-16">
+
+              {/* Starting Grid / Race Results toggle */}
+              <div className="race-segment-control">
                 <button
-                  className={classNames(
-                    "flex-1 text-center py-[10px] transition-all rounded-sm font-display text-[13px] uppercase tracking-wider leading-none",
-                    showStartingGrid
-                      ? "bg-white text-black"
-                      : "bg-glow text-neutral-400",
-                  )}
+                  type="button"
+                  className={classNames("race-segment-control__btn", {
+                    "race-segment-control__btn--active": showStartingGrid,
+                  })}
                   onClick={() => setShowStartingGrid(true)}
                 >
                   Starting Grid
                 </button>
                 <button
-                  className={classNames(
-                    "flex-1 text-center py-[10px] transition-all rounded-sm font-display text-[13px] uppercase tracking-wider leading-none",
-                    !showStartingGrid
-                      ? "bg-white text-black"
-                      : "bg-glow text-neutral-400",
-                  )}
+                  type="button"
+                  className={classNames("race-segment-control__btn", {
+                    "race-segment-control__btn--active": !showStartingGrid,
+                  })}
                   onClick={() => setShowStartingGrid(false)}
                 >
                   Race Results
                 </button>
               </div>
-              <div className="max-sm:hidden flex justify-center">
-                <button className="text-neutral-400 font-display sm:text-xl sm:mb-16 leading-none">
-                  Starting Grid
-                </button>
-              </div>
-              <div className="flex flex-col sm:hidden mb-24 w-full">
+
+              <div className="flex flex-col w-full">
                 {showStartingGrid ? (
                   <StartingGrid
+                    mode="grid"
                     className="w-full transition-all"
                     raceResults={fullRaceResults}
                     startingGrid={startingGrid}
@@ -1470,25 +1434,29 @@ export function RacePage() {
                     driverTeamMap={driverTeamMap}
                   />
                 ) : (
-                  <div className="w-full bg-glow-large h-fit rounded-md transition-all overflow-hidden">
-                    {driverButtons(false)}
-                  </div>
+                  <>
+                    <StartingGrid
+                      mode="results"
+                      className="hidden md:block w-full transition-all"
+                      raceResults={fullRaceResults}
+                      startingGrid={startingGrid}
+                      year={year}
+                      driverCode={driverCode}
+                      driverNumber={driverNumber}
+                      driversDetails={driversDetails}
+                      driversColor={driversColor}
+                      driverTeamMap={driverTeamMap}
+                    />
+                    <div className="md:hidden race-glass-card w-full h-fit overflow-hidden p-2">
+                      {driverButtons(false)}
+                    </div>
+                  </>
                 )}
               </div>
-              <StartingGrid
-                className="max-sm:hidden w-[26rem]"
-                raceResults={fullRaceResults}
-                startingGrid={startingGrid}
-                year={year}
-                driverCode={driverCode}
-                driverNumber={driverNumber}
-                driversDetails={driversDetails}
-                driversColor={driversColor}
-                driverTeamMap={driverTeamMap}
-              />
             </div>
           )}
-          <div className="sm:grow">
+
+          <div className="race-analytics__right">
             <Tabs tabs={statsTabs} />
             {(selectedSession === "Race" || selectedSession === "Sprint") && (
               <RaceControl

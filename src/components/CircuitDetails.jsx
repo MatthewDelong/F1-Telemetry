@@ -11,40 +11,39 @@ export default function CircuitDetails({ circuitId, trackReferenceData, mapPath 
     return null; // Or some fallback text
   }
 
+  const stats = [
+    { label: "First Grand Prix", value: details.firstGrandPrix },
+    { label: "Number of Laps", value: details.raceLaps },
+    { label: "Circuit Length", value: details.length },
+    { label: "Number of Corners", value: details.corners },
+    { label: "ERS Zones", value: details.drsZones },
+    { label: "Lap Record", value: details.lapRecord, wide: true },
+  ];
+
   return (
-    <div className="bg-glow-large p-16 sm:p-32 rounded-xlarge mb-32 border border-neutral-800">
-      <h3 className="heading-4 mb-24 text-neutral-400">Circuit Details</h3>
-      
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-16 md:gap-32">
-        <div className="flex flex-col">
-          <span className="text-xs uppercase tracking-xs text-neutral-500 mb-4">First Grand Prix</span>
-          <span className="text-xl font-display text-white">{details.firstGrandPrix}</span>
-        </div>
-        
-        <div className="flex flex-col">
-          <span className="text-xs uppercase tracking-xs text-neutral-500 mb-4">Number of Laps</span>
-          <span className="text-xl font-display text-white">{details.raceLaps}</span>
-        </div>
-        
-        <div className="flex flex-col">
-          <span className="text-xs uppercase tracking-xs text-neutral-500 mb-4">Circuit Length</span>
-          <span className="text-xl font-display text-white">{details.length}</span>
-        </div>
-        
-        <div className="flex flex-col">
-          <span className="text-xs uppercase tracking-xs text-neutral-500 mb-4">Number of Corners</span>
-          <span className="text-xl font-display text-white">{details.corners}</span>
-        </div>
-        
-        <div className="flex flex-col">
-          <span className="text-xs uppercase tracking-xs text-neutral-500 mb-4">ERS Zones</span>
-          <span className="text-xl font-display text-white">{details.drsZones}</span>
-        </div>
-        
-        <div className="flex flex-col col-span-2 md:col-span-1">
-          <span className="text-xs uppercase tracking-xs text-neutral-500 mb-4">Lap Record</span>
-          <span className="text-md sm:text-lg text-white font-display">{details.lapRecord}</span>
-        </div>
+    <div className="race-glass-card p-16 sm:p-24">
+      <div className="flex items-center justify-between mb-16 pb-12 border-b border-white/10">
+        <h3 className="font-display text-sm sm:text-base font-bold uppercase tracking-widest text-white/80">
+          Circuit Details
+        </h3>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-12">
+        {stats.map((stat) => (
+          <div
+            key={stat.label}
+            className={`flex flex-col justify-between p-12 rounded-[1.2rem] bg-white/[0.03] border border-white/[0.06] ${
+              stat.wide ? "col-span-2 sm:col-span-1" : ""
+            }`}
+          >
+            <span className="text-[1rem] uppercase tracking-wider text-neutral-400 mb-6">
+              {stat.label}
+            </span>
+            <span className="text-base sm:text-xl font-display text-white leading-tight break-words">
+              {stat.value}
+            </span>
+          </div>
+        ))}
       </div>
     </div>
   );

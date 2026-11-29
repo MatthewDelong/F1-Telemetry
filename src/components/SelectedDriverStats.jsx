@@ -78,7 +78,7 @@ export const SelectedDriverStats = (props) => {
                     </p>
                 </div>
             </div>
-            <div className="px-24 pt-24 pb-24 rounded-xlarge" style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)', backdropFilter: 'blur(12px)' }}>
+            <div className="race-glass-card px-20 pt-20 pb-20">
                 <div className="flex items-start justify-between">
                     <div>
                         <div className="uppercase tracking-xs text-xs">

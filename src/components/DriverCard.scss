@@ -36,4 +36,80 @@
     border-color: rgba(255, 255, 255, 0.2);
     border-left: 3px solid #ef4444;
   }
+
+  &--hero-livery {
+    --team: #3b82f6;
+    --team-dark: #1d4ed8;
+    background:
+      linear-gradient(165deg, rgba(255, 255, 255, 0.06) 0%, transparent 40%),
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 3px, transparent 3px 6px),
+      repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.45) 0 3px, transparent 3px 6px),
+      linear-gradient(180deg, #1b1c21 0%, #0c0d10 100%);
+    border-color: color-mix(in srgb, var(--team) 30%, rgba(255, 255, 255, 0.08));
+
+    &:hover {
+      background:
+        linear-gradient(165deg, rgba(255, 255, 255, 0.08) 0%, transparent 40%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.035) 0 3px, transparent 3px 6px),
+        repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.45) 0 3px, transparent 3px 6px),
+        linear-gradient(180deg, #1f2026 0%, #0e1014 100%);
+      border-color: color-mix(in srgb, var(--team) 55%, rgba(255, 255, 255, 0.16));
+    }
+  }
+
+  &__livery-wrap {
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--team), color-mix(in srgb, var(--team) 35%, #fff));
+      z-index: 2;
+      opacity: 0.85;
+    }
+  }
+
+  &__livery {
+    position: absolute;
+    inset: -35% -30%;
+    background: linear-gradient(
+      118deg,
+      transparent 34%,
+      var(--team) 34%,
+      var(--team) 47%,
+      var(--team-dark) 47%,
+      var(--team-dark) 51%,
+      transparent 51%,
+      transparent 54%,
+      color-mix(in srgb, var(--team) 70%, #fff) 54%,
+      color-mix(in srgb, var(--team) 70%, #fff) 55.2%,
+      transparent 55.2%
+    );
+    opacity: 0.72;
+    transform: translateX(-4%);
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
+  }
+
+  &--hero-livery:hover &__livery {
+    transform: translateX(3%);
+    opacity: 0.9;
+  }
+
+  &__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(10, 11, 16, 0.65) 0%,
+      rgba(10, 11, 16, 0.2) 55%,
+      rgba(10, 11, 16, 0.62) 100%
+    );
+  }
 }
