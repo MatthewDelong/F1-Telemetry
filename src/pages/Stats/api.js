@@ -44,7 +44,30 @@ async function cached(url, pick) {
 }
 const jget = (path) => cached(BASE + path, (j) => j.MRData);
 
+const RAW_STATS_CACHE =
+  'https://raw.githubusercontent.com/MatthewDelong/F1-Telemetry/main/public/stats_cache/';
+const LOCAL_STATS_CACHE = `${import.meta.env.BASE_URL}stats_cache/`;
+
+async function fetchStaticStatsJson(path) {
+  const candidates = import.meta.env.PROD
+    ? [`${RAW_STATS_CACHE}${path}`, `${LOCAL_STATS_CACHE}${path}`]
+    : [`${LOCAL_STATS_CACHE}${path}`];
+
+  for (const url of candidates) {
+    try {
+      const r = await fetch(url, { cache: 'no-cache' });
+      if (r.ok) {
+        return await r.json();
+      }
+    } catch {
+      // Try next candidate
+    }
+  }
+  return null;
+}
+
 // Pre-built files (made by scripts/build-cache.mjs) come first, so most page loads make no API calls.
+// In PROD we read from raw GitHub (main) first so GitHub Actions updates show immediately without redeploying.
 // A missing file falls back to the live API. "no-cache" makes the browser check for a newer copy each visit.
 const files = new Map();
 function staticJson(path) {
@@ -54,9 +77,7 @@ function staticJson(path) {
   if (hit && (isPast || Date.now() - hit.at < MAX_AGE)) {
     return hit.value;
   }
-  const value = fetch(`${import.meta.env.BASE_URL}stats_cache/${path}`, { cache: 'no-cache' })
-    .then((r) => (r.ok && (r.headers.get('content-type') || '').includes('json') ? r.json() : null))
-    .catch(() => null);
+  const value = fetchStaticStatsJson(path);
   files.set(path, { at: Date.now(), value });
   return value;
 }
@@ -257,9 +278,7 @@ export async function getStints(season, rounds, driver) {
 let crashDamagePromise;
 export function getCrashDamage() {
   if (!crashDamagePromise) {
-    crashDamagePromise = fetch(`${import.meta.env.BASE_URL}stats_cache/crash-damage.json`, { cache: 'no-cache' })
-      .then((res) => (res.ok ? res.json() : null))
-      .catch(() => null);
+    crashDamagePromise = fetchStaticStatsJson('crash-damage.json');
   }
   return crashDamagePromise;
 }
