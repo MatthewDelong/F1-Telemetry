@@ -332,7 +332,7 @@ const RaceCalendar2027 = ({ onRaceClick }) => {
       />
       <div className="text-center mb-16 border-b-2 border-[#e10600] pb-8 relative z-10">
         <h2 className="text-[1.1rem] font-black tracking-widest text-white uppercase m-0">
-          FORMULA 1 2027 CALENDAR <span className="text-amber-500/80 ml-2 text-[0.85rem]">(PREVIEW)</span>
+          FORMULA 1 2027 CALENDAR
         </h2>
         <p className="text-neutral-500 text-[0.65rem] font-bold uppercase tracking-widest mt-3">
           Click any race to preview circuit details

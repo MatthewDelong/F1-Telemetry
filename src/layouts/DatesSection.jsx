@@ -54,16 +54,18 @@ const DatesSection = () => {
 
   const getCircuitDetails = (track) => {
     if (!track) return null;
-    let key = track.circuitKey ? track.circuitKey.split(".").pop() : track.city.split(",")[0].toLowerCase().replace(/ /g, "_");
-    
+    let key = track.circuitKey
+      ? track.circuitKey.split(".").pop()
+      : track.city.split(",")[0].toLowerCase().replace(/ /g, "_");
+
     const keyMap = {
-      "cota": "americas",
-      "hermanos_rodriguez": "rodriguez",
-      "vegas_strip": "vegas",
-      "gilles_villeneuve": "villeneuve",
-      "monte_carlo": "monaco"
+      cota: "americas",
+      hermanos_rodriguez: "rodriguez",
+      vegas_strip: "vegas",
+      gilles_villeneuve: "villeneuve",
+      monte_carlo: "monaco",
     };
-    
+
     key = keyMap[key] || key;
     return circuitDetails[key];
   };
@@ -96,7 +98,7 @@ const DatesSection = () => {
             animate={is2027InView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            Look ahead — the provisional 2027 F1 Race Calendar
+            Look ahead — 2027 F1 Race Calendar
           </motion.p>
 
           <motion.div
@@ -163,7 +165,8 @@ const DatesSection = () => {
                     <div className="w-1.5 h-1.5 rounded-full bg-neutral-600"></div>
                     <div className="flex items-center gap-3">
                       <span className="text-[#e10600]">Circuit:</span>{" "}
-                      {CIRCUIT_NAMES[selectedTrack2027.circuitKey] || selectedTrack2027.city}
+                      {CIRCUIT_NAMES[selectedTrack2027.circuitKey] ||
+                        selectedTrack2027.city}
                     </div>
                     {selectedTrack2027.isSprint && (
                       <>
@@ -181,20 +184,36 @@ const DatesSection = () => {
                     return (
                       <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 w-full">
                         <div className="flex items-center gap-2 bg-black/60 px-5 py-2.5 rounded-full backdrop-blur-md border border-white/10 shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
-                          <span className="text-[#e10600] font-bold uppercase tracking-widest text-xs md:text-sm">First GP:</span>
-                          <span className="text-white font-black text-xs md:text-sm">{details.firstGrandPrix}</span>
+                          <span className="text-[#e10600] font-bold uppercase tracking-widest text-xs md:text-sm">
+                            First GP:
+                          </span>
+                          <span className="text-white font-black text-xs md:text-sm">
+                            {details.firstGrandPrix}
+                          </span>
                         </div>
                         <div className="flex items-center gap-2 bg-black/60 px-5 py-2.5 rounded-full backdrop-blur-md border border-white/10 shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
-                          <span className="text-[#e10600] font-bold uppercase tracking-widest text-xs md:text-sm">Laps:</span>
-                          <span className="text-white font-black text-xs md:text-sm">{details.raceLaps}</span>
+                          <span className="text-[#e10600] font-bold uppercase tracking-widest text-xs md:text-sm">
+                            Laps:
+                          </span>
+                          <span className="text-white font-black text-xs md:text-sm">
+                            {details.raceLaps}
+                          </span>
                         </div>
                         <div className="flex items-center gap-2 bg-black/60 px-5 py-2.5 rounded-full backdrop-blur-md border border-white/10 shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
-                          <span className="text-[#e10600] font-bold uppercase tracking-widest text-xs md:text-sm">Length:</span>
-                          <span className="text-white font-black text-xs md:text-sm">{details.length}</span>
+                          <span className="text-[#e10600] font-bold uppercase tracking-widest text-xs md:text-sm">
+                            Length:
+                          </span>
+                          <span className="text-white font-black text-xs md:text-sm">
+                            {details.length}
+                          </span>
                         </div>
                         <div className="flex items-center gap-2 bg-black/60 px-5 py-2.5 rounded-full backdrop-blur-md border border-white/10 shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
-                          <span className="text-[#e10600] font-bold uppercase tracking-widest text-xs md:text-sm">Corners:</span>
-                          <span className="text-white font-black text-xs md:text-sm">{details.corners}</span>
+                          <span className="text-[#e10600] font-bold uppercase tracking-widest text-xs md:text-sm">
+                            Corners:
+                          </span>
+                          <span className="text-white font-black text-xs md:text-sm">
+                            {details.corners}
+                          </span>
                         </div>
                       </div>
                     );
