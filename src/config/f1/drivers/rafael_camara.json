@@ -2,7 +2,7 @@
     "driverId": "rafael_camara",
     "driverCode": "CAM",
     "driverNumber": "51",
-    "lastUpdate": "2026-11-30T05:14:57.720455",
+    "lastUpdate": "2026-12-06T19:12:46.073113",
     "totalWins": 0,
     "totalPodiums": 0,
     "totalPoles": 0,
@@ -32,7 +32,8 @@
         "2026": {
             "Brazil Grand Prix": "1:14.369",
             "Las Vegas Grand Prix": "1:37.900",
-            "Qatar Grand Prix": "1:27.596"
+            "Qatar Grand Prix": "1:27.596",
+            "Abu Dhabi Grand Prix": "1:28.799"
         }
     },
     "finalStandings": {
@@ -54,6 +55,9 @@
                 },
                 "Qatar Grand Prix": {
                     "points": 0
+                },
+                "Abu Dhabi Grand Prix": {
+                    "points": 0
                 }
             }
         }
@@ -64,7 +68,8 @@
             "positions": {
                 "Brazil Grand Prix": "20",
                 "Las Vegas Grand Prix": "16",
-                "Qatar Grand Prix": "16"
+                "Qatar Grand Prix": "16",
+                "Abu Dhabi Grand Prix": "15"
             }
         }
     },
@@ -74,7 +79,8 @@
             "positions": {
                 "Brazil Grand Prix": "11",
                 "Las Vegas Grand Prix": "15",
-                "Qatar Grand Prix": "18"
+                "Qatar Grand Prix": "18",
+                "Abu Dhabi Grand Prix": "18"
             }
         }
     },
@@ -95,6 +101,11 @@
                 "Qatar Grand Prix": [
                     "",
                     "",
+                    "N/A"
+                ],
+                "Abu Dhabi Grand Prix": [
+                    "1:26.458",
+                    "N/A",
                     "N/A"
                 ]
             }
@@ -135,10 +146,10 @@
         }
     },
     "avgRacePositions": {
-        "2026": 17.333333333333332
+        "2026": 16.75
     },
     "avgQualiPositions": {
-        "2026": 14.666666666666666
+        "2026": 15.5
     },
     "rates": {
         "wins": {
@@ -165,7 +176,8 @@
         "2026": {
             "Brazil Grand Prix": -9,
             "Las Vegas Grand Prix": -1,
-            "Qatar Grand Prix": 2
+            "Qatar Grand Prix": 2,
+            "Abu Dhabi Grand Prix": 3
         }
     }
 }

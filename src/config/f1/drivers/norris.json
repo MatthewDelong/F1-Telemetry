@@ -2,16 +2,16 @@
     "driverId": "norris",
     "driverCode": "NOR",
     "driverNumber": "1",
-    "lastUpdate": "2026-11-30T05:14:57.720251",
+    "lastUpdate": "2026-12-06T19:12:46.072910",
     "totalWins": 14,
     "totalPodiums": 51,
     "totalPoles": 20,
     "totalDNFs": 17,
     "totalRaces": 167,
-    "winRate": 0.08092485549132948,
-    "podiumRate": 0.2947976878612717,
-    "poleRate": 0.11560693641618497,
-    "dnfRate": 0.09826589595375723,
+    "winRate": 0.08045977011494253,
+    "podiumRate": 0.29310344827586204,
+    "poleRate": 0.11494252873563218,
+    "dnfRate": 0.09770114942528736,
     "seasonWins": {
         "2019": 0,
         "2020": 0,
@@ -376,7 +376,8 @@
             "Mexico Grand Prix": "1:19.800",
             "Brazil Grand Prix": "1:12.983",
             "Las Vegas Grand Prix": "1:36.182",
-            "Qatar Grand Prix": "1:26.171"
+            "Qatar Grand Prix": "1:26.171",
+            "Abu Dhabi Grand Prix": "1:27.949"
         }
     },
     "finalStandings": {
@@ -417,8 +418,8 @@
         },
         "2026": {
             "year": "2026",
-            "position": "5",
-            "points": "274"
+            "position": "4",
+            "points": "286"
         }
     },
     "posAfterRace": {
@@ -978,6 +979,9 @@
                 },
                 "Qatar Grand Prix": {
                     "points": 274
+                },
+                "Abu Dhabi Grand Prix": {
+                    "points": 286
                 }
             }
         }
@@ -1186,7 +1190,8 @@
                 "Mexico Grand Prix": "5",
                 "Brazil Grand Prix": "1",
                 "Las Vegas Grand Prix": "2",
-                "Qatar Grand Prix": "5"
+                "Qatar Grand Prix": "5",
+                "Abu Dhabi Grand Prix": "4"
             }
         }
     },
@@ -1394,7 +1399,8 @@
                 "Mexico Grand Prix": "6",
                 "Brazil Grand Prix": "1",
                 "Las Vegas Grand Prix": "3",
-                "Qatar Grand Prix": "3"
+                "Qatar Grand Prix": "3",
+                "Abu Dhabi Grand Prix": "7"
             }
         }
     },
@@ -1586,7 +1592,8 @@
             "Mexico Grand Prix": 1,
             "Brazil Grand Prix": 0,
             "Las Vegas Grand Prix": 1,
-            "Qatar Grand Prix": -2
+            "Qatar Grand Prix": -2,
+            "Abu Dhabi Grand Prix": 3
         }
     },
     "driverQualifyingTimes": {
@@ -2485,6 +2492,11 @@
                     "",
                     "",
                     ""
+                ],
+                "Abu Dhabi Grand Prix": [
+                    "1:25.303",
+                    "1:24.534",
+                    "1:24.309"
                 ]
             }
         }
@@ -2497,7 +2509,7 @@
         "2023": 8.0,
         "2024": 4.291666666666667,
         "2025": 4.25,
-        "2026": 6.7727272727272725
+        "2026": 6.6521739130434785
     },
     "avgQualiPositions": {
         "2019": 9.428571428571429,
@@ -2507,7 +2519,7 @@
         "2023": 8.136363636363637,
         "2024": 3.5416666666666665,
         "2025": 2.9583333333333335,
-        "2026": 4.909090909090909
+        "2026": 5.0
     },
     "rates": {
         "wins": {
@@ -2518,7 +2530,7 @@
             "2023": 0.0,
             "2024": 0.16666666666666666,
             "2025": 0.2916666666666667,
-            "2026": 0.13636363636363635
+            "2026": 0.13043478260869565
         },
         "podiums": {
             "2019": 0.0,
@@ -2528,7 +2540,7 @@
             "2023": 0.3181818181818182,
             "2024": 0.5416666666666666,
             "2025": 0.75,
-            "2026": 0.3181818181818182
+            "2026": 0.30434782608695654
         },
         "poles": {
             "2019": 0.0,
@@ -2538,7 +2550,7 @@
             "2023": 0.0,
             "2024": 0.3333333333333333,
             "2025": 0.2916666666666667,
-            "2026": 0.18181818181818182
+            "2026": 0.17391304347826086
         },
         "DNFs": {
             "2019": 0.2857142857142857,
@@ -2556,19 +2568,19 @@
             "wins": 1.75,
             "podiums": 6.375,
             "poles": 2.5,
-            "points": 213.0
+            "points": 214.5
         },
         "std": {
             "wins": 2.48746859276655,
             "podiums": 5.956876278721928,
             "poles": 3.1622776601683795,
-            "points": 125.12393855693642
+            "points": 125.91564636692296
         },
         "cv": {
             "wins": 1.4214106244380285,
             "podiums": 0.9344119652897142,
             "poles": 1.2649110640673518,
-            "points": 0.5874363312532227
+            "points": 0.5870193303819252
         }
     },
     "peakSeason": {

@@ -2,7 +2,7 @@
     "driverId": "lawson",
     "driverCode": "LAW",
     "driverNumber": "30",
-    "lastUpdate": "2026-11-30T05:14:57.720312",
+    "lastUpdate": "2026-12-06T19:12:46.073071",
     "totalWins": 0,
     "totalPodiums": 0,
     "totalPoles": 0,
@@ -11,7 +11,7 @@
     "winRate": 0.0,
     "podiumRate": 0.0,
     "poleRate": 0.0,
-    "dnfRate": 0.22807017543859648,
+    "dnfRate": 0.22413793103448276,
     "seasonWins": {
         "2023": 0,
         "2024": 0,
@@ -134,7 +134,8 @@
             "Mexico Grand Prix": "1:20.713",
             "Brazil Grand Prix": "1:13.495",
             "Las Vegas Grand Prix": "1:35.591",
-            "Qatar Grand Prix": "1:27.296"
+            "Qatar Grand Prix": "1:27.296",
+            "Abu Dhabi Grand Prix": "1:29.659"
         }
     },
     "finalStandings": {
@@ -348,6 +349,9 @@
                 },
                 "Qatar Grand Prix": {
                     "points": 91
+                },
+                "Abu Dhabi Grand Prix": {
+                    "points": 91
                 }
             }
         }
@@ -424,7 +428,8 @@
                 "Mexico Grand Prix": "7",
                 "Brazil Grand Prix": "7",
                 "Las Vegas Grand Prix": "14",
-                "Qatar Grand Prix": "9"
+                "Qatar Grand Prix": "9",
+                "Abu Dhabi Grand Prix": "13"
             }
         }
     },
@@ -500,7 +505,8 @@
                 "Mexico Grand Prix": "22",
                 "Brazil Grand Prix": "3",
                 "Las Vegas Grand Prix": "7",
-                "Qatar Grand Prix": "10"
+                "Qatar Grand Prix": "10",
+                "Abu Dhabi Grand Prix": "10"
             }
         }
     },
@@ -568,7 +574,8 @@
             "Mexico Grand Prix": 15,
             "Brazil Grand Prix": -4,
             "Las Vegas Grand Prix": -7,
-            "Qatar Grand Prix": 1
+            "Qatar Grand Prix": 1,
+            "Abu Dhabi Grand Prix": -3
         }
     },
     "driverQualifyingTimes": {
@@ -871,6 +878,11 @@
                     "",
                     "",
                     ""
+                ],
+                "Abu Dhabi Grand Prix": [
+                    "1:25.375",
+                    "1:25.053",
+                    "1:25.219"
                 ]
             }
         }
@@ -879,13 +891,13 @@
         "2023": 12.2,
         "2024": 13.5,
         "2025": 12.791666666666666,
-        "2026": 9.227272727272727
+        "2026": 9.391304347826088
     },
     "avgQualiPositions": {
         "2023": 14.2,
         "2024": 12.666666666666666,
         "2025": 12.541666666666666,
-        "2026": 10.681818181818182
+        "2026": 10.652173913043478
     },
     "rates": {
         "wins": {

@@ -2,16 +2,16 @@
     "driverId": "sainz",
     "driverCode": "SAI",
     "driverNumber": "55",
-    "lastUpdate": "2026-11-30T05:14:57.720432",
+    "lastUpdate": "2026-12-06T19:12:46.073089",
     "totalWins": 4,
     "totalPodiums": 29,
     "totalPoles": 5,
     "totalDNFs": 49,
     "totalRaces": 247,
-    "winRate": 0.015810276679841896,
-    "podiumRate": 0.11462450592885376,
-    "poleRate": 0.019762845849802372,
-    "dnfRate": 0.19367588932806323,
+    "winRate": 0.015748031496062992,
+    "podiumRate": 0.1141732283464567,
+    "poleRate": 0.01968503937007874,
+    "dnfRate": 0.19291338582677164,
     "seasonWins": {
         "2015": 0,
         "2016": 0,
@@ -489,7 +489,8 @@
             "Mexico Grand Prix": "1:21.339",
             "Brazil Grand Prix": "1:14.613",
             "Las Vegas Grand Prix": "1:36.716",
-            "Qatar Grand Prix": "1:28.539"
+            "Qatar Grand Prix": "1:28.539",
+            "Abu Dhabi Grand Prix": "1:29.357"
         }
     },
     "finalStandings": {
@@ -1371,6 +1372,9 @@
                 },
                 "Qatar Grand Prix": {
                     "points": 11
+                },
+                "Abu Dhabi Grand Prix": {
+                    "points": 11
                 }
             }
         }
@@ -1675,7 +1679,8 @@
                 "Mexico Grand Prix": "12",
                 "Brazil Grand Prix": "19",
                 "Las Vegas Grand Prix": "8",
-                "Qatar Grand Prix": "15"
+                "Qatar Grand Prix": "15",
+                "Abu Dhabi Grand Prix": "14"
             }
         }
     },
@@ -1978,7 +1983,8 @@
                 "Mexico Grand Prix": "15",
                 "Brazil Grand Prix": "12",
                 "Las Vegas Grand Prix": "20",
-                "Qatar Grand Prix": "16"
+                "Qatar Grand Prix": "16",
+                "Abu Dhabi Grand Prix": "15"
             }
         }
     },
@@ -2257,7 +2263,8 @@
             "Mexico Grand Prix": 3,
             "Brazil Grand Prix": -7,
             "Las Vegas Grand Prix": 12,
-            "Qatar Grand Prix": 1
+            "Qatar Grand Prix": 1,
+            "Abu Dhabi Grand Prix": 1
         }
     },
     "driverQualifyingTimes": {
@@ -3562,6 +3569,11 @@
                     "",
                     "N/A",
                     "N/A"
+                ],
+                "Abu Dhabi Grand Prix": [
+                    "1:26.051",
+                    "1:25.801",
+                    "N/A"
                 ]
             }
         }
@@ -3578,7 +3590,7 @@
         "2023": 7.5,
         "2024": 5.695652173913044,
         "2025": 12.166666666666666,
-        "2026": 14.409090909090908
+        "2026": 14.391304347826088
     },
     "avgQualiPositions": {
         "2015": 11.38888888888889,
@@ -3592,7 +3604,7 @@
         "2023": 5.363636363636363,
         "2024": 5.521739130434782,
         "2025": 11.0,
-        "2026": 15.772727272727273
+        "2026": 15.73913043478261
     },
     "rates": {
         "wins": {
