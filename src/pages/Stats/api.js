@@ -48,7 +48,7 @@ const RAW_STATS_CACHE =
   'https://raw.githubusercontent.com/MatthewDelong/F1-Telemetry/main/public/stats_cache/';
 const LOCAL_STATS_CACHE = `${import.meta.env.BASE_URL}stats_cache/`;
 
-async function fetchStaticStatsJson(path) {
+export async function fetchStaticStatsJson(path) {
   const candidates = import.meta.env.PROD
     ? [`${RAW_STATS_CACHE}${path}`, `${LOCAL_STATS_CACHE}${path}`]
     : [`${LOCAL_STATS_CACHE}${path}`];
