@@ -270,7 +270,8 @@ export function RaceResultsPageF2({ selectedYear, championshipLevel }) {
               r.circuitId === circuit.circuitId ||
               normalize(r.raceName) === normalize(circuit.raceName)
             );
-            const rData = allResults.find(r => r.circuitId === circuit.circuitId);
+            const normId = (id) => (id || '').toLowerCase().replace(/-/g, '_');
+            const rData = allResults.find(r => normId(r.circuitId) === normId(circuit.circuitId));
             return (
               <Top3Drivers
                 ref={el => circuitRefs.current[index] = el}

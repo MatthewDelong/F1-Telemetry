@@ -257,7 +257,9 @@ def main():
         "monza": "monza",
         "baku": "baku",
         "lusail": "losail",
-        "yas-island": "yas_marina"
+        "yas-island": "yas_marina",
+        "yas-marina": "yas_marina",
+        "abu-dhabi": "yas_marina"
     }
     circuit_id = c_map.get(circuit_id, circuit_id)
     
