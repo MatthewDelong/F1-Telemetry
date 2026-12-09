@@ -184,7 +184,7 @@ export const TeamCards = ({ selectedYear }) => {
           <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0c]/60 via-transparent to-black/20" />
         </div>
         <h1 className="relative z-10 tracking-sm uppercase gradient-text-light text-center text-4xl sm:text-5xl md:text-6xl font-display drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)] px-16">
-          2026 Team Garages
+          2027 Team Garages
         </h1>
       </div>
 

@@ -1422,7 +1422,7 @@ def remove_jak_crawford():
     import json
     import os
     print("==========Removing Jak Crawford==========")
-    path = os.path.join(os.path.dirname(__file__), 'constructors', '2026', 'aston_martin.json')
+    path = os.path.join(os.path.dirname(__file__), 'constructors', '2027', 'aston_martin.json')
     try:
         if os.path.exists(path):
             with open(path, 'r', encoding='utf-8-sig') as file:

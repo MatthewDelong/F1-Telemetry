@@ -124,7 +124,20 @@ export const TEAM_PRINCIPALS = {
     haas: { name: "Ayao Komatsu", role: "Team Principal" },
     audi: { name: "Mattia Binotto", role: "CEO & Team Principal" },
     alpine: { name: "Flavio Briatore", role: "Team Principal" },
-    cadillac: { name: "Graeme Lowdon", role: "Team Principal" },
+    cadillac: { name: "Marcin Budkowski", role: "Team Principal" },
+  },
+  2027: {
+    mclaren: { name: "Andrea Stella", role: "Team Principal" },
+    mercedes: { name: "Toto Wolff", role: "CEO & Team Principal" },
+    red_bull: { name: "Laurent Mekies", role: "CEO & Team Principal" },
+    ferrari: { name: "Frédéric Vasseur", role: "Team Principal" },
+    williams: { name: "James Vowles", role: "Team Principal" },
+    rb: { name: "Alan Permane", role: "Team Principal" },
+    aston_martin: { name: "Adrian Newey", role: "Team Principal" },
+    haas: { name: "Ayao Komatsu", role: "Team Principal" },
+    audi: { name: "Mattia Binotto", role: "CEO & Team Principal" },
+    alpine: { name: "Flavio Briatore", role: "Team Principal" },
+    cadillac: { name: "Marcin Budkowski", role: "Team Principal" },
   },
 };
 
