@@ -13,6 +13,7 @@
     "@react-three/fiber": "^9.7.0",
     "@tweenjs/tween.js": "^23.1.1",
     "axios": "^1.14.0",
+    "caniuse-lite": "^1.0.30001832",
     "classnames": "^2.5.1",
     "d3": "^7.9.0",
     "flowbite": "^4.0.1",
@@ -99,5 +100,12 @@
     "vite-plugin-sitemap": "^0.8.2",
     "vite-plugin-svgr": "^5.2.0",
     "vitest": "^4.1.9"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.5.6": true,
+    "onnxruntime-node@1.17.3": true,
+    "ffmpeg-static@5.3.0": true,
+    "sharp@0.32.6": true,
+    "sharp@0.34.5": true
   }
 }
