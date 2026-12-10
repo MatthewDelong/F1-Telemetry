@@ -4,6 +4,7 @@ import RaceCalendar2027 from "../components/RaceCalendar2027";
 import Drivers2027Section from "./Drivers2027Section";
 import ProceduralTrackBackground from "../components/ProceduralTrackBackground";
 import circuitDetails from "../config/circuitDetails.json";
+import { useFitToScreen } from "../utils/useFitToScreen";
 
 const CIRCUIT_NAMES = {
   "f1.circuits.albert_park": "Albert Park Grand Prix Circuit",
@@ -70,6 +71,8 @@ const DatesSection = () => {
     return circuitDetails[key];
   };
   const section2027Ref = useRef(null);
+  const box2027Ref = useRef(null);
+  useFitToScreen(section2027Ref, box2027Ref);
   const is2027InView = useInView(section2027Ref, {
     once: true,
     margin: "-100px",
@@ -80,12 +83,12 @@ const DatesSection = () => {
       {/* 2027 Calendar — own snap section */}
       <section
         ref={section2027Ref}
-        className="min-h-screen snap-start scroll-mt-24 flex flex-col items-center max-md:justify-start md:justify-center px-4 md:px-16 max-md:bg-neutral-950 relative max-md:pt-[120px] max-md:pb-[80px] md:py-32"
+        className="min-h-screen snap-start scroll-mt-24 flex flex-col items-center max-md:justify-start md:justify-center px-4 md:px-16 max-md:bg-neutral-950 relative max-md:pt-[120px] max-md:pb-[80px] md:scroll-mt-0 md:pt-[calc(var(--header-h,11rem)+1rem)] md:pb-16 lg:pb-2"
       >
-        <div className={BOX_CLASSES}>
+        <div ref={box2027Ref} className={`${BOX_CLASSES} lg:!py-4`}>
           <CalendarBackdrop />
           <motion.h2
-            className="heading-2 uppercase mb-8"
+            className="heading-2 uppercase mb-8 lg:mb-1"
             initial={{ opacity: 0, y: 30 }}
             animate={is2027InView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
@@ -93,7 +96,7 @@ const DatesSection = () => {
             2027 F1 Race Calendar
           </motion.h2>
           <motion.p
-            className="text-neutral-400 text-2xl mb-48 max-w-2xl mx-auto"
+            className="text-neutral-400 text-2xl mb-48 lg:mb-4 lg:text-xl max-w-2xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             animate={is2027InView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}

@@ -20,6 +20,7 @@ import { RACES_DATA } from "../config/f1/globeRaces.js";
 import { RACES_DATA_2027 } from "../config/f1/globeRaces2027.js";
 import teamColorsData from "../utils/teamColors.json";
 import raceDetails from "../config/f1/raceDetails.json";
+import { useHeaderOffset } from "../utils/useHeaderOffset";
 
 const currentYear = getCurrentYear();
 const HERO_BACKGROUND_IMAGES = [
@@ -46,6 +47,8 @@ export function LandingPage() {
       : false,
   );
   const selectedYear = currentYear;
+
+  useHeaderOffset("news-ticker");
 
   useEffect(() => {
     const fetchData = async () => {
@@ -369,7 +372,11 @@ export function LandingPage() {
                   style={{ height: "14px", borderRadius: "2px" }}
                 />
               )}
-              <ChampionBadge code={driver.code} size="sm" style={{ position: "static" }} />
+              <ChampionBadge
+                code={driver.code}
+                size="sm"
+                style={{ position: "static" }}
+              />
             </div>
           </div>
           {/* Team name */}

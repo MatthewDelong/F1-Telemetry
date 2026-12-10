@@ -3,9 +3,9 @@
     "xmlns": "",
     "series": "f1",
     "url": "https://api.jolpi.ca/ergast/f1/2026/drivers/",
-    "limit": "24",
+    "limit": "30",
     "offset": "0",
-    "total": "35",
+    "total": "37",
     "DriverTable": {
       "season": "2026",
       "Drivers": [
@@ -34,10 +34,19 @@
           "permanentNumber": "12",
           "code": "ANT",
           "url": "https://en.wikipedia.org/wiki/Andrea_Kimi_Antonelli",
-          "givenName": "Kimi",
+          "givenName": "Andrea Kimi",
           "familyName": "Antonelli",
           "dateOfBirth": "2006-08-25",
           "nationality": "Italian"
+        },
+        {
+          "driverId": "paul_aron",
+          "code": "ARO",
+          "url": "https://en.wikipedia.org/wiki/Paul_Aron",
+          "givenName": "Paul",
+          "familyName": "Aron",
+          "dateOfBirth": "2004-02-04",
+          "nationality": "Estonian"
         },
         {
           "driverId": "bearman",
@@ -48,6 +57,16 @@
           "familyName": "Bearman",
           "dateOfBirth": "2005-05-08",
           "nationality": "British"
+        },
+        {
+          "driverId": "dino_beganovic",
+          "permanentNumber": "38",
+          "code": "BEG",
+          "url": "https://en.wikipedia.org/wiki/Dino_Beganovic",
+          "givenName": "Dino",
+          "familyName": "Beganovic",
+          "dateOfBirth": "2004-01-19",
+          "nationality": "Swedish"
         },
         {
           "driverId": "bortoleto",
@@ -70,6 +89,26 @@
           "nationality": "Finnish"
         },
         {
+          "driverId": "luke_browning",
+          "permanentNumber": "46",
+          "code": "BRO",
+          "url": "https://en.wikipedia.org/wiki/Luke_Browning",
+          "givenName": "Luke",
+          "familyName": "Browning",
+          "dateOfBirth": "2002-01-31",
+          "nationality": "British"
+        },
+        {
+          "driverId": "rafael_camara",
+          "permanentNumber": "51",
+          "code": "CAM",
+          "url": "https://en.wikipedia.org/wiki/Rafael_C%C3%A2mara",
+          "givenName": "Rafael",
+          "familyName": "Camara",
+          "dateOfBirth": "2005-05-05",
+          "nationality": "Brazilian"
+        },
+        {
           "driverId": "colapinto",
           "permanentNumber": "43",
           "code": "COL",
@@ -78,6 +117,26 @@
           "familyName": "Colapinto",
           "dateOfBirth": "2003-05-27",
           "nationality": "Argentine"
+        },
+        {
+          "driverId": "jak_crawford",
+          "permanentNumber": "34",
+          "code": "CRA",
+          "url": "https://en.wikipedia.org/wiki/Jak_Crawford",
+          "givenName": "Jak",
+          "familyName": "Crawford",
+          "dateOfBirth": "2005-05-02",
+          "nationality": "American"
+        },
+        {
+          "driverId": "leonardo_fornaroli",
+          "permanentNumber": "67",
+          "code": "FOR",
+          "url": "https://en.wikipedia.org/wiki/Leonardo_Fornaroli",
+          "givenName": "Leonardo",
+          "familyName": "Fornaroli",
+          "dateOfBirth": "2004-12-03",
+          "nationality": "Italian"
         },
         {
           "driverId": "gasly",
@@ -110,6 +169,15 @@
           "nationality": "British"
         },
         {
+          "driverId": "colton_herta",
+          "code": "HER",
+          "url": "https://en.wikipedia.org/wiki/Colton_Herta",
+          "givenName": "Colton",
+          "familyName": "Herta",
+          "dateOfBirth": "2000-03-30",
+          "nationality": "American"
+        },
+        {
           "driverId": "ryo_hirakawa",
           "permanentNumber": "50",
           "code": "HIR",
@@ -128,6 +196,16 @@
           "familyName": "Hülkenberg",
           "dateOfBirth": "1987-08-19",
           "nationality": "German"
+        },
+        {
+          "driverId": "ayumu_iwasa",
+          "permanentNumber": "36",
+          "code": "IWA",
+          "url": "https://en.wikipedia.org/wiki/Ayumu_Iwasa",
+          "givenName": "Ayumu",
+          "familyName": "Iwasa",
+          "dateOfBirth": "2001-09-22",
+          "nationality": "Japanese"
         },
         {
           "driverId": "lawson",
@@ -158,6 +236,16 @@
           "familyName": "Lindblad",
           "dateOfBirth": "2007-08-08",
           "nationality": "British"
+        },
+        {
+          "driverId": "gabriele_mini",
+          "permanentNumber": "61",
+          "code": "MIN",
+          "url": "https://en.wikipedia.org/wiki/Gabriele_Mini",
+          "givenName": "Gabriele",
+          "familyName": "Mini",
+          "dateOfBirth": "2005-03-20",
+          "nationality": "Italian"
         },
         {
           "driverId": "norris",
@@ -218,36 +306,6 @@
           "familyName": "Sainz",
           "dateOfBirth": "1994-09-01",
           "nationality": "Spanish"
-        },
-        {
-          "driverId": "stroll",
-          "permanentNumber": "18",
-          "code": "STR",
-          "url": "http://en.wikipedia.org/wiki/Lance_Stroll",
-          "givenName": "Lance",
-          "familyName": "Stroll",
-          "dateOfBirth": "1998-10-29",
-          "nationality": "Canadian"
-        },
-        {
-          "driverId": "tsunoda",
-          "permanentNumber": "22",
-          "code": "TSU",
-          "url": "http://en.wikipedia.org/wiki/Yuki_Tsunoda",
-          "givenName": "Yuki",
-          "familyName": "Tsunoda",
-          "dateOfBirth": "2000-05-11",
-          "nationality": "Japanese"
-        },
-        {
-          "driverId": "max_verstappen",
-          "permanentNumber": "3",
-          "code": "VER",
-          "url": "http://en.wikipedia.org/wiki/Max_Verstappen",
-          "givenName": "Max",
-          "familyName": "Verstappen",
-          "dateOfBirth": "1997-09-30",
-          "nationality": "Dutch"
         }
       ]
     }

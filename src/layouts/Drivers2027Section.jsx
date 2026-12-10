@@ -102,7 +102,12 @@ const getTeamHex = (teamId) => {
   return `#${hex}`;
 };
 
-const DARK_LOGO_TEAMS = new Set(["audi", "aston_martin", "cadillac", "mercedes"]);
+const DARK_LOGO_TEAMS = new Set([
+  "audi",
+  "aston_martin",
+  "cadillac",
+  "mercedes",
+]);
 
 const TeamPairing = ({ team, index, isInView }) => {
   const color = getTeamHex(team.id);
@@ -121,18 +126,18 @@ const TeamPairing = ({ team, index, isInView }) => {
       initial={{ opacity: 0, y: 18 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.45, delay: 0.06 * index }}
-      className="group relative flex flex-col items-center w-full max-w-[34rem] mx-auto"
+      className="group relative flex flex-col items-center w-full max-w-[34rem] lg:max-w-[28rem] mx-auto"
     >
       {/* Headshots + centered team logo */}
-      <div className="relative flex items-end justify-center w-full h-[8.2rem] sm:h-[9.2rem] px-2">
+      <div className="relative flex items-end justify-center w-full h-[8.2rem] sm:h-[9.2rem] lg:h-[calc(var(--shot)+0.2rem)] px-2">
         <img
           src={`/images/2026/drivers/${team.drivers[0].code}.png`}
           alt={team.drivers[0].name}
           loading="lazy"
-          className="h-[8rem] sm:h-[9rem] w-auto object-contain object-bottom drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover:scale-[1.04] -mr-2"
+          className="h-[8rem] sm:h-[9rem] lg:h-[var(--shot)] w-auto object-contain object-bottom drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover:scale-[1.04] -mr-2"
         />
 
-        <div className="flex items-center justify-center w-[4.4rem] h-[4.4rem] sm:w-[5rem] sm:h-[5rem] mb-4 mx-1 shrink-0 rounded-full bg-black/55 border border-white/10 backdrop-blur-sm p-2 shadow-lg z-10">
+        <div className="flex items-center justify-center w-[4.4rem] h-[4.4rem] sm:w-[5rem] sm:h-[5rem] lg:w-[calc(var(--shot)*0.55)] lg:h-[calc(var(--shot)*0.55)] lg:mb-2 lg:p-1.5 mb-4 mx-1 shrink-0 rounded-full bg-black/55 border border-white/10 backdrop-blur-sm p-2 shadow-lg z-10">
           <img
             src={`/images/2026/logos/${team.id}.webp`}
             alt={team.name}
@@ -153,7 +158,7 @@ const TeamPairing = ({ team, index, isInView }) => {
           src={`/images/2026/drivers/${team.drivers[1].code}.png`}
           alt={team.drivers[1].name}
           loading="lazy"
-          className="h-[8rem] sm:h-[9rem] w-auto object-contain object-bottom drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover:scale-[1.04] -ml-2"
+          className="h-[8rem] sm:h-[9rem] lg:h-[var(--shot)] w-auto object-contain object-bottom drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover:scale-[1.04] -ml-2"
         />
       </div>
 
@@ -163,10 +168,10 @@ const TeamPairing = ({ team, index, isInView }) => {
           <div
             key={d.code}
             style={plateStyle}
-            className="py-1.5 px-3 text-center border border-white/15"
+            className="py-1.5 lg:py-0.5 px-3 text-center border border-white/15"
           >
             <span
-              className={`font-display text-[1.1rem] sm:text-[1.25rem] font-bold uppercase tracking-wider leading-none block truncate ${
+              className={`font-display text-[1.1rem] sm:text-[1.25rem] lg:text-[1.05rem] font-bold uppercase tracking-wider leading-none block truncate ${
                 darkText ? "text-neutral-950" : "text-white drop-shadow-sm"
               }`}
             >
@@ -186,9 +191,9 @@ export default function Drivers2027Section() {
   return (
     <section
       ref={sectionRef}
-      className="min-h-screen snap-start scroll-mt-24 flex flex-col items-center max-md:justify-start md:justify-center px-4 md:px-16 max-md:bg-neutral-950 relative max-md:pt-[100px] max-md:pb-[80px] md:py-24"
+      className="min-h-screen snap-start scroll-mt-24 flex flex-col items-center max-md:justify-start md:justify-center px-4 md:px-16 max-md:bg-neutral-950 relative max-md:pt-[100px] max-md:pb-[80px] md:scroll-mt-0 md:pt-[calc(var(--header-h,11rem)+1rem)] md:pb-16 lg:pb-2 lg:[--shot:clamp(3.5rem,calc((100dvh_-_var(--header-h,11rem)_-_20rem)/5),9rem)]"
     >
-      <div className="relative isolate w-full max-w-[1360px] mx-auto text-center rounded-[2.5rem] border border-white/10 bg-[#080a10]/90 shadow-[0_0_60px_rgba(0,0,0,0.85)] px-6 py-14 md:px-14 md:py-20 overflow-hidden">
+      <div className="relative isolate w-full max-w-[1360px] mx-auto text-center rounded-[2.5rem] border border-white/10 bg-[#080a10]/90 shadow-[0_0_60px_rgba(0,0,0,0.85)] px-6 py-14 md:px-14 md:py-20 lg:py-4 overflow-hidden">
         {/* Dark carbon diagonal stripes + red F1 accent bars (adapted to site style) */}
         <div
           className="absolute inset-0 -z-10 pointer-events-none"
@@ -208,7 +213,7 @@ export default function Drivers2027Section() {
         />
 
         <motion.h2
-          className="heading-2 uppercase mb-6"
+          className="heading-2 uppercase mb-6 lg:mb-1"
           initial={{ opacity: 0, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.55 }}
@@ -216,7 +221,7 @@ export default function Drivers2027Section() {
           2027 F1 Driver Line-Up
         </motion.h2>
         <motion.p
-          className="text-neutral-400 text-xl sm:text-2xl mb-14 max-w-2xl mx-auto"
+          className="text-neutral-400 text-xl sm:text-2xl mb-14 lg:text-xl lg:mb-3 max-w-2xl mx-auto"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.55, delay: 0.15 }}
@@ -225,9 +230,9 @@ export default function Drivers2027Section() {
         </motion.p>
 
         {/* Desktop 3-column layout matching the graphic, responsive grid on smaller screens */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-10 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-10 lg:gap-6 items-center">
           {/* Left 5 Teams */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-8 lg:gap-2">
             {LEFT_TEAMS.map((team, idx) => (
               <TeamPairing
                 key={team.id}
@@ -239,12 +244,12 @@ export default function Drivers2027Section() {
           </div>
 
           {/* Center Emblem + Cadillac */}
-          <div className="flex flex-col items-center justify-between gap-12 py-4 lg:py-8 lg:px-6">
+          <div className="flex flex-col items-center justify-between gap-12 lg:gap-4 py-4 lg:py-0 lg:px-6">
             <motion.div
               initial={{ opacity: 0, scale: 0.92 }}
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="flex flex-col items-center justify-center px-8 py-10 rounded-[2rem] bg-white/[0.03] border border-white/10 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
+              className="flex flex-col items-center justify-center px-8 py-10 lg:py-4 rounded-[2rem] bg-white/[0.03] border border-white/10 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
             >
               <span className="font-display text-xs uppercase tracking-[0.4rem] text-[#e10600] font-bold mb-2">
                 Formula 1
@@ -264,7 +269,7 @@ export default function Drivers2027Section() {
           </div>
 
           {/* Right 5 Teams */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-8 lg:gap-2">
             {RIGHT_TEAMS.map((team, idx) => (
               <TeamPairing
                 key={team.id}

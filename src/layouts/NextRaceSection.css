@@ -377,3 +377,74 @@
     min-width: 60px;
   }
 }
+
+/* ===== LAPTOP / DESKTOP: two columns on one screen ===== */
+@media (min-width: 1024px) {
+  .next-race-box.next-race-box {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .f1-next-race.f1-next-race {
+    padding: 16px 24px;
+  }
+
+  .f1-next-race .next-race-header {
+    padding: 10px;
+    margin-bottom: 0;
+  }
+
+  .f1-next-race .next-race-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+    padding: 16px 0 0;
+  }
+
+  .f1-next-race .race-flag {
+    margin-bottom: 8px;
+  }
+
+  .f1-next-race .race-details h4 {
+    font-size: 1.6rem;
+    margin-bottom: 4px;
+  }
+
+  .f1-next-race .race-circuit {
+    margin-bottom: 12px;
+  }
+
+  .f1-next-race .race-datetime {
+    gap: 8px;
+  }
+
+  .f1-next-race .race-countdown {
+    margin-top: 16px;
+  }
+
+  .f1-next-race .countdown-value {
+    font-size: 1.8rem;
+    padding: 10px;
+  }
+
+  .f1-next-race .race-status-container {
+    flex-direction: row;
+    gap: 12px;
+    margin-top: 0;
+  }
+
+  .f1-next-race .indicator-dot {
+    margin-bottom: 0;
+  }
+
+  .f1-next-race .race-weather {
+    width: 100%;
+    margin: 0;
+  }
+
+  .f1-next-race .weather-forecast {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+}
