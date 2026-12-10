@@ -8,9 +8,9 @@ import { TeamDriverCard } from "../components/team-garages/TeamDriverCard";
 const teamPrincipals = {
   alpine: { name: "Flavio Briatore", nat: "Italian", year: "2025 – Present" },
   aston_martin: {
-    name: "Adrian Newey",
+    name: "Jonathan Wheatley",
     nat: "British",
-    year: "2026 – Present",
+    year: "2027 – Present",
   },
   audi: {
     name: "Mattia Binotto",
@@ -184,7 +184,7 @@ export const TeamCards = ({ selectedYear }) => {
           <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0c]/60 via-transparent to-black/20" />
         </div>
         <h1 className="relative z-10 tracking-sm uppercase gradient-text-light text-center text-4xl sm:text-5xl md:text-6xl font-display drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)] px-16">
-          2026 Team Garages
+          2027 Team Garages
         </h1>
       </div>
 
@@ -461,13 +461,13 @@ export const TeamCards = ({ selectedYear }) => {
                 className="team-driver-card__code"
                 style={{ color: "#0a0a0c", fontWeight: 700 }}
               >
-                2026
+                2027
               </span>
             </div>
 
             {/* Header & Tyres Image */}
             <span className="relative z-10 text-14 sm:text-18 font-display uppercase tracking-sm gradient-text-light text-center mt-8">
-              2026 Pirelli Tyre Compounds
+              2027 Pirelli Tyre Compounds
             </span>
             <img
               src="/images/f1_tyres_2026.png"

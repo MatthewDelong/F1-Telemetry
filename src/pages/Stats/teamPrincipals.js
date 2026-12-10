@@ -133,7 +133,7 @@ export const TEAM_PRINCIPALS = {
     ferrari: { name: "Frédéric Vasseur", role: "Team Principal" },
     williams: { name: "James Vowles", role: "Team Principal" },
     rb: { name: "Alan Permane", role: "Team Principal" },
-    aston_martin: { name: "Adrian Newey", role: "Team Principal" },
+    aston_martin: { name: "Jonathan Wheatley", role: "Team Principal" },
     haas: { name: "Ayao Komatsu", role: "Team Principal" },
     audi: { name: "Mattia Binotto", role: "CEO & Team Principal" },
     alpine: { name: "Flavio Briatore", role: "Team Principal" },

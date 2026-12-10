@@ -45,7 +45,7 @@ const TeamGaragesSection = ({ layoutMobile, container }) => {
 
       <div className="max-w-[1200px] w-full mx-auto px-16 relative z-10">
         <h2 className="heading-2 text-center mb-16 uppercase">
-          Explore the 2026 Team Garages
+          Explore the 2027 Team Garages
         </h2>
         <div className="flex max-sm:flex-col-reverse sm:flex-row items-center mx-auto relative">
           <motion.div
@@ -84,7 +84,7 @@ const TeamGaragesSection = ({ layoutMobile, container }) => {
                 size="sm"
                 className="shadow-xl w-fit"
               >
-                View 2026 Team Garages
+                View 2027 Team Garages
               </Button>
             </div>
           </motion.div>

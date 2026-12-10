@@ -9,17 +9,17 @@ import { ChampionBadge } from "../ChampionBadge";
 const FALLBACK_PHOTO = "/images/2024/drivers/default_driver.png";
 
 const TEAM_LOGOS = {
-  mercedes: "/images/2026/logos/mercedes.webp",
-  ferrari: "/images/2026/logos/ferrari.webp",
-  red_bull: "/images/2026/logos/red_bull.webp",
-  rb: "/images/2026/logos/rb.webp",
-  alpine: "/images/2026/logos/alpine.webp",
-  haas: "/images/2026/logos/haas.webp",
-  audi: "/images/2026/logos/audi.webp",
-  williams: "/images/2026/logos/williams.webp",
-  aston_martin: "/images/2026/logos/aston_martin.webp",
-  cadillac: "/images/2026/logos/cadillac.webp",
-  mclaren: "/images/2026/logos/mclaren.webp",
+  mercedes: "/images/2027/logos/mercedes.webp",
+  ferrari: "/images/2027/logos/ferrari.webp",
+  red_bull: "/images/2027/logos/red_bull.webp",
+  rb: "/images/2027/logos/rb.webp",
+  alpine: "/images/2027/logos/alpine.webp",
+  haas: "/images/2027/logos/haas.webp",
+  audi: "/images/2027/logos/audi.webp",
+  williams: "/images/2027/logos/williams.webp",
+  aston_martin: "/images/2027/logos/aston_martin.webp",
+  cadillac: "/images/2027/logos/cadillac.webp",
+  mclaren: "/images/2027/logos/mclaren.webp",
 };
 
 /**
@@ -118,9 +118,16 @@ export const TeamDriverCard = ({
         className="team-driver-card__top-left"
         style={{ flexDirection: "row", alignItems: "center", gap: "10px" }}
       >
-        {number && <span className="team-driver-card__car-number">{number}</span>}
+        {number && (
+          <span className="team-driver-card__car-number">{number}</span>
+        )}
         {!isPrincipal && (
-          <ChampionBadge code={code} year={year} size="lg" style={{ position: "static" }} />
+          <ChampionBadge
+            code={code}
+            year={year}
+            size="lg"
+            style={{ position: "static" }}
+          />
         )}
       </div>
 
@@ -135,7 +142,9 @@ export const TeamDriverCard = ({
             alt={`${teamLabel} Logo`}
             className="team-driver-card__logo"
             style={{
-              filter: ["audi", "aston_martin", "cadillac", "mercedes"].includes(teamId)
+              filter: ["audi", "aston_martin", "cadillac", "mercedes"].includes(
+                teamId,
+              )
                 ? "brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0,0,0,0.4))"
                 : "drop-shadow(0 2px 4px rgba(0,0,0,0.4))",
             }}
@@ -146,7 +155,13 @@ export const TeamDriverCard = ({
           <span className="team-driver-card__last">{lastName}</span>
         </div>
         <div className="team-driver-card__stats">
-          {flag && <img className="team-driver-card__flag" src={flag} alt={nationality} />}
+          {flag && (
+            <img
+              className="team-driver-card__flag"
+              src={flag}
+              alt={nationality}
+            />
+          )}
           {isPrincipal && (
             <ChampionBadge
               teamId={teamId}
@@ -161,12 +176,21 @@ export const TeamDriverCard = ({
             <>
               <div className="team-driver-card__stat team-driver-card__stat--full">
                 <span>Tenure</span>
-                <strong style={{ fontSize: "0.85rem", whiteSpace: "nowrap" }}>{roleYear}</strong>
+                <strong style={{ fontSize: "0.85rem", whiteSpace: "nowrap" }}>
+                  {roleYear}
+                </strong>
               </div>
               {powerUnit && (
                 <div className="team-driver-card__stat">
                   <span>Power Unit</span>
-                  <strong style={{ fontSize: "0.8rem", whiteSpace: "normal", lineHeight: 1.2, paddingTop: "4px" }}>
+                  <strong
+                    style={{
+                      fontSize: "0.8rem",
+                      whiteSpace: "normal",
+                      lineHeight: 1.2,
+                      paddingTop: "4px",
+                    }}
+                  >
                     {powerUnit}
                   </strong>
                 </div>
