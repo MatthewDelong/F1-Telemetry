@@ -10,18 +10,16 @@ import "./ChampionBadge.css";
  * (or pass a className / style to position it).
  *
  * size: "sm" | "md" | "lg"
- * variant: "default" | "compact" (used on tight cards like Team Principal)
  */
 export const ChampionBadge = ({
   code,
   teamId,
   size = "md",
-  variant = "default",
   className,
   style,
   showLabel,
   labelText,
-  year, // season being viewed – shows "{year} Champion" or "Reigning Champion"
+  year, // season being viewed – badge shows the year the title was won
 }) => {
   // Hooks must run before any early return
   const gradientId = `champGold-${useId().replace(/:/g, "")}`;
@@ -33,30 +31,14 @@ export const ChampionBadge = ({
   if (teamId) {
     const constructorChamp = getConstructorChampion(teamId, season);
     if (!constructorChamp) return null;
-    if (constructorChamp.isReigning) {
-      label = `Reigning Constructors' Champion (${constructorChamp.year}) – ${constructorChamp.name}`;
-      short =
-        variant === "compact"
-          ? "Reigning Champions"
-          : "Reigning Constructors' Champions";
-    } else {
-      label = `${constructorChamp.year} Constructors' Champion – ${constructorChamp.name}`;
-      short =
-        variant === "compact"
-          ? `${constructorChamp.year} Champions`
-          : `${constructorChamp.year} Constructors' Champions`;
-    }
+    label = `${constructorChamp.year} Constructors' Champion – ${constructorChamp.name}`;
+    short = `${constructorChamp.year} Champions`;
     theme = constructorChamp.theme;
   } else {
     const champion = getChampion(code, season);
     if (!champion) return null;
-    if (champion.isReigning) {
-      label = `Reigning World Champion (${champion.year}) – ${champion.name}`;
-      short = "Reigning Champion";
-    } else {
-      label = `${champion.year} World Champion – ${champion.name}`;
-      short = `${champion.year} Champion`;
-    }
+    label = `${champion.year} World Champion – ${champion.name}`;
+    short = `${champion.year} Champion`;
     theme = champion.theme;
   }
 

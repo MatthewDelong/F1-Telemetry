@@ -91,10 +91,10 @@ export const CONSTRUCTOR_CHAMPIONS = [
   { teamId: "red_bull", name: "Red Bull", year: 2023 },
 ];
 export const REIGNING_CONSTRUCTOR_CHAMPION = {
-  teamId: "mclaren",
-  name: "McLaren",
-  year: 2025, // Season the title was won
-  reigningSeason: 2026, // Season they carry the Reigning Constructors' Champion badge
+  teamId: "mercedes",
+  name: "Mercedes",
+  year: 2026, // Season the title was won
+  reigningSeason: 2027, // Season they carry the Reigning Constructors' Champion badge
   theme: "ice",
 };
 
