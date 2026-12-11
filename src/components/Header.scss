@@ -2,8 +2,12 @@
 // this file handles structure, the livery panel, scroll states and the menus.
 // Set --header-accent to your brand-blue-400 hex so the underline/progress match.
 
-.global-header {
+// On :root so the mobile menu (rendered outside the header) can use it too
+:root {
   --header-accent: #4c8dff;
+}
+
+.global-header {
   --scroll-progress: 0;
   display: block;
   top: 0;
@@ -198,6 +202,52 @@
   &:focus-visible {
     outline: 2px solid #fff;
     outline-offset: 2px;
+  }
+}
+
+// Mobile: one-line news ticker on the home page, folds away on scroll
+.global-header__mobile-ticker {
+  height: 32px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  background: rgba(14, 16, 22, 0.96);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  transition: height 0.25s ease, opacity 0.2s ease;
+
+  .is-scrolled & {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+// Mobile menu
+.global-header__section-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8f98a8;
+  padding: 0 4px;
+}
+
+.global-header__segment {
+  padding: 10px 6px;
+  border-radius: 9px;
+  text-align: center;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &[aria-pressed="true"] {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 -2px 0 var(--header-accent);
+    color: #fff;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--header-accent);
+    outline-offset: -2px;
   }
 }
 

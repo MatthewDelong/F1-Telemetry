@@ -13,8 +13,6 @@ import { fetchDriverInfo } from "../utils/apiF1a";
 import teamColors from "../utils/teamColors.json";
 import { Modal } from "./Modal";
 import { getCurrentYear } from "../utils/currentYear";
-import { F1ALinks, F1Links, F2Links } from "./Links";
-import Accordion from "./Accordion";
 
 const currentYear = getCurrentYear();
 
@@ -223,6 +221,18 @@ const TOP3_LOADERS = {
   f1a: (year) => getOfficialTop3(year, "F1A"),
 };
 
+const MobileSection = ({ title, children }) => (
+  <section className="flex flex-col gap-8">
+    <h3 className="global-header__section-title">{title}</h3>
+    {children}
+  </section>
+);
+
+MobileSection.propTypes = {
+  title: PropTypes.string.isRequired,
+  children: PropTypes.node,
+};
+
 const NavDropdown = ({
   id,
   label,
@@ -415,6 +425,46 @@ export const Header = ({ ticker, status }) => {
   const top3Rows = seriesTop3[series.key]?.rows || [];
   const top3Year = seriesTop3[series.key]?.year || currentYear;
 
+  // Shared by the desktop Results menu and the mobile menu
+  const top3Card = (
+    <div className="global-header__menu-card">
+      <span className="text-lg font-bold text-neutral-100">
+        {top3Year} Top 3
+      </span>
+      {top3Rows.length ? (
+        <ol className="mt-4">
+          {top3Rows.slice(0, 3).map((d, i) => (
+            <li
+              key={d.name}
+              className="flex items-center justify-between gap-12 py-8 text-[15px] border-b border-white/5 last:border-0 whitespace-nowrap"
+            >
+              <span className="flex items-center min-w-0 text-neutral-200">
+                <span className="text-brand-blue-400 font-bold mr-8">
+                  {i + 1}
+                </span>
+                {d.color && (
+                  <span
+                    className="shrink-0 w-[3px] h-[14px] rounded-full mr-8"
+                    style={{ backgroundColor: d.color }}
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="truncate">{d.name}</span>
+              </span>
+              <span className="shrink-0 text-neutral-400 tabular-nums">
+                {d.points} pts
+              </span>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <span className="text-[14px] text-neutral-400">
+          No standings to show yet
+        </span>
+      )}
+    </div>
+  );
+
   return (
     <>
       <header
@@ -451,6 +501,7 @@ export const Header = ({ ticker, status }) => {
             className="md:hidden p-8"
             onClick={toggleOpen}
             aria-label="Open menu"
+            aria-expanded={isOpen}
           >
             <FontAwesomeIcon icon="bars" className="fa-2x" />
           </button>
@@ -557,42 +608,7 @@ export const Header = ({ ticker, status }) => {
                       </span>
                     </Link>
                   </div>
-                  <div className="global-header__menu-card">
-                    <span className="text-lg font-bold text-neutral-100">
-                      {top3Year} Top 3
-                    </span>
-                    {top3Rows.length ? (
-                      <ol className="mt-4">
-                        {top3Rows.slice(0, 3).map((d, i) => (
-                          <li
-                            key={d.name}
-                            className="flex items-center justify-between gap-12 py-8 text-[15px] border-b border-white/5 last:border-0 whitespace-nowrap"
-                          >
-                            <span className="flex items-center min-w-0 text-neutral-200">
-                              <span className="text-brand-blue-400 font-bold mr-8">
-                                {i + 1}
-                              </span>
-                              {d.color && (
-                                <span
-                                  className="shrink-0 w-[3px] h-[14px] rounded-full mr-8"
-                                  style={{ backgroundColor: d.color }}
-                                  aria-hidden="true"
-                                />
-                              )}
-                              <span className="truncate">{d.name}</span>
-                            </span>
-                            <span className="shrink-0 text-neutral-400 tabular-nums">
-                              {d.points} pts
-                            </span>
-                          </li>
-                        ))}
-                      </ol>
-                    ) : (
-                      <span className="text-[14px] text-neutral-400">
-                        No standings to show yet
-                      </span>
-                    )}
-                  </div>
+                  {top3Card}
                 </div>
               </div>
             </NavDropdown>
@@ -650,108 +666,133 @@ export const Header = ({ ticker, status }) => {
           </nav>
         </div>
 
-        <div
-          className="global-header__progress max-md:hidden"
-          aria-hidden="true"
-        >
+        {ticker && location === "/" && (
+          <div className="global-header__mobile-ticker md:hidden">{ticker}</div>
+        )}
+
+        <div className="global-header__progress" aria-hidden="true">
           <span />
         </div>
       </header>
 
       {/* Mobile */}
       <Modal isOpen={isOpen} onClose={toggleOpen}>
-        <div className="flex flex-col pb-8 px-4">
-          <div className="pt-2 pb-6 flex justify-center mb-4 relative">
-            <Link to="/" onClick={toggleOpen}>
-              <Logo
-                height={48}
-                textImageSrc="/logos/header2.png"
-                className="drop-shadow-[0_0_15px_rgba(255,255,255,0.15)]"
-              />
+        <nav className="flex flex-col gap-24 pb-16 px-4" aria-label="Mobile">
+          <div className="flex justify-center pt-2">
+            <Link to="/" onClick={toggleOpen} aria-label="F1 Telemetry home">
+              <Logo height={44} textImageSrc="/logos/header2.png" />
             </Link>
-            <div className="absolute bottom-0 left-1/4 right-1/4 h-[1px] bg-gradient-to-r from-transparent via-brand-blue-500/50 to-transparent"></div>
           </div>
-          <div className="flex flex-col gap-12 px-8">
-            <Link
-              to="/live"
-              className="relative overflow-hidden glass-dark border border-white/10 rounded-2xl p-16 flex items-center justify-between group shadow-[0_4px_20px_rgba(220,38,38,0.15)]"
-              onClick={toggleOpen}
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-red-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              <div className="flex items-center gap-16 relative z-10">
-                <div className="relative flex items-center justify-center">
-                  <span className="w-12 h-12 bg-red-600/20 rounded-full absolute motion-safe:animate-ping"></span>
-                  <span className="w-10 h-10 bg-red-600 rounded-full shadow-[0_0_15px_rgba(220,38,38,0.8)]"></span>
-                </div>
-                <span className="tracking-md uppercase text-xl font-bold text-red-500 group-hover:text-red-400 transition-colors">
-                  Live Timings
-                </span>
-              </div>
-              <FontAwesomeIcon
-                icon="chevron-right"
-                className="text-red-500/50 group-hover:text-red-400 group-hover:translate-x-2 transition-all"
-              />
-            </Link>
 
+          <Link
+            to="/live"
+            className="global-header__live flex items-center justify-center gap-10 h-[48px] rounded-full bg-red-600 active:bg-red-500 text-white uppercase tracking-xs text-lg font-bold shadow-[0_0_18px_rgba(220,38,38,0.35)]"
+            onClick={toggleOpen}
+          >
+            <span
+              className="w-8 h-8 bg-white rounded-full motion-safe:animate-pulse"
+              aria-hidden="true"
+            ></span>
+            Live Timings
+          </Link>
+
+          <MobileSection title="Explore">
             {EXPLORE_LINKS.map((l) => (
               <Link
                 key={l.to}
                 to={l.to}
-                className="relative overflow-hidden glass-dark border border-white/10 rounded-2xl p-16 flex items-center justify-between group hover:border-brand-blue-500/50 transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.2)]"
+                className="global-header__menu-card !flex-row items-center justify-between"
                 onClick={toggleOpen}
               >
-                <div className="absolute inset-0 bg-gradient-to-r from-brand-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                <span className="tracking-sm uppercase text-lg font-bold text-neutral-200 group-hover:text-brand-blue-400 transition-colors relative z-10 ml-4">
-                  {l.label}
+                <span className="flex flex-col gap-2 min-w-0">
+                  <span className="text-lg font-bold text-neutral-100">
+                    {l.label}
+                  </span>
+                  <span className="text-[14px] leading-[1.4] text-neutral-400">
+                    {l.text}
+                  </span>
                 </span>
                 <FontAwesomeIcon
                   icon="chevron-right"
-                  className="text-neutral-600 group-hover:text-brand-blue-400 group-hover:translate-x-2 transition-all"
+                  className="shrink-0 text-neutral-500"
                 />
               </Link>
             ))}
+          </MobileSection>
 
-            <div className="glass-dark border border-white/10 rounded-2xl p-16 flex flex-col relative overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.2)]">
-              <Accordion
-                title="Comparisons"
-                contentClasses="flex flex-col gap-2 items-start"
-                titleClassName="text-lg font-bold"
+          <MobileSection title="Results">
+            <div
+              className="grid grid-cols-3 gap-4 p-4 rounded-[12px] bg-white/5"
+              aria-label="Series"
+            >
+              {SERIES.map((s) => (
+                <button
+                  key={s.key}
+                  type="button"
+                  aria-pressed={activeSeries === s.key}
+                  className="global-header__segment text-[14px] font-bold text-neutral-400"
+                  onClick={() => setActiveSeries(s.key)}
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
+            <div className="grid grid-cols-2 gap-8">
+              <Link
+                to={`${series.base}/race-results`}
+                className="global-header__menu-card"
+                onClick={toggleOpen}
               >
-                {COMPARISONS.map((c) => (
-                  <Link
-                    key={c.to}
-                    to={c.to}
-                    className="text-m leading-relaxed text-neutral-400 hover:text-brand-blue-400 hover:translate-x-2 transition-all duration-300 block"
-                    onClick={toggleOpen}
-                  >
+                <span className="text-lg font-bold text-neutral-100">
+                  {currentYear} Results
+                </span>
+                <span className="text-[14px] leading-[1.4] text-neutral-400">
+                  Every round so far
+                </span>
+              </Link>
+              <Link
+                to={`${series.base}/standings`}
+                className="global-header__menu-card"
+                onClick={toggleOpen}
+              >
+                <span className="text-lg font-bold text-neutral-100">
+                  Standings
+                </span>
+                <span className="text-[14px] leading-[1.4] text-neutral-400">
+                  Championship table
+                </span>
+              </Link>
+            </div>
+            {top3Card}
+          </MobileSection>
+
+          <MobileSection title="Comparisons">
+            {COMPARISONS.map((c) => (
+              <Link
+                key={c.to}
+                to={c.to}
+                className="global-header__menu-card !flex-row items-center gap-16"
+                onClick={toggleOpen}
+              >
+                <span className="shrink-0 text-brand-blue-400">{c.icon}</span>
+                <span className="flex flex-col gap-2 min-w-0">
+                  <span className="text-lg font-bold text-neutral-100">
                     {c.label}
-                  </Link>
-                ))}
-              </Accordion>
+                  </span>
+                  <span className="text-[14px] leading-[1.4] text-neutral-400">
+                    {c.text}
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </MobileSection>
+
+          <MobileSection title="Race Viewer">
+            <div className="global-header__menu-card">
+              {raceSelectorContent}
             </div>
-
-            <div className="glass-dark border border-white/10 rounded-2xl p-16 mt-8 flex flex-col relative overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.2)]">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-brand-blue-500/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
-              <div className="absolute bottom-0 left-0 w-64 h-64 bg-pink-500/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none"></div>
-
-              <div className="pb-8 pl-4">
-                <h3 className="text-base uppercase tracking-[0.2em] text-neutral-200 font-bold flex items-center gap-4">
-                  <FontAwesomeIcon
-                    icon="flag-checkered"
-                    className="text-brand-blue-400"
-                  />
-                  Series
-                </h3>
-              </div>
-
-              <div className="flex flex-col relative z-10 mt-4 gap-2">
-                <F1Links accordion onClick={toggleOpen} />
-                <F2Links accordion onClick={toggleOpen} />
-                <F1ALinks accordion onClick={toggleOpen} />
-              </div>
-            </div>
-          </div>
-        </div>
+          </MobileSection>
+        </nav>
       </Modal>
     </>
   );
