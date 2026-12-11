@@ -4,6 +4,7 @@ import { teamHistory } from "../utils/teamHistory";
 import { nationalityToFlag } from "../utils/nationalityToFlag";
 import { getTeamDriversForYear, getConstructorStandings } from "../utils/api";
 import { TeamDriverCard } from "../components/team-garages/TeamDriverCard";
+import drivers2027 from "../config/f1/2027/drivers.json";
 
 const teamPrincipals = {
   alpine: { name: "Flavio Briatore", nat: "Italian", year: "2025 – Present" },
@@ -57,11 +58,11 @@ const GARAGE_HERO_IMAGES = [
 const GARAGE_HOLD_MS = 8000;
 const GARAGE_FADE_MS = 1200;
 
-export const TeamCards = ({ selectedYear }) => {
+export const TeamCards = () => {
   const [teamsData, setTeamsData] = useState([]);
   const [heroBgIndex, setHeroBgIndex] = useState(0);
   const [isHeroImageVisible, setIsHeroImageVisible] = useState(true);
-  const year = selectedYear || "2026";
+  const year = "2027";
 
   useEffect(() => {
     GARAGE_HERO_IMAGES.forEach((src) => {
@@ -105,9 +106,12 @@ export const TeamCards = ({ selectedYear }) => {
       const teamList = Object.values(teamHistory);
       const dataPromises = teamList.map(async (team) => {
         // Fetch drivers for this team
-        let drivers = await getTeamDriversForYear(year, team.name);
+        let drivers =
+          year === "2027"
+            ? drivers2027[team.name] || []
+            : await getTeamDriversForYear(year, team.name);
 
-        // If no drivers exist (like for 2026/2027), provide placeholders
+        // If standings have no drivers for the team, provide placeholders
         if (!drivers || drivers.length === 0) {
           drivers = [
             {
@@ -470,8 +474,8 @@ export const TeamCards = ({ selectedYear }) => {
               2027 Pirelli Tyre Compounds
             </span>
             <img
-              src="/images/f1_tyres_2026.png"
-              alt="2026 F1 Pirelli Tyre Compounds"
+              src="/images/f1_tyres_2027.png"
+              alt="2027 F1 Pirelli Tyre Compounds"
               loading="lazy"
               className="relative z-10 w-full max-w-[760px] h-auto object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.85)] transition-transform duration-500 hover:scale-[1.02]"
             />
