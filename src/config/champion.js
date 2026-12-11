@@ -27,10 +27,10 @@ export const CHAMPIONS = [
  * Set to `null` if you don't want a reigning badge.
  */
 export const REIGNING_CHAMPION = {
-  code: "NOR",
-  name: "Lando Norris",
-  year: 2025, // Season the title was won
-  reigningSeason: 2026, // Season they carry the Reigning Champion badge
+  code: "ANT",
+  name: "Kimi Antonelli",
+  year: 2026, // Season the title was won
+  reigningSeason: 2027, // Season they carry the Reigning Champion badge
   theme: "ice",
 };
 
