@@ -1,33 +1,209 @@
+// 2027 header. Colours that come from Tailwind (brand-blue etc.) live in the JSX;
+// this file handles structure, the livery panel, scroll states and the menus.
+// Set --header-accent to your brand-blue-400 hex so the underline/progress match.
+
 .global-header {
-    display: block;
-    top: 0;
-    width: 100vw;
-    z-index: 1000;
-    position: fixed;
+  --header-accent: #4c8dff;
+  --scroll-progress: 0;
+  display: block;
+  top: 0;
+  width: 100vw;
+  z-index: 1000;
+  position: fixed;
+}
+
+// Slim utility bar: news ticker + next session. Collapses on scroll.
+.global-header__topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 36px;
+  padding: 0 24px;
+  background: rgba(14, 16, 22, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  transition: height 0.25s ease, opacity 0.2s ease, border-color 0.25s ease;
+
+  .is-scrolled & {
+    height: 0;
+    opacity: 0;
+    border-color: transparent;
+  }
+}
+
+.global-header__topbar-ticker {
+  flex: 1;
+  min-width: 0;
 }
 
 .global-header__main-nav {
-    display: flex;
-    gap: .8rem;
-    justify-content: space-between;
-    padding: .8rem 1.6rem;
-}
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 24px;
+  transition: padding 0.25s ease;
 
-.global-header__main-nav__left {
+  .is-scrolled & {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
 
-}
+  // Solid bar (no more see-through bleed)
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: rgba(10, 12, 18, 0.94);
+    backdrop-filter: blur(12px);
+  }
 
-.global-header__main-nav__right {
-    
-}
+  // Livery panel: a slightly lighter, slanted block behind the nav links
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(255, 255, 255, 0.025);
+    clip-path: polygon(var(--livery-start, 34%) 0, 100% 0, 100% 100%, calc(var(--livery-start, 34%) - 28px) 100%);
+    pointer-events: none;
 
-.global-header__main-nav__button {
-    position: relative;
-
-    &__icon {
-        position: absolute;
-        bottom:.4rem;
-        left: 50%;
-        transform: translateX(-50%);
+    @media (max-width: 767px) {
+      display: none;
     }
+  }
+}
+
+.global-header__logo {
+  display: block;
+  transform-origin: left center;
+  transition: transform 0.25s ease;
+
+  .is-scrolled & {
+    transform: scale(0.78);
+  }
+}
+
+// Nav items: always-visible caret, accent underline for the current section
+.global-header__nav-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  white-space: nowrap;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--header-accent);
+    transform: scaleX(0);
+    transition: transform 0.2s ease;
+  }
+
+  &.is-active::after,
+  &[aria-expanded="true"]::after {
+    transform: scaleX(1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--header-accent);
+    outline-offset: 2px;
+  }
+}
+
+.global-header__caret {
+  font-size: 11px;
+  opacity: 0.7;
+  transition: transform 0.2s ease;
+
+  [aria-expanded="true"] > & {
+    transform: rotate(180deg);
+    opacity: 1;
+  }
+}
+
+// Scroll progress line along the bottom of the header
+.global-header__progress {
+  position: relative;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+
+  span {
+    position: absolute;
+    inset: 0;
+    background: var(--header-accent);
+    transform-origin: left center;
+    transform: scaleX(var(--scroll-progress));
+  }
+}
+
+// Mega-menus: solid panels
+.global-header__menu {
+  background: #11141b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.global-header__menu-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--header-accent);
+    background: rgba(255, 255, 255, 0.05);
+    outline: none;
+  }
+}
+
+.global-header__series-tab {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 16px;
+  border-radius: 10px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &[aria-pressed="true"] {
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: inset 3px 0 0 var(--header-accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--header-accent);
+    outline-offset: -2px;
+  }
+}
+
+.global-header__live {
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .global-header,
+  .global-header * {
+    transition: none !important;
+  }
 }
