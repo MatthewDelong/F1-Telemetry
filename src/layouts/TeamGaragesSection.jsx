@@ -64,7 +64,7 @@ const TeamGaragesSection = ({ layoutMobile, container }) => {
             />
             <div className="relative z-10 flex flex-col gap-8 sm:gap-12">
               <p className="text-neutral-300 text-lg">
-                Discover the latest 2026 driver line-ups and team principals.
+                Discover the latest 2027 driver line-ups and team principals.
                 <br />
                 <br />
                 Dive into the team garages to learn about the history of the
