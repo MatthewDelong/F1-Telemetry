@@ -293,6 +293,8 @@ export const Header = ({ ticker, status }) => {
   const headerRef = useRef(null);
 
   const location = useLocation().pathname;
+  const isActivePath = (path) =>
+    location === path || location.startsWith(`${path}/`);
   const collapsible = location.startsWith("/race/");
   const activeSection = getActiveSection(location);
   const closeMenus = () => {
@@ -444,8 +446,8 @@ export const Header = ({ ticker, status }) => {
   const top3Year = seriesTop3[series.key]?.year || currentYear;
 
   // Shared by the desktop Results menu and the mobile menu
-  const top3Card = (
-    <div className="global-header__menu-card">
+  const renderTop3 = (cardClass) => (
+    <div className={cardClass}>
       <span className="text-lg font-bold text-neutral-100">
         {top3Year} Top 3
       </span>
@@ -549,7 +551,9 @@ export const Header = ({ ticker, status }) => {
                   <Link
                     key={l.to}
                     to={l.to}
-                    className="global-header__menu-card"
+                    className={classNames("global-header__menu-card", {
+                      "is-active": isActivePath(l.to),
+                    })}
                     onClick={closeMenus}
                   >
                     <span className="text-lg font-bold text-neutral-100">
@@ -595,7 +599,9 @@ export const Header = ({ ticker, status }) => {
                   <div className="flex flex-col gap-12">
                     <Link
                       to={`${series.base}/race-results`}
-                      className="global-header__menu-card"
+                      className={classNames("global-header__menu-card", {
+                        "is-active": location === `${series.base}/race-results`,
+                      })}
                       onClick={closeMenus}
                     >
                       <span className="text-lg font-bold text-neutral-100">
@@ -607,7 +613,9 @@ export const Header = ({ ticker, status }) => {
                     </Link>
                     <Link
                       to={`${series.base}/standings`}
-                      className="global-header__menu-card"
+                      className={classNames("global-header__menu-card", {
+                        "is-active": location === `${series.base}/standings`,
+                      })}
                       onClick={closeMenus}
                     >
                       <span className="text-lg font-bold text-neutral-100">
@@ -618,7 +626,7 @@ export const Header = ({ ticker, status }) => {
                       </span>
                     </Link>
                   </div>
-                  {top3Card}
+                  {renderTop3("global-header__menu-card")}
                 </div>
               </div>
             </NavDropdown>
@@ -635,7 +643,9 @@ export const Header = ({ ticker, status }) => {
                   <Link
                     key={c.to}
                     to={c.to}
-                    className="global-header__menu-card gap-8"
+                    className={classNames("global-header__menu-card gap-8", {
+                      "is-active": isActivePath(c.to),
+                    })}
                     onClick={closeMenus}
                   >
                     <span className="text-brand-blue-400">{c.icon}</span>
@@ -655,11 +665,13 @@ export const Header = ({ ticker, status }) => {
               openMenu={openMenu}
               setOpenMenu={setOpenMenu}
             >
-              <div className="global-header__menu p-20 min-w-[300px]">
-                <p className="text-lg font-bold text-neutral-100 mb-12">
-                  Choose a session
-                </p>
-                {raceSelectorContent}
+              <div className="global-header__menu p-12 min-w-[340px]">
+                <div className="global-header__menu-card">
+                  <p className="text-lg font-bold text-neutral-100 mb-12">
+                    Choose a session
+                  </p>
+                  {raceSelectorContent}
+                </div>
               </div>
             </NavDropdown>
 
@@ -694,11 +706,19 @@ export const Header = ({ ticker, status }) => {
       </header>
 
       {/* Mobile */}
-      <Modal isOpen={isOpen} onClose={toggleOpen}>
-        <nav className="flex flex-col gap-24 pb-16 px-4" aria-label="Mobile">
-          <div className="flex justify-center pt-2">
+      <Modal
+        isOpen={isOpen}
+        onClose={toggleOpen}
+        overlayClassName="global-header__mobile-overlay"
+      >
+        <nav
+          className="global-header__mobile-menu flex flex-col gap-24"
+          aria-label="Mobile"
+        >
+          {/* Logo sits in the same band as the modal's close button, so there is no dead space above it */}
+          <div className="flex items-center justify-center h-[68px]">
             <Link to="/" onClick={toggleOpen} aria-label="F1 Telemetry home">
-              <Logo height={44} textImageSrc="/logos/header2.png" />
+              <Logo height={40} textImageSrc="/logos/header2.png" />
             </Link>
           </div>
 
@@ -716,7 +736,10 @@ export const Header = ({ ticker, status }) => {
               <Link
                 key={l.to}
                 to={l.to}
-                className="global-header__menu-card !flex-row items-center justify-between"
+                className={classNames(
+                  "global-header__mobile-card !flex-row items-center justify-between",
+                  { "is-active": isActivePath(l.to) },
+                )}
                 onClick={toggleOpen}
               >
                 <span className="flex flex-col gap-2 min-w-0">
@@ -755,7 +778,9 @@ export const Header = ({ ticker, status }) => {
             <div className="grid grid-cols-2 gap-8">
               <Link
                 to={`${series.base}/race-results`}
-                className="global-header__menu-card"
+                className={classNames("global-header__mobile-card", {
+                  "is-active": location === `${series.base}/race-results`,
+                })}
                 onClick={toggleOpen}
               >
                 <span className="text-lg font-bold text-neutral-100">
@@ -767,7 +792,9 @@ export const Header = ({ ticker, status }) => {
               </Link>
               <Link
                 to={`${series.base}/standings`}
-                className="global-header__menu-card"
+                className={classNames("global-header__mobile-card", {
+                  "is-active": location === `${series.base}/standings`,
+                })}
                 onClick={toggleOpen}
               >
                 <span className="text-lg font-bold text-neutral-100">
@@ -778,7 +805,7 @@ export const Header = ({ ticker, status }) => {
                 </span>
               </Link>
             </div>
-            {top3Card}
+            {renderTop3("global-header__mobile-card")}
           </MobileSection>
 
           <MobileSection title="Comparisons">
@@ -786,7 +813,10 @@ export const Header = ({ ticker, status }) => {
               <Link
                 key={c.to}
                 to={c.to}
-                className="global-header__menu-card !flex-row items-center gap-16"
+                className={classNames(
+                  "global-header__mobile-card !flex-row items-center gap-16",
+                  { "is-active": isActivePath(c.to) },
+                )}
                 onClick={toggleOpen}
               >
                 <span className="shrink-0 text-brand-blue-400">{c.icon}</span>
@@ -803,7 +833,7 @@ export const Header = ({ ticker, status }) => {
           </MobileSection>
 
           <MobileSection title="Race Viewer">
-            <div className="global-header__menu-card">
+            <div className="global-header__mobile-card">
               {raceSelectorContent}
             </div>
           </MobileSection>
