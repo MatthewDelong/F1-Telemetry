@@ -8,7 +8,7 @@ import { StripedBackdrop } from "../components/StripedBackdrop";
 const RACES_DATA = [
   {
     isTesting: true,
-    raceName: "Pre-Season Testing - Day 1",
+    raceName: "Pre-Season Testing-Day 1",
     circuitName: "Bahrain International Circuit",
     date: "2027-02-24",
     localTime: "10:00 - 19:00",
@@ -22,7 +22,7 @@ const RACES_DATA = [
   },
   {
     isTesting: true,
-    raceName: "Pre-Season Testing - Day 2",
+    raceName: "Pre-Season Testing-Day 2",
     circuitName: "Bahrain International Circuit",
     date: "2027-02-25",
     localTime: "10:00 - 19:00",
@@ -36,7 +36,7 @@ const RACES_DATA = [
   },
   {
     isTesting: true,
-    raceName: "Pre-Season Testing - Day 3",
+    raceName: "Pre-Season Testing-Day 3",
     circuitName: "Bahrain International Circuit",
     date: "2027-02-26",
     localTime: "10:00 - 19:00",
@@ -50,7 +50,7 @@ const RACES_DATA = [
   },
   {
     isTesting: true,
-    raceName: "Pre-Season Testing - Day 4",
+    raceName: "Pre-Season Testing-Day 4",
     circuitName: "Bahrain International Circuit",
     date: "2027-02-27",
     localTime: "10:00 - 19:00",

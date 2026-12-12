@@ -53,9 +53,9 @@ const HeroSection = ({ layoutMobile, container }) => {
         className="text-center absolute top-[12%] sm:top-[15%] mx-auto w-[90%] max-w-4xl z-10 bg-black/40 backdrop-blur-md border border-white/10 p-6 sm:p-10 rounded-[2.4rem] shadow-[0_0_40px_rgba(255,255,255,0.05)]"
       >
         <h1 className="heading-2 gradient-text-white drop-shadow-2xl text-center">
-          From the academy
+          FROM THE ACADEMY
           <br />
-          to the grid
+          TO THE GRID
         </h1>
       </motion.div>
 
