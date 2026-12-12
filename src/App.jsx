@@ -1,5 +1,11 @@
 import React, { Suspense, lazy, useEffect, useMemo, useState } from "react";
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+  useLocation,
+} from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import classNames from "classnames";
 import { library } from "@fortawesome/fontawesome-svg-core";
@@ -46,30 +52,84 @@ import "./App.scss";
 const lazyNamed = (loader, name) =>
   lazy(() => loader().then((m) => ({ default: m[name] })));
 
-const RaceResultsPage = lazyNamed(() => import("./pages/RaceResultsPage"), "RaceResultsPage");
-const DriverStandings = lazyNamed(() => import("./pages/DriverStandings"), "DriverStandings");
-const ConstructorStandings = lazyNamed(() => import("./pages/ConstructorStandings"), "ConstructorStandings");
-const RaceResultsPageF1a = lazyNamed(() => import("./pages/f1a/RaceResultsPageF1a"), "RaceResultsPageF1a");
-const DriverStandingsF1a = lazyNamed(() => import("./pages/f1a/DriverStandingsF1a"), "DriverStandingsF1a");
-const ConstructorStandingsF1a = lazyNamed(() => import("./pages/f1a/ConstructorStandingsF1a"), "ConstructorStandingsF1a");
-const RaceResultsPageF2 = lazyNamed(() => import("./pages/f2/RaceResultsPageF2"), "RaceResultsPageF2");
-const DriverStandingsF2 = lazyNamed(() => import("./pages/f2/DriverStandingsF2"), "DriverStandingsF2");
-const ConstructorStandingsF2 = lazyNamed(() => import("./pages/f2/ConstructorStandingsF2"), "ConstructorStandingsF2");
-const StandingsPage = lazyNamed(() => import("./pages/StandingsPage"), "StandingsPage");
+const RaceResultsPage = lazyNamed(
+  () => import("./pages/RaceResultsPage"),
+  "RaceResultsPage",
+);
+const DriverStandings = lazyNamed(
+  () => import("./pages/DriverStandings"),
+  "DriverStandings",
+);
+const ConstructorStandings = lazyNamed(
+  () => import("./pages/ConstructorStandings"),
+  "ConstructorStandings",
+);
+const RaceResultsPageF1a = lazyNamed(
+  () => import("./pages/f1a/RaceResultsPageF1a"),
+  "RaceResultsPageF1a",
+);
+const DriverStandingsF1a = lazyNamed(
+  () => import("./pages/f1a/DriverStandingsF1a"),
+  "DriverStandingsF1a",
+);
+const ConstructorStandingsF1a = lazyNamed(
+  () => import("./pages/f1a/ConstructorStandingsF1a"),
+  "ConstructorStandingsF1a",
+);
+const RaceResultsPageF2 = lazyNamed(
+  () => import("./pages/f2/RaceResultsPageF2"),
+  "RaceResultsPageF2",
+);
+const DriverStandingsF2 = lazyNamed(
+  () => import("./pages/f2/DriverStandingsF2"),
+  "DriverStandingsF2",
+);
+const ConstructorStandingsF2 = lazyNamed(
+  () => import("./pages/f2/ConstructorStandingsF2"),
+  "ConstructorStandingsF2",
+);
+const StandingsPage = lazyNamed(
+  () => import("./pages/StandingsPage"),
+  "StandingsPage",
+);
 
-const FeaturesPage = lazyNamed(() => import("./pages/FeaturesPage"), "FeaturesPage");
-const DriverComparison = lazyNamed(() => import("./pages/DriverComparison"), "DriverComparison");
-const TeammatesComparison = lazyNamed(() => import("./pages/TeammatesComparison"), "TeammatesComparison");
+const FeaturesPage = lazyNamed(
+  () => import("./pages/FeaturesPage"),
+  "FeaturesPage",
+);
+const DriverComparison = lazyNamed(
+  () => import("./pages/DriverComparison"),
+  "DriverComparison",
+);
+const TeammatesComparison = lazyNamed(
+  () => import("./pages/TeammatesComparison"),
+  "TeammatesComparison",
+);
 const RacePage = lazyNamed(() => import("./pages/RacePage"), "RacePage");
-const RacePageF1a = lazyNamed(() => import("./pages/f1a/RacePageF1a"), "RacePageF1a");
-const RacePageF2 = lazyNamed(() => import("./pages/f2/RacePageF2"), "RacePageF2");
+const RacePageF1a = lazyNamed(
+  () => import("./pages/f1a/RacePageF1a"),
+  "RacePageF1a",
+);
+const RacePageF2 = lazyNamed(
+  () => import("./pages/f2/RacePageF2"),
+  "RacePageF2",
+);
 const TeamCards = lazyNamed(() => import("./pages/TeamCards"), "TeamCards");
-const StatsPage = lazyNamed(() => import("./pages/Stats/StatsPage"), "StatsPage");
+const StatsPage = lazyNamed(
+  () => import("./pages/Stats/StatsPage"),
+  "StatsPage",
+);
 const LiveDashboard = lazy(() => import("./pages/LiveDashboard/LiveDashboard"));
 const SocialMedia = lazy(() => import("./pages/Socialmedia/SocialMedia"));
-const PrivacyPolicy = lazyNamed(() => import("./pages/PrivacyPolicy"), "PrivacyPolicy");
+const PrivacyPolicy = lazyNamed(
+  () => import("./pages/PrivacyPolicy"),
+  "PrivacyPolicy",
+);
 const Trademarks = lazyNamed(() => import("./pages/Trademarks"), "Trademarks");
-const BehindTheCode = lazyNamed(() => import("./pages/BehindTheCode"), "BehindTheCode");
+const BehindTheCode = lazyNamed(
+  () => import("./pages/BehindTheCode"),
+  "BehindTheCode",
+);
 const AdminPage = lazyNamed(() => import("./pages/Admin"), "AdminPage");
 
 library.add(
@@ -116,11 +176,10 @@ function App() {
     <div className="app-container flex flex-col min-h-screen">
       <Router>
         <ScrollToTop />
-        <Header
+        <HeaderWithTicker
           setResultPage={setResultPage}
           setResultPagePath={setResultPagePath}
         />
-        <TickerWrapper />
         <MainContent
           setSelectedYear={setSelectedYear}
           selectedYear={selectedYear}
@@ -135,12 +194,15 @@ function App() {
   );
 }
 
-/** Render the news ticker only on the landing page, as a fixed overlay. */
-function TickerWrapper() {
-  const routerLocation = useLocation();
-  const location = routerLocation.pathname;
-  if (location !== "/") return null;
-  return <NewsTicker />;
+/** The news ticker lives in the header's top bar, on the landing page only. */
+function HeaderWithTicker(props) {
+  const { pathname } = useLocation();
+  return (
+    <Header
+      {...props}
+      ticker={pathname === "/" ? <NewsTicker embedded /> : undefined}
+    />
+  );
 }
 
 function MainContent({
@@ -217,7 +279,8 @@ function MainContent({
     <>
       <div
         className={classNames("grow", {
-          "pt-[64px]": location !== "/" && location !== "/features",
+          "pt-[var(--header-height,76px)]":
+            location !== "/" && location !== "/features",
         })}
       >
         {validPaths.includes(location) && (
@@ -258,121 +321,129 @@ function MainContent({
               <Routes location={routerLocation}>
                 <Route
                   path="/"
-                  element={<LandingPage setResultPagePath={setResultPagePath} />}
+                  element={
+                    <LandingPage setResultPagePath={setResultPagePath} />
+                  }
                 />
-          <Route path="/features" element={<FeaturesPage />} />
-          <Route
-            path="/race-results"
-            element={<RaceResultsPage selectedYear={selectedYear} />}
-          />
-          <Route
-            path="/standings"
-            element={
-              <StandingsPage
-                series="F1"
-                selectedYear={selectedYear}
-                setSelectedYear={setSelectedYear}
-                DriversComponent={DriverStandings}
-                ConstructorsComponent={ConstructorStandings}
-              />
-            }
-          />
-          <Route
-            path="/constructor-standings"
-            element={<Navigate to="/standings?view=constructors" replace />}
-          />
-          <Route
-            path="/driver-standings"
-            element={<Navigate to="/standings" replace />}
-          />
-          <Route
-            path="/teammates-comparison/:urlYear?/:urlTeam?"
-            element={<TeammatesComparison />}
-          />
-          <Route
-            path="/driver-comparison/:urlDriver1?/:urlDriver2?"
-            element={<DriverComparison selectedYear={selectedYear} />}
-          />
-          <Route path="/race/:raceId" element={<RacePage />} />
-          <Route
-            path="/team-garages"
-            element={<TeamCards selectedYear={selectedYear} />}
-          />
-          <Route path="/stats" element={<StatsPage />} />
-          {/* F1A Routes */}
-          <Route
-            path="/f1a/race-results"
-            element={
-              <RaceResultsPageF1a
-                selectedYear={selectedYear}
-                championshipLevel="F1A"
-              />
-            }
-          />
-          <Route
-            path="/race-f1a/:raceId"
-            element={<RacePageF1a championshipLevel="F1A" />}
-          />
-          <Route
-            path="/f1a/standings"
-            element={
-              <StandingsPage
-                series="F1A"
-                selectedYear={selectedYear}
-                setSelectedYear={setSelectedYear}
-                DriversComponent={DriverStandingsF1a}
-                ConstructorsComponent={ConstructorStandingsF1a}
-              />
-            }
-          />
-          <Route
-            path="/f1a/driver-standings"
-            element={<Navigate to="/f1a/standings" replace />}
-          />
-          <Route
-            path="/f1a/constructor-standings"
-            element={<Navigate to="/f1a/standings?view=constructors" replace />}
-          />
-          {/* F2 Routes */}
-          <Route
-            path="/f2/race-results"
-            element={
-              <RaceResultsPageF2
-                selectedYear={selectedYear}
-                championshipLevel="F2"
-              />
-            }
-          />
-          <Route
-            path="/race-f2/:raceId"
-            element={<RacePageF2 championshipLevel="F2" />}
-          />
-          <Route
-            path="/f2/standings"
-            element={
-              <StandingsPage
-                series="F2"
-                selectedYear={selectedYear}
-                setSelectedYear={setSelectedYear}
-                DriversComponent={DriverStandingsF2}
-                ConstructorsComponent={ConstructorStandingsF2}
-              />
-            }
-          />
-          <Route
-            path="/f2/driver-standings"
-            element={<Navigate to="/f2/standings" replace />}
-          />
-          <Route
-            path="/f2/constructor-standings"
-            element={<Navigate to="/f2/standings?view=constructors" replace />}
-          />
-          {/* Live Timings Route */}
-          <Route path="/live" element={<LiveDashboard />} />
-          {/* Social Media Routes - not publicly available */}
-          <Route path="/social-media" element={<SocialMedia />} />
-          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-          <Route path="/trademarks" element={<Trademarks />} />
+                <Route path="/features" element={<FeaturesPage />} />
+                <Route
+                  path="/race-results"
+                  element={<RaceResultsPage selectedYear={selectedYear} />}
+                />
+                <Route
+                  path="/standings"
+                  element={
+                    <StandingsPage
+                      series="F1"
+                      selectedYear={selectedYear}
+                      setSelectedYear={setSelectedYear}
+                      DriversComponent={DriverStandings}
+                      ConstructorsComponent={ConstructorStandings}
+                    />
+                  }
+                />
+                <Route
+                  path="/constructor-standings"
+                  element={
+                    <Navigate to="/standings?view=constructors" replace />
+                  }
+                />
+                <Route
+                  path="/driver-standings"
+                  element={<Navigate to="/standings" replace />}
+                />
+                <Route
+                  path="/teammates-comparison/:urlYear?/:urlTeam?"
+                  element={<TeammatesComparison />}
+                />
+                <Route
+                  path="/driver-comparison/:urlDriver1?/:urlDriver2?"
+                  element={<DriverComparison selectedYear={selectedYear} />}
+                />
+                <Route path="/race/:raceId" element={<RacePage />} />
+                <Route
+                  path="/team-garages"
+                  element={<TeamCards selectedYear={selectedYear} />}
+                />
+                <Route path="/stats" element={<StatsPage />} />
+                {/* F1A Routes */}
+                <Route
+                  path="/f1a/race-results"
+                  element={
+                    <RaceResultsPageF1a
+                      selectedYear={selectedYear}
+                      championshipLevel="F1A"
+                    />
+                  }
+                />
+                <Route
+                  path="/race-f1a/:raceId"
+                  element={<RacePageF1a championshipLevel="F1A" />}
+                />
+                <Route
+                  path="/f1a/standings"
+                  element={
+                    <StandingsPage
+                      series="F1A"
+                      selectedYear={selectedYear}
+                      setSelectedYear={setSelectedYear}
+                      DriversComponent={DriverStandingsF1a}
+                      ConstructorsComponent={ConstructorStandingsF1a}
+                    />
+                  }
+                />
+                <Route
+                  path="/f1a/driver-standings"
+                  element={<Navigate to="/f1a/standings" replace />}
+                />
+                <Route
+                  path="/f1a/constructor-standings"
+                  element={
+                    <Navigate to="/f1a/standings?view=constructors" replace />
+                  }
+                />
+                {/* F2 Routes */}
+                <Route
+                  path="/f2/race-results"
+                  element={
+                    <RaceResultsPageF2
+                      selectedYear={selectedYear}
+                      championshipLevel="F2"
+                    />
+                  }
+                />
+                <Route
+                  path="/race-f2/:raceId"
+                  element={<RacePageF2 championshipLevel="F2" />}
+                />
+                <Route
+                  path="/f2/standings"
+                  element={
+                    <StandingsPage
+                      series="F2"
+                      selectedYear={selectedYear}
+                      setSelectedYear={setSelectedYear}
+                      DriversComponent={DriverStandingsF2}
+                      ConstructorsComponent={ConstructorStandingsF2}
+                    />
+                  }
+                />
+                <Route
+                  path="/f2/driver-standings"
+                  element={<Navigate to="/f2/standings" replace />}
+                />
+                <Route
+                  path="/f2/constructor-standings"
+                  element={
+                    <Navigate to="/f2/standings?view=constructors" replace />
+                  }
+                />
+                {/* Live Timings Route */}
+                <Route path="/live" element={<LiveDashboard />} />
+                {/* Social Media Routes - not publicly available */}
+                <Route path="/social-media" element={<SocialMedia />} />
+                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                <Route path="/trademarks" element={<Trademarks />} />
                 <Route path="/behind-the-code" element={<BehindTheCode />} />
                 <Route path="/admin" element={<AdminPage />} />
               </Routes>

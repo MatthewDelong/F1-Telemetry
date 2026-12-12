@@ -12,7 +12,9 @@ const REFRESH_INTERVAL_MS = 5 * 60 * 1000; // 5 minutes
 async function fetchNewsItems() {
   // Strategy 1: Backend proxy (works in local dev)
   try {
-    const res = await fetch("/api/news-ticker", { signal: AbortSignal.timeout(3000) });
+    const res = await fetch("/api/news-ticker", {
+      signal: AbortSignal.timeout(3000),
+    });
     if (res.ok) {
       const xmlText = await res.text();
       const items = parseRSSXml(xmlText);
@@ -25,7 +27,10 @@ async function fetchNewsItems() {
   // Strategy 2: PHP API proxy (works on production IONOS server, bypasses CORS and 3rd party caches)
   try {
     // Append timestamp to ensure we get a fresh result if cache is flushed
-    const res = await fetch(`/api.php?source=gpfans&path=rss.xml&cb=${Date.now()}`, { signal: AbortSignal.timeout(8000) });
+    const res = await fetch(
+      `/api.php?source=gpfans&path=rss.xml&cb=${Date.now()}`,
+      { signal: AbortSignal.timeout(8000) },
+    );
     if (res.ok) {
       const xmlText = await res.text();
       const items = parseRSSXml(xmlText);
@@ -47,7 +52,10 @@ function parseRSSXml(xmlString) {
     const doc = parser.parseFromString(xmlString, "application/xml");
     const itemNodes = doc.querySelectorAll("item");
     let items = Array.from(itemNodes).map((item) => ({
-      title: item.querySelector("title")?.textContent?.replace(/^F1 News Today:\s*/i, "") || "",
+      title:
+        item
+          .querySelector("title")
+          ?.textContent?.replace(/^F1 News Today:\s*/i, "") || "",
       link: item.querySelector("link")?.textContent || "",
       pubDate: item.querySelector("pubDate")?.textContent || "",
     }));
@@ -82,7 +90,10 @@ function timeAgo(dateStr) {
   }
 }
 
-export const NewsTicker = () => {
+export const NewsTicker = ({ embedded = false }) => {
+  const rootClass = embedded
+    ? "news-ticker news-ticker--embedded"
+    : "news-ticker";
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const trackRef = useRef(null);
@@ -117,7 +128,7 @@ export const NewsTicker = () => {
 
   if (loading) {
     return (
-      <div className="news-ticker" id="news-ticker">
+      <div className={rootClass} id="news-ticker">
         <a
           href={GPFANS_NEWS_URL}
           target="_blank"
@@ -144,7 +155,7 @@ export const NewsTicker = () => {
   if (items.length === 0) return null;
 
   return (
-    <div className="news-ticker" id="news-ticker">
+    <div className={rootClass} id="news-ticker">
       <a
         href={GPFANS_NEWS_URL}
         target="_blank"

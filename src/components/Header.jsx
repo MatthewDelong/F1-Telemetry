@@ -365,6 +365,24 @@ export const Header = ({ ticker, status }) => {
     };
   }, []);
 
+  // Publish the header's full-size height as --header-height so page content can
+  // clear it (and the ticker can't get hidden). Ignored while it's shrunk on scroll.
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return undefined;
+    const publish = () => {
+      if (el.classList.contains("is-scrolled")) return;
+      document.documentElement.style.setProperty(
+        "--header-height",
+        `${el.offsetHeight}px`,
+      );
+    };
+    const observer = new ResizeObserver(publish);
+    observer.observe(el);
+    publish();
+    return () => observer.disconnect();
+  }, []);
+
   // Close menus on outside click or Escape
   useEffect(() => {
     const onMouseDown = (e) => {
@@ -470,24 +488,16 @@ export const Header = ({ ticker, status }) => {
       <header
         className={classNames("global-header max-md:transition-all", {
           "is-scrolled": scrolled,
-          "!top-[-58px]": !headerOpen && collapsible,
+          "!top-[calc(6px_-_var(--header-height,64px))]":
+            !headerOpen && collapsible,
           "!absolute": location === "/" || location === "/features",
         })}
         ref={headerRef}
       >
-        {/* Utility bar (desktop only) */}
-        {(ticker || status) && (
-          <div className="global-header__topbar max-md:hidden">
-            <div className="global-header__topbar-ticker">{ticker}</div>
-            {status && (
-              <div className="shrink-0 text-m tracking-xs text-neutral-300">
-                {status}
-              </div>
-            )}
-          </div>
-        )}
-
         <div className="global-header__main-nav">
+          <span className="global-header__livery" aria-hidden="true">
+            <span />
+          </span>
           <Link
             to="/"
             className="global-header__logo"
@@ -655,10 +665,10 @@ export const Header = ({ ticker, status }) => {
 
             <Link
               to="/live"
-              className="global-header__live ml-12 flex items-center gap-8 h-[44px] px-20 rounded-full bg-red-600 hover:bg-red-500 text-white uppercase tracking-xs text-lg font-bold transition-colors shadow-[0_0_18px_rgba(220,38,38,0.35)]"
+              className="global-header__live ml-12 flex items-center gap-10 h-[54px] px-24 pb-[10px] text-white uppercase tracking-xs text-lg font-bold"
             >
               <span
-                className="w-8 h-8 bg-white rounded-full motion-safe:animate-pulse"
+                className="global-header__live-dot"
                 aria-hidden="true"
               ></span>
               Live Timings
@@ -666,8 +676,16 @@ export const Header = ({ ticker, status }) => {
           </nav>
         </div>
 
-        {ticker && location === "/" && (
-          <div className="global-header__mobile-ticker md:hidden">{ticker}</div>
+        {/* News bar: sits under the main nav */}
+        {(ticker || status) && (
+          <div className="global-header__topbar">
+            <div className="global-header__topbar-ticker">{ticker}</div>
+            {status && (
+              <div className="shrink-0 text-m tracking-xs text-neutral-300 max-md:hidden">
+                {status}
+              </div>
+            )}
+          </div>
         )}
 
         <div className="global-header__progress" aria-hidden="true">
@@ -686,13 +704,10 @@ export const Header = ({ ticker, status }) => {
 
           <Link
             to="/live"
-            className="global-header__live flex items-center justify-center gap-10 h-[48px] rounded-full bg-red-600 active:bg-red-500 text-white uppercase tracking-xs text-lg font-bold shadow-[0_0_18px_rgba(220,38,38,0.35)]"
+            className="global-header__live flex items-center justify-center gap-10 h-[52px] text-white uppercase tracking-xs text-lg font-bold"
             onClick={toggleOpen}
           >
-            <span
-              className="w-8 h-8 bg-white rounded-full motion-safe:animate-pulse"
-              aria-hidden="true"
-            ></span>
+            <span className="global-header__live-dot" aria-hidden="true"></span>
             Live Timings
           </Link>
 

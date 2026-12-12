@@ -19,7 +19,23 @@
   overflow: hidden;
   display: flex;
   align-items: center;
-  font-family: 'Inter', 'Roboto', sans-serif;
+  font-family: "Inter", "Roboto", sans-serif;
+}
+
+/* Embedded: lives inside the header's top bar instead of floating under it */
+.news-ticker--embedded {
+  position: static;
+  top: auto;
+  left: auto;
+  right: auto;
+  z-index: auto;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: transparent;
+  border-bottom: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 /* GPFans badge on the left */
@@ -30,7 +46,11 @@
   gap: 6px;
   padding: 0 12px;
   height: 100%;
-  background: linear-gradient(135deg, rgba(220, 38, 38, 0.25), rgba(220, 38, 38, 0.08));
+  background: linear-gradient(
+    135deg,
+    rgba(220, 38, 38, 0.25),
+    rgba(220, 38, 38, 0.08)
+  );
   border-right: 1px solid rgba(220, 38, 38, 0.3);
   font-size: 10px;
   font-weight: 700;
@@ -44,7 +64,11 @@
 }
 
 .news-ticker__badge:hover {
-  background: linear-gradient(135deg, rgba(220, 38, 38, 0.4), rgba(220, 38, 38, 0.15));
+  background: linear-gradient(
+    135deg,
+    rgba(220, 38, 38, 0.4),
+    rgba(220, 38, 38, 0.15)
+  );
   color: #fff;
 }
 
@@ -58,8 +82,15 @@
 }
 
 @keyframes ticker-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.7); }
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.7);
+  }
 }
 
 /* Scrolling track */
@@ -99,8 +130,12 @@
 }
 
 @keyframes ticker-scroll {
-  0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(-50%, 0, 0); }
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
 /* Individual news item */
@@ -165,12 +200,23 @@
   animation: ticker-loading 1.2s ease-in-out infinite;
 }
 
-.news-ticker__loading-dots span:nth-child(2) { animation-delay: 0.2s; }
-.news-ticker__loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+.news-ticker__loading-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.news-ticker__loading-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
 
 @keyframes ticker-loading {
-  0%, 100% { opacity: 0.3; transform: scale(0.8); }
-  50% { opacity: 1; transform: scale(1.2); }
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
 }
 
 /* Responsive: hide on very small screens */

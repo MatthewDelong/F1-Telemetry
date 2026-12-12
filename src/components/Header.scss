@@ -16,15 +16,15 @@
   position: fixed;
 }
 
-// Slim utility bar: news ticker + next session. Collapses on scroll.
+// Slim news bar under the nav: ticker + optional status. Collapses on scroll.
 .global-header__topbar {
   display: flex;
   align-items: center;
   gap: 24px;
   height: 36px;
-  padding: 0 24px;
+  padding: 0 24px 0 0;
   background: rgba(14, 16, 22, 0.96);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
   overflow: hidden;
   transition: height 0.25s ease, opacity 0.2s ease, border-color 0.25s ease;
 
@@ -36,12 +36,20 @@
 }
 
 .global-header__topbar-ticker {
+  display: flex;
   flex: 1;
   min-width: 0;
+  height: 100%;
+
+  // Ticker has no items (or failed to load): don't show an empty bar
+  .global-header__topbar:has(&:empty) {
+    display: none;
+  }
 }
 
 .global-header__main-nav {
   position: relative;
+  z-index: 2; // keeps dropdowns above the news bar underneath
   isolation: isolate;
   display: flex;
   gap: 8px;
@@ -55,29 +63,42 @@
     padding-bottom: 4px;
   }
 
-  // Solid bar (no more see-through bleed)
+  // Solid bar: blue-tinted gradient, glow behind the logo and a faint carbon weave
   &::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -2;
-    background: rgba(10, 12, 18, 0.94);
+    background:
+      radial-gradient(360px 110px at 110px 50%, rgba(59, 130, 246, 0.25), transparent 72%),
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.022) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.016) 0 2px, transparent 2px 5px),
+      linear-gradient(90deg, rgba(11, 25, 52, 0.97) 0%, rgba(9, 16, 32, 0.97) 38%, rgba(8, 10, 17, 0.97) 72%, rgba(7, 8, 13, 0.97) 100%);
     backdrop-filter: blur(12px);
   }
+}
 
-  // Livery panel: a slightly lighter, slanted block behind the nav links
-  &::after {
-    content: "";
+// Livery stripe behind the nav: a slanted panel with a blue leading edge and faint speed lines.
+// The wrapper's drop-shadow draws the blue edge along the clipped (slanted) shape.
+.global-header__livery {
+  --livery-start: 34%;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  filter: drop-shadow(-2px 0 0 rgba(76, 141, 255, 0.8));
+
+  @media (max-width: 767px) {
+    display: none;
+  }
+
+  span {
     position: absolute;
     inset: 0;
-    z-index: -1;
-    background: rgba(255, 255, 255, 0.025);
-    clip-path: polygon(var(--livery-start, 34%) 0, 100% 0, 100% 100%, calc(var(--livery-start, 34%) - 28px) 100%);
-    pointer-events: none;
-
-    @media (max-width: 767px) {
-      display: none;
-    }
+    background:
+      repeating-linear-gradient(110deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 16px),
+      linear-gradient(90deg, rgba(76, 141, 255, 0.13) 0%, rgba(255, 255, 255, 0.025) 45%, rgba(255, 255, 255, 0.015) 100%);
+    clip-path: polygon(var(--livery-start) 0, 100% 0, 100% 100%, calc(var(--livery-start) - 28px) 100%);
   }
 }
 
@@ -91,33 +112,56 @@
   }
 }
 
-// Nav items: always-visible caret, accent underline for the current section
+// Nav items: raised dark buttons with a blue bar under the label
 .global-header__nav-item {
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  height: 44px;
-  padding: 0 18px;
-  border-radius: 8px;
+  height: 54px;
+  // bottom padding leaves room for the blue bar; the Live button uses the same offset so labels line up
+  padding: 0 22px 10px;
+  border-radius: 14px;
   white-space: nowrap;
+  // Lighter at the top-left, darker towards the edges, with an inner rim and soft outer shadow
+  background:
+    radial-gradient(120% 90% at 30% 0%, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(160deg, #2b2b30 0%, #1d1d21 55%, #151518 100%);
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  box-shadow:
+    0 10px 20px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    inset 0 1px 1px rgba(255, 255, 255, 0.09),
+    inset 0 -10px 16px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      0 14px 26px rgba(0, 0, 0, 0.6),
+      0 0 0 1px rgba(255, 255, 255, 0.09),
+      inset 0 1px 1px rgba(255, 255, 255, 0.12),
+      inset 0 -10px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  // The blue bar: shows for the current section and while a menu is open
   &::after {
     content: "";
     position: absolute;
-    left: 18px;
-    right: 18px;
-    bottom: 0;
-    height: 3px;
-    border-radius: 2px;
+    left: 50%;
+    bottom: 12px;
+    width: 46%;
+    height: 4px;
+    border-radius: 999px;
     background: var(--header-accent);
-    transform: scaleX(0);
+    transform: translateX(-50%) scaleX(0);
     transition: transform 0.2s ease;
   }
 
   &.is-active::after,
   &[aria-expanded="true"]::after {
-    transform: scaleX(1);
+    transform: translateX(-50%) scaleX(1);
   }
 
   &:focus-visible {
@@ -198,26 +242,91 @@
   }
 }
 
+// Live Timings: glossy red button with a pulsing "on air" dot and an occasional sheen
 .global-header__live {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ff3b30 0%, #e10600 45%, #b80500 100%);
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  box-shadow:
+    0 0 22px rgba(225, 6, 0, 0.4),
+    0 10px 20px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    inset 0 -8px 14px rgba(0, 0, 0, 0.25);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+    box-shadow:
+      0 0 30px rgba(225, 6, 0, 0.55),
+      0 14px 26px rgba(0, 0, 0, 0.55),
+      inset 0 1px 1px rgba(255, 255, 255, 0.4),
+      inset 0 -8px 14px rgba(0, 0, 0, 0.25);
+  }
+
+  &:active {
+    transform: translateY(0);
+    filter: brightness(0.95);
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    transform: skewX(-18deg);
+    animation: live-sheen 5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
   &:focus-visible {
     outline: 2px solid #fff;
     outline-offset: 2px;
   }
 }
 
-// Mobile: one-line news ticker on the home page, folds away on scroll
-.global-header__mobile-ticker {
-  height: 32px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  background: rgba(14, 16, 22, 0.96);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  transition: height 0.25s ease, opacity 0.2s ease;
+.global-header__live-dot {
+  position: relative;
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
 
-  .is-scrolled & {
-    height: 0;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    animation: live-ping 1.8s ease-out infinite;
+  }
+}
+
+@keyframes live-sheen {
+  0%,
+  65% {
+    left: -60%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+
+@keyframes live-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(3.2);
     opacity: 0;
   }
 }
@@ -253,7 +362,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .global-header,
-  .global-header * {
+  .global-header *,
+  .global-header__live::before,
+  .global-header__live-dot::after {
     transition: none !important;
+    animation: none !important;
   }
 }
