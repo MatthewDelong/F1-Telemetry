@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import RaceCalendar2027 from "../components/RaceCalendar2027";
+import { StripedBackdrop } from "../components/StripedBackdrop";
 import Drivers2027Section from "./Drivers2027Section";
 import ProceduralTrackBackground from "../components/ProceduralTrackBackground";
 import circuitDetails from "../config/circuitDetails.json";
@@ -34,21 +35,8 @@ const CIRCUIT_NAMES = {
   "f1.circuits.istanbul": "Istanbul Park Circuit",
 };
 
-// Glassmorphic framed background image (matches Features sections)
-const CalendarBackdrop = () => (
-  <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden rounded-[2.5rem]">
-    <div className="absolute inset-0 z-10 bg-gradient-to-t from-neutral-950/60 via-transparent to-neutral-950/30" />
-    <div className="absolute inset-0 z-10 bg-gradient-to-r from-neutral-950/40 via-transparent to-neutral-950/40" />
-    <img
-      src="/images/2026-2027_calendar.png"
-      alt=""
-      className="w-full h-full object-fill object-center opacity-75"
-    />
-  </div>
-);
-
 const BOX_CLASSES =
-  "relative isolate w-full max-w-[1360px] mx-auto text-center rounded-[2.5rem] border border-white/10 bg-white/[0.02] shadow-[0_0_60px_rgba(0,0,0,0.8)] px-4 py-12 md:px-12 md:py-16";
+  "relative isolate w-full max-w-[1360px] mx-auto text-center overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#080a10]/90 shadow-[0_0_60px_rgba(0,0,0,0.85)] px-4 py-12 md:px-12 md:py-16";
 
 const DatesSection = () => {
   const [selectedTrack2027, setSelectedTrack2027] = useState(null);
@@ -86,7 +74,7 @@ const DatesSection = () => {
         className="min-h-screen snap-start scroll-mt-24 flex flex-col items-center max-md:justify-start md:justify-center px-4 md:px-16 max-md:bg-neutral-950 relative max-md:pt-[120px] max-md:pb-[80px] md:scroll-mt-0 md:pt-[calc(var(--header-h,11rem)+1rem)] md:pb-16 lg:pb-2"
       >
         <div ref={box2027Ref} className={`${BOX_CLASSES} lg:!py-4`}>
-          <CalendarBackdrop />
+          <StripedBackdrop />
           <motion.h2
             className="heading-2 uppercase mb-8 lg:mb-1"
             initial={{ opacity: 0, y: 30 }}
@@ -105,7 +93,7 @@ const DatesSection = () => {
           </motion.p>
 
           <motion.div
-            className="relative w-full max-w-7xl mx-auto rounded-2xl overflow-hidden bg-black/40 backdrop-blur-md border border-white/10 shadow-[0_0_40px_rgba(255,255,255,0.05)]"
+            className="relative w-full max-w-7xl mx-auto rounded-2xl overflow-hidden bg-[#05070c] border border-white/10 shadow-[0_0_40px_rgba(255,255,255,0.05)]"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={is2027InView ? { opacity: 1, scale: 1 } : {}}
             transition={{ duration: 0.8, delay: 0.4 }}

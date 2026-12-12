@@ -8,6 +8,7 @@ import { Button } from "./Button";
 import { LegalLinks } from "./Links";
 import { getCurrentYear } from "../utils/currentYear";
 import { FaXTwitter } from "react-icons/fa6";
+import "./Footer.scss";
 
 const currentYear = getCurrentYear();
 
@@ -18,7 +19,7 @@ export const Footer = ({ className }) => {
   return (
     <footer
       className={classNames(
-        "bg-black border-t border-white/10 text-white pb-10 w-full relative z-20 snap-start scroll-mt-[100px]",
+        "site-footer text-white pb-10 w-full relative z-20 snap-start scroll-mt-[100px]",
         className,
         {
           hidden: hideFooter,
@@ -34,10 +35,10 @@ export const Footer = ({ className }) => {
           </a>
           <div>
             <p className="text-xl uppercase tracking-1xs leading-none gradient-text-electric-blue">
-              Your Ultimate Destination
+              From the academy
             </p>
             <p className="text-xl uppercase tracking-1xs leading-none gradient-text-electric-blue">
-              for F1 Data and Analysis
+              to the grid
             </p>
           </div>
           <div className="flex flex-row items-center gap-8 flex-wrap">

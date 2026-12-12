@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import "./NextRaceSection.css";
 import { useFitToScreen } from "../utils/useFitToScreen";
+import { StripedBackdrop } from "../components/StripedBackdrop";
 
 // 2027 season: pre-season testing and all 24 races (countDownDate is UTC)
 const RACES_DATA = [
@@ -489,24 +490,16 @@ const NextRaceSection = () => {
       ref={sectionRef}
       className="min-h-screen snap-start flex flex-col items-center justify-center px-4 md:px-16 max-md:bg-neutral-950 relative pt-[100px] pb-2 md:pt-[calc(var(--header-h,11rem)+1rem)] md:pb-16 lg:pb-2 overflow-hidden border-t border-neutral-900"
     >
-      {/* Framed box with background image (matches Features sections) */}
+      {/* Framed box with carbon stripes (matches the Driver Line-Up) */}
       <div
         ref={boxRef}
-        className="next-race-box relative isolate w-full max-w-[1360px] mx-auto rounded-[2.5rem] border border-white/10 bg-white/[0.02] shadow-[0_0_60px_rgba(0,0,0,0.8)] px-4 py-10 md:px-12 md:py-14"
+        className="next-race-box relative isolate w-full max-w-[1360px] mx-auto overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#080a10]/90 shadow-[0_0_60px_rgba(0,0,0,0.85)] px-4 py-10 md:px-12 md:py-14"
       >
-        <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden rounded-[2.5rem]">
-          <div className="absolute inset-0 z-10 bg-gradient-to-t from-neutral-950/60 via-transparent to-neutral-950/30" />
-          <div className="absolute inset-0 z-10 bg-gradient-to-r from-neutral-950/40 via-transparent to-neutral-950/40" />
-          <img
-            src="/images/next-race.png"
-            alt=""
-            className="w-full h-full object-fill object-center opacity-75"
-          />
-        </div>
+        <StripedBackdrop />
 
         <div className="max-w-5xl w-full mx-auto z-10">
           <motion.div
-            className="f1-next-race bg-black/40 backdrop-blur-md border border-white/10 rounded-[2.4rem] shadow-[0_0_40px_rgba(255,255,255,0.05)] px-2 py-4 sm:px-4 sm:py-8 sm:p-12"
+            className="f1-next-race bg-[#0a0d14] border border-white/10 rounded-[2.4rem] shadow-[0_0_40px_rgba(255,255,255,0.05)] px-2 py-4 sm:px-4 sm:py-8 sm:p-12"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}

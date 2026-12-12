@@ -15,6 +15,7 @@ import { getCurrentYear } from "../utils/currentYear";
 import DatesSection from "../layouts/DatesSection";
 import NextRaceSection from "../layouts/NextRaceSection";
 import ProceduralTrackBackground from "../components/ProceduralTrackBackground";
+import { StripedBackdrop } from "../components/StripedBackdrop";
 import F1GlobeWidget from "../components/F1GlobeWidget";
 import { RACES_DATA } from "../config/f1/globeRaces.js";
 import { RACES_DATA_2027 } from "../config/f1/globeRaces2027.js";
@@ -459,15 +460,10 @@ export function LandingPage() {
       raceData?.location?.toLowerCase() ||
       raceData?.country?.toLowerCase();
     return (
-      <div className="relative isolate w-full max-w-[1360px] mx-auto text-center rounded-[2.5rem] border border-white/10 bg-white/[0.02] shadow-[0_0_60px_rgba(0,0,0,0.8)] px-4 py-12 md:px-12 md:py-16">
+      <div className="relative isolate w-full max-w-[1360px] mx-auto text-center overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#080a10]/90 shadow-[0_0_60px_rgba(0,0,0,0.85)] px-4 py-12 md:px-12 md:py-16">
+        <StripedBackdrop />
+        {/* Circuit outline of the latest race, drawn over the stripes */}
         <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden rounded-[2.5rem]">
-          <img
-            src="/images/last-race.png"
-            alt=""
-            className="relative z-0 w-full h-full object-fill object-center opacity-60"
-          />
-          <div className="absolute inset-0 z-10 bg-gradient-to-t from-neutral-950/60 via-transparent to-neutral-950/30" />
-          <div className="absolute inset-0 z-10 bg-gradient-to-r from-neutral-950/40 via-transparent to-neutral-950/40" />
           {circuitIdToUse && (
             <div className="absolute inset-0 z-20 w-full h-full overflow-hidden">
               <ProceduralTrackBackground trackKey={circuitIdToUse} />

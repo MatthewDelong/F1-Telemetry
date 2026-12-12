@@ -9,7 +9,7 @@ export const F1TelemetryLogo = ({
   return (
     <div className={`flex items-center gap-3 ${className}`}>
       <img
-        src="/logos/header.png"
+        src="/logos/header.webp"
         alt="F1 Telemetry Logo"
         style={{
           height: `${height}px`,

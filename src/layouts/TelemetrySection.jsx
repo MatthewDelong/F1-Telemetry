@@ -1,5 +1,6 @@
 import React, { useRef } from "react";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { StripedBackdrop } from "../components/StripedBackdrop";
 
 import { Button } from "../components";
 
@@ -21,28 +22,22 @@ const TelemetrySection = ({ layoutMobile, onClick, container }) => {
   );
 
   return (
-    <section className="telemetry-section min-h-screen h-screen snap-start flex items-center justify-center max-md:bg-neutral-950 pt-[64px] relative z-0 overflow-x-hidden">
-      {/* Centered Horizontal Glassmorphic Feature Image with equal space top and bottom */}
-      <div className="absolute top-[64px] bottom-0 left-0 right-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden px-4 md:px-8">
+    <section className="telemetry-section min-h-screen h-screen snap-start flex items-center justify-center max-md:bg-neutral-950 pt-[var(--header-height,76px)] relative z-0 overflow-x-hidden">
+      {/* Framed box with carbon stripes (matches the home page sections) */}
+      <div className="absolute top-[var(--header-height,76px)] bottom-0 left-0 right-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden px-4 md:px-8">
         <motion.div
-          className="relative w-full max-w-[1360px] h-[86%] max-h-[760px] rounded-[2.5rem] border border-white/10 bg-white/[0.02] backdrop-blur-md overflow-hidden shadow-[0_0_60px_rgba(0,0,0,0.8)]"
+          className="relative w-full max-w-[1360px] h-[86%] max-h-[760px] isolate rounded-[2.5rem] border border-white/10 bg-[#080a10]/90 overflow-hidden shadow-[0_0_60px_rgba(0,0,0,0.85)]"
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <div className="absolute inset-0 z-10 bg-gradient-to-t from-neutral-950/85 via-transparent to-neutral-950/50 pointer-events-none" />
-          <div className="absolute inset-0 z-10 bg-gradient-to-r from-neutral-950/60 via-transparent to-neutral-950/60 pointer-events-none" />
-          <img
-            src="/images/features-1.png"
-            alt="Interactive Telemetry"
-            className="w-full h-full object-fill object-center opacity-35"
-          />
+          <StripedBackdrop />
         </motion.div>
       </div>
 
       <div className="max-w-[1200px] w-full mx-auto px-16 relative z-10">
-        <h2 className="heading-2 text-center mb-16 md:mb-32 uppercase">
+        <h2 className="heading-2 text-center pt-12 md:pt-16 mb-16 md:mb-24 uppercase">
           Interactive Telemetry
         </h2>
         <div
@@ -61,7 +56,7 @@ const TelemetrySection = ({ layoutMobile, onClick, container }) => {
             style={{ y: yTextContent }}
           >
             <div className="w-full flex flex-col gap-4 md:gap-12 mb-12">
-              <div className="p-6 md:p-12 lg:p-24 rounded-[1.6rem] bg-black/40 backdrop-blur-md border border-white/10 hover:border-blue-500/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.15)] transition-all duration-300 relative group overflow-hidden text-left">
+              <div className="p-6 md:p-12 lg:p-24 rounded-[1.6rem] bg-[#0a0d14] border border-white/10 hover:border-blue-500/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.15)] transition-all duration-300 relative group overflow-hidden text-left">
                 <div
                   className="absolute inset-0 z-0 opacity-10 transition-opacity duration-300 group-hover:opacity-20 rounded-[1.6rem]"
                   style={{
@@ -78,7 +73,7 @@ const TelemetrySection = ({ layoutMobile, onClick, container }) => {
                 </div>
               </div>
 
-              <div className="p-6 md:p-12 lg:p-24 rounded-[1.6rem] bg-black/40 backdrop-blur-md border border-white/10 hover:border-blue-500/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.15)] transition-all duration-300 relative group overflow-hidden text-left">
+              <div className="p-6 md:p-12 lg:p-24 rounded-[1.6rem] bg-[#0a0d14] border border-white/10 hover:border-blue-500/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.15)] transition-all duration-300 relative group overflow-hidden text-left">
                 <div
                   className="absolute inset-0 z-0 opacity-10 transition-opacity duration-300 group-hover:opacity-20 rounded-[1.6rem]"
                   style={{
@@ -95,7 +90,7 @@ const TelemetrySection = ({ layoutMobile, onClick, container }) => {
                 </div>
               </div>
 
-              <div className="p-6 md:p-12 lg:p-24 rounded-[1.6rem] bg-black/40 backdrop-blur-md border border-white/10 hover:border-blue-500/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.15)] transition-all duration-300 relative group overflow-hidden text-left">
+              <div className="p-6 md:p-12 lg:p-24 rounded-[1.6rem] bg-[#0a0d14] border border-white/10 hover:border-blue-500/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.15)] transition-all duration-300 relative group overflow-hidden text-left">
                 <div
                   className="absolute inset-0 z-0 opacity-10 transition-opacity duration-300 group-hover:opacity-20 rounded-[1.6rem]"
                   style={{
@@ -131,8 +126,13 @@ const TelemetrySection = ({ layoutMobile, onClick, container }) => {
             transition={{ duration: 0.8, ease: "easeOut" }}
             style={{ y: yTextContent }}
           >
-            <div className="relative p-2 md:p-3 rounded-[1.6rem] bg-black/40 backdrop-blur-md border border-white/10 shadow-[0_0_40px_rgba(0,0,0,0.5)] group hover:border-blue-500/40 hover:shadow-[0_0_50px_rgba(59,130,246,0.2)] transition-all duration-500">
-              <div className="absolute inset-0 z-0 opacity-20 group-hover:opacity-40 transition-opacity duration-500 rounded-[1.6rem]" style={{ background: `radial-gradient(circle at 50% 0%, rgba(59,130,246,0.4) 0%, rgba(0,0,0,0) 70%)` }} />
+            <div className="relative p-2 md:p-3 rounded-[1.6rem] bg-[#0a0d14] border border-white/10 shadow-[0_0_40px_rgba(0,0,0,0.5)] group hover:border-blue-500/40 hover:shadow-[0_0_50px_rgba(59,130,246,0.2)] transition-all duration-500">
+              <div
+                className="absolute inset-0 z-0 opacity-20 group-hover:opacity-40 transition-opacity duration-500 rounded-[1.6rem]"
+                style={{
+                  background: `radial-gradient(circle at 50% 0%, rgba(59,130,246,0.4) 0%, rgba(0,0,0,0) 70%)`,
+                }}
+              />
               <video
                 src="/Media/F1-Telemetry.mp4"
                 poster="/images/telemetryImage.png"

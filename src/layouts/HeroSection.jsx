@@ -1,6 +1,5 @@
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import { useRef } from "react";
-import { LumaKeyVideo } from "../components";
 
 const HeroSection = ({ layoutMobile, container }) => {
   const sectionRef = useRef(null);
@@ -24,7 +23,7 @@ const HeroSection = ({ layoutMobile, container }) => {
   return (
     <section
       ref={sectionRef}
-      className="bg-black relative h-[100dvh] snap-start flex items-center justify-center z-10"
+      className="bg-black relative h-[100dvh] snap-start flex items-center justify-center z-10 overflow-hidden"
     >
       {/* Background Video */}
       <video
@@ -53,8 +52,10 @@ const HeroSection = ({ layoutMobile, container }) => {
         transition={{ duration: 1, ease: "easeOut" }}
         className="text-center absolute top-[12%] sm:top-[15%] mx-auto w-[90%] max-w-4xl z-10 bg-black/40 backdrop-blur-md border border-white/10 p-6 sm:p-10 rounded-[2.4rem] shadow-[0_0_40px_rgba(255,255,255,0.05)]"
       >
-        <h1 className="heading-2 gradient-text-white drop-shadow-2xl">
-          Your Ultimate Destination for F1 Data and Analysis
+        <h1 className="heading-2 gradient-text-white drop-shadow-2xl text-center">
+          From the academy
+          <br />
+          to the grid
         </h1>
       </motion.div>
 
@@ -82,24 +83,16 @@ const HeroSection = ({ layoutMobile, container }) => {
         alt=""
       />
 
-      <div className="absolute bottom-[-2px] lg:bottom-[-20px] w-full flex justify-center z-20 pointer-events-none">
-        <LumaKeyVideo
-          src="/Media/pngSequence.mp4"
-          poster="/images/HeroImage.png"
-          className="w-[90%] sm:w-[100%] lg:w-[105%] max-w-none drop-shadow-[0_-64px_64px_rgba(0,0,0,1)] mx-auto mb-0 lg:mb-[-4px]"
-          style={{ filter: "brightness(1.1) contrast(1.1)" }}
+      {/* Side View Car (drives in from the left) */}
+      <div className="absolute bottom-4 lg:bottom-6 w-full flex justify-center z-20 pointer-events-none">
+        <motion.img
+          src="/images/f1-telemetry.webp"
+          alt="F1-Telemetry race car, side view"
+          initial={{ x: "-120%" }}
+          animate={{ x: isInView ? 0 : "-120%" }}
+          transition={{ duration: 1.2, ease: "easeOut" }}
+          className="w-[95%] lg:w-[85%] h-auto drop-shadow-[0_20px_25px_rgba(0,85,255,0.35)]"
         />
-        {/* Car Overlay */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{ backgroundColor: "rgba(0, 0, 0, 0.0)", zIndex: 21 }}
-        />
-        {/* <img
-          src="/Media/placeholder_for-MP4.png"
-          className="w-[90%] sm:w-[100%] lg:w-[105%] max-w-none drop-shadow-[0_-64px_64px_rgba(0,0,0,1)] mx-auto mb-0 lg:mb-[-4px]"
-          style={{ filter: "brightness(1.1) contrast(1.1)" }}
-          alt="Telemetry Preview"
-        /> */}
       </div>
     </section>
   );
