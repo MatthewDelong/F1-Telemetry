@@ -76,22 +76,13 @@ const DatesSection = () => {
         <div ref={box2027Ref} className={`${BOX_CLASSES} lg:!py-4`}>
           <StripedBackdrop />
           <motion.h2
-            className="heading-2 uppercase mb-8 lg:mb-1"
+            className="heading-2 uppercase mb-4 lg:mb-2"
             initial={{ opacity: 0, y: 30 }}
             animate={is2027InView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
           >
             2027 F1 Race Calendar
           </motion.h2>
-          <motion.p
-            className="text-neutral-400 text-2xl mb-48 lg:mb-4 lg:text-xl max-w-2xl mx-auto"
-            initial={{ opacity: 0, y: 30 }}
-            animate={is2027InView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            Look ahead — 2027 F1 Race Calendar
-          </motion.p>
-
           <motion.div
             className="relative w-full max-w-7xl mx-auto rounded-2xl overflow-hidden bg-[#05070c] border border-white/10 shadow-[0_0_40px_rgba(255,255,255,0.05)]"
             initial={{ opacity: 0, scale: 0.95 }}

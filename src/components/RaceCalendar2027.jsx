@@ -482,7 +482,7 @@ const RaceCalendar2027 = ({ onRaceClick }) => {
   };
 
   return (
-    <div className="w-full bg-glow-dark border border-white/5 rounded-[2.4rem] p-16 md:p-24 shadow-xl relative group">
+    <div className="w-full bg-glow-dark border border-white/5 rounded-[2.4rem] p-16 md:p-24 pt-[8px] md:pt-[8px] shadow-xl relative group">
       <div
         className="absolute inset-0 z-0 opacity-10 transition-opacity duration-300 group-hover:opacity-20"
         style={{
@@ -490,10 +490,7 @@ const RaceCalendar2027 = ({ onRaceClick }) => {
         }}
       />
       <div className="text-center mb-16 border-b-2 border-[#e10600] pb-8 relative z-10">
-        <h2 className="text-[1.1rem] font-black tracking-widest text-white uppercase m-0">
-          FORMULA 1 2027 CALENDAR
-        </h2>
-        <p className="text-neutral-500 text-[0.65rem] font-bold uppercase tracking-widest mt-3">
+        <p className="text-neutral-500 text-[0.65rem] font-bold uppercase tracking-widest m-0">
           Click any race to preview circuit details
         </p>
         <p className="text-neutral-500 text-[0.6rem] font-semibold tracking-wide mt-2">
