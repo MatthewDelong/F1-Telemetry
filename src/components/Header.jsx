@@ -25,6 +25,11 @@ const EXPLORE_LINKS = [
   },
   { to: "/stats", label: "F1 Stats", text: "Season and career numbers" },
   {
+    to: "/2027-car",
+    label: "2027 F1 Car",
+    text: "Explodable 3D 2027 FIA technical regulations",
+  },
+  {
     to: "/features",
     label: "Features",
     text: "Everything you can do on F1 Telemetry",

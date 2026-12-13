@@ -119,6 +119,10 @@ const StatsPage = lazyNamed(
   () => import("./pages/Stats/StatsPage"),
   "StatsPage",
 );
+const Car2027Page = lazyNamed(
+  () => import("./pages/Car2027Page"),
+  "Car2027Page",
+);
 const LiveDashboard = lazy(() => import("./pages/LiveDashboard/LiveDashboard"));
 const SocialMedia = lazy(() => import("./pages/Socialmedia/SocialMedia"));
 const PrivacyPolicy = lazyNamed(
@@ -366,6 +370,7 @@ function MainContent({
                   element={<TeamCards selectedYear={selectedYear} />}
                 />
                 <Route path="/stats" element={<StatsPage />} />
+          <Route path="/2027-car" element={<Car2027Page />} />
                 {/* F1A Routes */}
                 <Route
                   path="/f1a/race-results"
