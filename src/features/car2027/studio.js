@@ -167,6 +167,14 @@ function createContactShadows(
       renderer.setClearColor(prev.clearColor, prev.clearAlpha);
       renderer.setRenderTarget(prev.target);
     },
+    dispose() {
+      rt.dispose();
+      rtBlur.dispose();
+      depthMat.dispose();
+      quad.geometry.dispose();
+      hBlur.dispose();
+      vBlur.dispose();
+    },
   };
 }
 
@@ -399,6 +407,14 @@ export function createStudio(renderer, scene) {
     },
     setSize(w, h) {
       floor.resizeReflection(w, h);
+    },
+    dispose() {
+      contact.dispose();
+      floor.dispose?.();
+      floor.geometry.dispose();
+      floor.material.dispose();
+      scene.environment?.dispose();
+      scene.environment = null;
     },
   };
 }

@@ -658,10 +658,46 @@ export const Car2027Stage = forwardRef(function Car2027Stage(
         if (infoId) flyToPart(infoId);
       },
       exportGlb() {
+        // Bake the shader livery uniform into vertex colors so GLTFExporter preserves the selected paint
+        const originalColors = new Map();
+        let liveryMat = null;
+        car.traverse((o) => {
+          if (o.isMesh && o.material?.userData?.livery) {
+            liveryMat = o.material;
+            const pos = o.geometry.attributes.position;
+            const norm = o.geometry.attributes.normal;
+            if (!pos || !norm) return;
+            if (o.geometry.attributes.color) {
+              originalColors.set(o, o.geometry.attributes.color);
+            }
+            const col = new THREE.Color(liveryColor || "#02a9fd");
+            const colors = new Float32Array(pos.count * 3);
+            for (let i = 0; i < pos.count; i++) {
+              colors[i * 3] = col.r;
+              colors[i * 3 + 1] = col.g;
+              colors[i * 3 + 2] = col.b;
+            }
+            o.geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+          }
+        });
+        const oldVc = liveryMat ? liveryMat.vertexColors : false;
+        if (liveryMat) liveryMat.vertexColors = true;
+
         const exporter = new GLTFExporter();
         exporter.parse(
           car,
           (gltf) => {
+            car.traverse((o) => {
+              if (o.isMesh && o.material?.userData?.livery) {
+                if (originalColors.has(o)) {
+                  o.geometry.setAttribute("color", originalColors.get(o));
+                } else {
+                  o.geometry.deleteAttribute("color");
+                }
+              }
+            });
+            if (liveryMat) liveryMat.vertexColors = oldVc;
+
             const blob = new Blob([gltf], { type: "application/octet-stream" });
             const link = document.createElement("a");
             link.href = URL.createObjectURL(blob);
@@ -669,7 +705,10 @@ export const Car2027Stage = forwardRef(function Car2027Stage(
             link.click();
             URL.revokeObjectURL(link.href);
           },
-          (err) => console.error("GLTF export error:", err),
+          (err) => {
+            if (liveryMat) liveryMat.vertexColors = oldVc;
+            console.error("GLTF export error:", err);
+          },
           { binary: true },
         );
       },
@@ -686,6 +725,19 @@ export const Car2027Stage = forwardRef(function Car2027Stage(
       renderer.domElement.removeEventListener("pointerup", onPointerUp);
       composer.dispose();
       rt.dispose();
+      studio.dispose();
+      Object.values(catMats).forEach((m) => m.dispose());
+      ghostMat.dispose();
+      hiCache.forEach((m) => m.dispose());
+      hiCache.clear();
+      car.traverse((o) => {
+        if (o.isMesh) {
+          o.geometry?.dispose();
+          if (o.userData.baseMaterial && !Array.isArray(o.userData.baseMaterial)) {
+            o.userData.baseMaterial.dispose?.();
+          }
+        }
+      });
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);

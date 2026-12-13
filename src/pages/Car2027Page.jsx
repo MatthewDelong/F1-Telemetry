@@ -108,6 +108,30 @@ export function Car2027Page() {
       setSelectedPartId(null);
       return;
     }
+    // Ensure the picked part's layer is visible and not ghosted when selected from the list
+    const part = PARTS[id];
+    if (part) {
+      const g = part.group.toLowerCase();
+      const matchedLayer = LAYERS.find(
+        (l) =>
+          g.includes(l.id) ||
+          (l.id === "aero" && g.includes("aero")) ||
+          (l.id === "corners" && (g.includes("brake") || g.includes("suspension"))) ||
+          (l.id === "pu" && g.includes("power")) ||
+          (l.id === "cockpit" && g.includes("cockpit")) ||
+          (l.id === "wheels" && g.includes("wheel")) ||
+          (l.id === "body" && g.includes("body")) ||
+          (l.id === "electronics" && g.includes("electronic")),
+      );
+      if (matchedLayer && !layers[matchedLayer.id]) {
+        setLayers((prev) => ({ ...prev, [matchedLayer.id]: true }));
+        setPreset(null);
+      }
+      if (xray || (frameGhost && matchedLayer?.id === "chassis")) {
+        setXray(false);
+        setFrameGhost(false);
+      }
+    }
     setSelectedPartId(id);
     stageRef.current?.focusPart(id);
     if (window.innerWidth < 1024) {
