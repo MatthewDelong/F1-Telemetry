@@ -63,6 +63,7 @@ export function Car2027Page() {
   const [selectedPartId, setSelectedPartId] = useState(null);
   const [hoveredPartId, setHoveredPartId] = useState(null);
   const [hoveredCategory, setHoveredCategory] = useState(null);
+  const [selectedCategory, setSelectedCategory] = useState(null);
 
   const [search, setSearch] = useState("");
   const [activeLayerFilter, setActiveLayerFilter] = useState("all");
@@ -149,6 +150,9 @@ export function Car2027Page() {
   const partEntries = useMemo(() => {
     const q = search.trim().toLowerCase();
     return Object.entries(PARTS).filter(([id, part]) => {
+      if (selectedCategory && part.cat !== selectedCategory) {
+        return false;
+      }
       if (activeLayerFilter !== "all") {
         const layerLabel =
           LAYERS.find((l) => l.id === activeLayerFilter)?.label || "";
@@ -182,7 +186,7 @@ export function Car2027Page() {
         id.toLowerCase().includes(q)
       );
     });
-  }, [search, activeLayerFilter]);
+  }, [search, activeLayerFilter, selectedCategory]);
 
   const activePart = selectedPartId ? PARTS[selectedPartId] : null;
   const activeCat = activePart ? CATEGORIES[activePart.cat] : null;
@@ -518,25 +522,40 @@ export function Car2027Page() {
               {/* Top Overlay Bar (Category Legend + Mode Toggles) */}
               <div className="absolute top-[1rem] inset-x-[1rem] z-20 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pointer-events-none">
                 <div className="flex flex-nowrap sm:flex-wrap gap-3 overflow-x-auto no-scrollbar pointer-events-auto">
-                  {Object.entries(CATEGORIES).map(([key, cat]) => (
-                    <button
-                      key={key}
-                      type="button"
-                      onMouseEnter={() => setHoveredCategory(key)}
-                      onMouseLeave={() => setHoveredCategory(null)}
-                      onClick={() =>
-                        setViewMode((m) => (m === "category" ? "real" : "category"))
-                      }
-                      title={cat.who}
-                      className="inline-flex items-center gap-4 px-8 py-3 rounded-full bg-black/65 hover:bg-black/85 border border-white/10 backdrop-blur-md text-[0.95rem] font-display uppercase tracking-wider text-white/85 transition-all shrink-0"
-                    >
-                      <span
-                        className="w-6 h-6 rounded-full"
-                        style={{ backgroundColor: cat.color }}
-                      />
-                      {cat.short}
-                    </button>
-                  ))}
+                  {Object.entries(CATEGORIES).map(([key, cat]) => {
+                    const isPinnedCat = selectedCategory === key;
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        onMouseEnter={() => setHoveredCategory(key)}
+                        onMouseLeave={() => setHoveredCategory(null)}
+                        onClick={() => {
+                          setSelectedCategory((cur) => (cur === key ? null : key));
+                          setSelectedPartId(null);
+                          setInspectorTab("parts");
+                        }}
+                        title={`${cat.label} — ${cat.who}`}
+                        className={classNames(
+                          "inline-flex items-center gap-4 px-8 py-3 rounded-full border backdrop-blur-md text-[0.95rem] font-display uppercase tracking-wider transition-all shrink-0",
+                          isPinnedCat
+                            ? "bg-white/15 text-white border-white/40 shadow-lg"
+                            : "bg-black/65 hover:bg-black/85 border-white/10 text-white/85",
+                        )}
+                        style={
+                          isPinnedCat
+                            ? { borderColor: cat.color, boxShadow: `0 0 14px ${cat.color}44` }
+                            : undefined
+                        }
+                      >
+                        <span
+                          className="w-6 h-6 rounded-full"
+                          style={{ backgroundColor: cat.color }}
+                        />
+                        {cat.short}
+                      </button>
+                    );
+                  })}
                 </div>
 
                 <div className="flex flex-nowrap sm:flex-wrap gap-3 overflow-x-auto no-scrollbar pointer-events-auto shrink-0">
@@ -603,7 +622,7 @@ export function Car2027Page() {
                 liveryColor={livery}
                 selectedPartId={selectedPartId}
                 hoveredPartId={hoveredPartId}
-                hoveredCategory={hoveredCategory}
+                hoveredCategory={hoveredCategory || selectedCategory}
                 onPartSelect={handlePickPart}
                 onPartHover={setHoveredPartId}
               />
