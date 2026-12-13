@@ -44,13 +44,16 @@
 
 ## About
 
-F1-Telemetry is an interactive web application built for motorsport fans who want to go deeper than the broadcast — providing detailed race analytics, real-time telemetry visualisation, multi-season driver & constructor statistics (`/stats`), driver comparisons, and a 3D race viewer across **Formula 1**, **Formula 2**, and **F1 Academy**. It also fully integrates the **Formula1-Live** dashboard for real-time live timing, track limits, and race control monitoring.
+F1-Telemetry is an interactive web application built for motorsport fans who want to go deeper than the broadcast — providing detailed race analytics, real-time telemetry visualisation, multi-season driver & constructor statistics (`/stats`), an explodable 3D 2027 F1 Technical Regulations car explorer (`/2027-car`), driver comparisons, and a 3D race viewer across **Formula 1**, **Formula 2**, and **F1 Academy**. It also fully integrates the **Formula1-Live** dashboard for real-time live timing, track limits, and race control monitoring.
 
 > **Attribution** — Data is powered by the official **[OpenF1 API](https://openf1.org)** and **[Jolpica API](https://jolpi.ca/)**.
 
 **New Features**:
 
-- **Driver & Constructor Stats (`/stats`)**: Deep multi-season (2018–2026) F1 statistical hub featuring livery-styled hero cards, career & sprint breakdowns, teammate head-to-head comparisons, lap-by-lap tyre/pit/weather analytics, constructor title histories, Team Principal / CEO timelines, and Power Unit supplier lineages.
+- **2027 F1 Car Explorer (`/2027-car`)**: Interactive, explodable 3D 2027 FIA Formula 1 Technical Regulations explorer in the **Explore** menu — inspect every part with rule category highlights (`SSC`, `DSC`, `PU`, `TRC`, `OSC`, `LTC`), active aero, X-Ray, 2027 dimension overlays, custom liveries, tyre compounds, and `.glb` export.
+- **2027 Calendar & Driver Line-Up**: Landing page updated with the 2027 F1 Race Calendar and a dark-mode 2027 Driver Line-Up showcase across all 11 teams.
+- **Reworked Race Viewer (`/race/:raceId`)**: Unified glassmorphic layout featuring diagonal team-livery hero cards for P1–P3, desktop/mobile Starting Grid & Race Results switching, and time-sorted Q1/Q2/Q3 Qualifying columns.
+- **Driver & Constructor Stats (`/stats`)**: Deep multi-season (2018–2026) F1 statistical hub featuring livery-styled hero cards, career & sprint breakdowns, teammate head-to-head comparisons, lap-by-lap tyre/pit/weather analytics, constructor title histories, Team Principal / CEO timelines, and Power Unit supplier lineages (with live GitHub raw cache syncing).
 - **Procedural 3D Tracks**: The 3D Telemetry Viewer automatically generates accurate, rotating 3D track geometries from real GPS telemetry data, complete with dynamic racing lines, kerbs, and surrounding environments using React Three Fiber.
 
 ---
@@ -59,8 +62,9 @@ F1-Telemetry is an interactive web application built for motorsport fans who wan
 
 | Feature                        | Description                                                                                                           |
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| **2027 F1 Car Explorer**       | Explodable 3D 2027 FIA Technical Regulations explorer (`/2027-car`) with part-by-part rules, active aero, and X-Ray   |
 | **Driver & Constructor Stats** | Multi-season (2018–2026) F1 stats (`/stats`) with career & sprint totals, teammate head-to-heads, PU & TP/CEO history |
-| **Race Leaderboards**          | Comprehensive race results with position changes, intervals and gap analysis                                          |
+| **Race Leaderboards**          | Comprehensive race results with diagonal team-livery podium cards, position changes, intervals, and gap analysis      |
 | **Lap-Time Analysis**          | Lap-by-lap performance metrics for studying consistency and strategy                                                  |
 | **Tire Strategies**            | Visual breakdown of compound choices and stint lengths across the grid                                                |
 | **Fastest Laps**               | Highlights of the quickest laps set during each session                                                               |
@@ -68,7 +72,7 @@ F1-Telemetry is an interactive web application built for motorsport fans who wan
 | **Driver Comparisons**         | Head-to-head telemetry overlays for any two drivers in a session                                                      |
 | **3D Telemetry Viewer**        | Follow drivers around the circuit in a synchronised 3D scene with multiple broadcast-style camera angles              |
 | **Procedural Tracks**          | Automatically generated, accurate 3D track geometries from GPS data with dynamic kerbs and environment                |
-| **Interactive Calendars**      | Up-to-date 2026 schedule and 2027 preview schedule, linking seamlessly to circuit telemetry                           |
+| **2027 Calendar & Line-Up**    | Interactive 2027 F1 race schedule and full 2027 grid driver line-up on the landing page                                |
 | **Future Preview Mode**        | Graceful fallback rendering 3D circuits and metadata for future races when telemetry is unavailable                   |
 | **Live Dashboard**             | A fully integrated, real-time live telemetry dashboard (formerly Formula1-Live) with race control feeds               |
 
