@@ -281,7 +281,9 @@ NavDropdown.propTypes = {
 
 export const Header = ({ ticker, status }) => {
   const [races, setRaces] = useState([]);
-  const [selectedYear, setSelectedYear] = useState([]);
+  // Start on the current year so the track list is usable straight away
+  const [selectedYear, setSelectedYear] = useState(String(currentYear));
+  const loadedYearRef = useRef(null);
   const [isOpen, setIsOpen] = useState(false);
   const [headerOpen, setHeaderOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(null);
@@ -334,15 +336,33 @@ export const Header = ({ ticker, status }) => {
     };
   }, []);
 
+  // Load the race list the first time the Race Viewer is opened (desktop dropdown or
+  // mobile menu), and again whenever the year changes. If the current season has no
+  // races yet (e.g. early January) it falls back to last season.
   useEffect(() => {
-    if (selectedYear.length > 0) {
-      const fetchData = async () => {
-        const data = await fetchRacesAndSessions(selectedYear);
-        setRaces(data);
-      };
-      fetchData();
-    }
-  }, [selectedYear]);
+    const needed = openMenu === "raceViewer" || isOpen;
+    if (!needed || !selectedYear || loadedYearRef.current === selectedYear)
+      return undefined;
+    let cancelled = false;
+    (async () => {
+      let year = selectedYear;
+      let data = await fetchRacesAndSessions(year);
+      const empty = !data || (Array.isArray(data) && data.length === 0);
+      if (empty && year === String(currentYear)) {
+        year = String(currentYear - 1);
+        data = await fetchRacesAndSessions(year);
+        if (!cancelled && data && !(Array.isArray(data) && data.length === 0))
+          setSelectedYear(year);
+      }
+      if (!cancelled) {
+        loadedYearRef.current = year;
+        setRaces(data || []);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [openMenu, isOpen, selectedYear]);
 
   // Top 3 for each series in the Results menu. Falls back to last season
   // if the current one has no results yet (e.g. January before round 1).
