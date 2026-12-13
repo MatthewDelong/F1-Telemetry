@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/images/HeroImage.png" alt="F1-Telemetry Hero" width="720" />
+  <img src="public/images/f1-telemetry.webp" alt="F1-Telemetry Hero" width="720" />
 </p>
 
 <h1 align="center">F1-Telemetry</h1>
