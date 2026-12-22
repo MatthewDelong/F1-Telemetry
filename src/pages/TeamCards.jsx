@@ -18,7 +18,7 @@ const teamPrincipals = {
     nat: "Italian",
     year: "2026 – Present",
   },
-  ferrari: { name: "Fred Vasseur", nat: "French", year: "2023 – Present" },
+  ferrari: { name: "", nat: "", year: "2027 – Present" },
   haas: { name: "Ayao Komatsu", nat: "Japanese", year: "2024 – Present" },
   mclaren: {
     name: "Andrea Stella",
