@@ -12,7 +12,7 @@ from update_race_names import canonical_race_name
 
 DRIVER_DEFAULTS = {
     "rafael_camara": {
-        "permanentNumber": "51",
+        "permanentNumber": "50",
         "code": "CAM",
         "url": "https://en.wikipedia.org/wiki/Rafael_C%C3%A2mara",
         "dateOfBirth": "2005-05-05",
