@@ -376,12 +376,13 @@ export const PARTS = {
     rules: [
       "One FIA-spec bladder inside the survival cell.",
       "FIA-supplied fuel-flow meter and pumps.",
-      "No fuel limit, but energy flow is capped at 3000 MJ/h.",
+      "No fuel limit, but energy flow is capped at 3150 MJ/h (+5% for 2027).",
+      "2027 Grand Prix distance trimmed to ~290 km so tanks don’t grow.",
       "No refuelling during the race.",
     ],
     numbers: [
       ["Fuel", "100 % sustainable"],
-      ["Energy flow", "≤ 3000 MJ/h"],
+      ["Energy flow", "≤ 3150 MJ/h"],
     ],
     isNew: "100 % advanced sustainable fuel.",
   },
@@ -590,12 +591,12 @@ export const PARTS = {
       "The lithium-ion battery that stores recovered energy, under the fuel cell.",
     rules: [
       "At least 35 kg.",
-      "State of charge may swing by at most 4 MJ.",
+      "State of charge may swing by at most 4.5 MJ (up from 4 MJ in 2026).",
       "2 per driver per season.",
     ],
     numbers: [
       ["Min. mass", "35 kg"],
-      ["SoC window", "4 MJ"],
+      ["SoC window", "4.5 MJ"],
     ],
   },
   "control-electronics": {
