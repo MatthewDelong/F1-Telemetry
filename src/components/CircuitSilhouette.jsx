@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { locationMaps } from "../utils/locationMaps";
 
 const pathCache = new Map();
@@ -82,6 +82,8 @@ export function CircuitSilhouette({
 }) {
   const [trackData, setTrackData] = useState(null);
   const filterId = useId();
+  const pathRef = useRef(null);
+  const dotRef = useRef(null);
 
   useEffect(() => {
     if (!trackKey) {
@@ -101,6 +103,34 @@ export function CircuitSilhouette({
       cancelled = true;
     };
   }, [trackKey]);
+
+  useEffect(() => {
+    if (!animateDot || !trackData?.path || !pathRef.current || !dotRef.current) {
+      return;
+    }
+    const pathEl = pathRef.current;
+    const dotEl = dotRef.current;
+    const totalLength = pathEl.getTotalLength();
+    if (!totalLength) return;
+
+    const DURATION_MS = 7000;
+    let startTime = null;
+    let rafId = null;
+
+    const step = (ts) => {
+      if (startTime === null) startTime = ts;
+      const progress = ((ts - startTime) % DURATION_MS) / DURATION_MS;
+      const pt = pathEl.getPointAtLength(progress * totalLength);
+      dotEl.setAttribute("cx", pt.x.toFixed(2));
+      dotEl.setAttribute("cy", pt.y.toFixed(2));
+      rafId = window.requestAnimationFrame(step);
+    };
+
+    rafId = window.requestAnimationFrame(step);
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [animateDot, trackData]);
 
   if (!trackData?.path) return null;
 
@@ -144,6 +174,7 @@ export function CircuitSilhouette({
 
       {/* Crisp bright racing line */}
       <path
+        ref={pathRef}
         d={trackData.path}
         stroke={strokeColor}
         strokeWidth={1.4}
@@ -171,14 +202,15 @@ export function CircuitSilhouette({
       )}
 
       {/* Animated telemetry dot for Next Race */}
-      {animateDot && (
-        <circle r={2.3} fill="#ffffff" filter={`url(#${filterId})`}>
-          <animateMotion
-            dur="7s"
-            repeatCount="indefinite"
-            path={trackData.path}
-          />
-        </circle>
+      {animateDot && trackData.start && (
+        <circle
+          ref={dotRef}
+          cx={trackData.start.x}
+          cy={trackData.start.y}
+          r={2.3}
+          fill="#ffffff"
+          filter={`url(#${filterId})`}
+        />
       )}
     </svg>
   );
