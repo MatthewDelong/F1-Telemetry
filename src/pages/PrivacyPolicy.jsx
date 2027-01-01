@@ -14,7 +14,7 @@ const PrivacyPolicy = () => {
         <h1 className="heading-2 mb-32 gradient-text-light uppercase tracking-xs">
           Privacy Policy
         </h1>
-        <p className="text-neutral-400 mb-48">Last Updated: April 13, 2026</p>
+        <p className="text-neutral-400 mb-48">Last Updated: January 01, 2027</p>
 
         <section className="mb-48">
           <h2 className="text-2xl font-bold mb-16 uppercase tracking-xs">
@@ -118,7 +118,11 @@ const PrivacyPolicy = () => {
         </p>
 
         <div className="flex justify-center mt-24">
-          <Button to="/" size="md" className="font-display uppercase tracking-widest px-32">
+          <Button
+            to="/"
+            size="md"
+            className="font-display uppercase tracking-widest px-32"
+          >
             Back to Landing Page
           </Button>
         </div>

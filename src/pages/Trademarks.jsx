@@ -14,7 +14,7 @@ const Trademarks = () => {
         <h1 className="heading-2 mb-32 gradient-text-light uppercase tracking-xs">
           Trademarks &amp; Intellectual Property
         </h1>
-        <p className="text-neutral-400 mb-48">Last Updated: June 29, 2026</p>
+        <p className="text-neutral-400 mb-48">Last Updated: January 01, 2027</p>
 
         <section className="mb-48">
           <h2 className="text-2xl font-bold mb-16 uppercase tracking-xs">
@@ -92,8 +92,8 @@ const Trademarks = () => {
             6. Team &amp; Driver Trademarks
           </h2>
           <p className="text-neutral-300 leading-relaxed">
-            All team names, logos, and driver likenesses used on this website are
-            the property of their respective owners and are used here for
+            All team names, logos, and driver likenesses used on this website
+            are the property of their respective owners and are used here for
             informational and editorial purposes only. No ownership or
             endorsement is implied.
           </p>
@@ -104,10 +104,11 @@ const Trademarks = () => {
             7. Official Supplier &amp; Partner Trademarks
           </h2>
           <p className="text-neutral-300 leading-relaxed">
-            PIRELLI, P ZERO, CINTURATO, and associated logos are registered trademarks of
-            Pirelli &amp; C. S.p.A. Any depictions of Pirelli tyres, branding, or equipment
-            are used solely for informational, editorial, and descriptive purposes.
-            No association, sponsorship, or endorsement by Pirelli is implied.
+            PIRELLI, P ZERO, CINTURATO, and associated logos are registered
+            trademarks of Pirelli &amp; C. S.p.A. Any depictions of Pirelli
+            tyres, branding, or equipment are used solely for informational,
+            editorial, and descriptive purposes. No association, sponsorship, or
+            endorsement by Pirelli is implied.
           </p>
         </section>
 
@@ -127,13 +128,17 @@ const Trademarks = () => {
         <div className="divider-glow-dark my-48" />
 
         <p className="text-neutral-500 text-[11px] uppercase tracking-widest leading-relaxed font-light opacity-80 mb-24">
-          All trademarks, service marks, trade names, and logos referenced herein
-          belong to their respective owners. F1-Telemetry has no affiliation
-          with Formula One World Championship Limited or the FIA.
+          All trademarks, service marks, trade names, and logos referenced
+          herein belong to their respective owners. F1-Telemetry has no
+          affiliation with Formula One World Championship Limited or the FIA.
         </p>
 
         <div className="flex justify-center mt-24">
-          <Button to="/" size="md" className="font-display uppercase tracking-widest px-32">
+          <Button
+            to="/"
+            size="md"
+            className="font-display uppercase tracking-widest px-32"
+          >
             Back to Landing Page
           </Button>
         </div>
