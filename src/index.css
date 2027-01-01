@@ -203,6 +203,10 @@ body::before {
   padding-top: 3.2rem;
   -webkit-overflow-scrolling: touch;
 }
+body.bg-gradient {
+  background: #000000;
+  background: linear-gradient(90deg, #0d0203 0%, #3b080d 50%, #0d0203 100%);
+}
 body.bg-gradient-f1a {
   background: #000000;
   background: linear-gradient(90deg, #161234 0%, #4d0f34 50%, #161234 100%);

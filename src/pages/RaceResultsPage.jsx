@@ -1,5 +1,16 @@
-import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
-import { fetchRaceDetails, fetchRaceMeetingKeys, fetchOpenF1Podium, BASE_F1_URL } from "../utils/api";
+import React, {
+  useState,
+  useEffect,
+  useMemo,
+  useRef,
+  useCallback,
+} from "react";
+import {
+  fetchRaceDetails,
+  fetchRaceMeetingKeys,
+  fetchOpenF1Podium,
+  BASE_F1_URL,
+} from "../utils/api";
 import teamColors from "../utils/teamColors.json";
 import classNames from "classnames";
 
@@ -23,37 +34,51 @@ export function RaceResultsPage({ selectedYear }) {
         fetchRaceMeetingKeys(selectedYear),
       ]);
       // The details array from fetchRaceDetails already contains .results for past races
-      const enrichedDetails = await Promise.all(details.map(async race => {
-        let resultsForRace = [];
+      const enrichedDetails = await Promise.all(
+        details.map(async (race) => {
+          let resultsForRace = [];
 
-        if (race.results && race.results.length > 0) {
-          resultsForRace = race.results.slice(0, 3).map(res => {
-            const con = res.Constructor || (typeof res.constructor !== 'function' ? res.constructor : undefined);
-            let conId = con ? (con.constructorId || con.name || "").toLowerCase().replace(/\s+/g, "_") : "";
-            if (conId === "red_bull_racing") conId = "red_bull";
-            
-            return {
-              number: res.number,
-              driver: res.driver || res.Driver,
-              driverColor: conId ? (teamColors[String(selectedYear)]?.[conId] || teamColors["2025"]?.[conId]) : undefined,
-            fastestLap: res.fastestLap || res.FastestLap,
-            grid: res.grid,
-            position: res.position,
-            status: res.status,
-            time: res.time || (res.Time && res.Time.time)
-            };
-          });
+          if (race.results && race.results.length > 0) {
+            resultsForRace = race.results.slice(0, 3).map((res) => {
+              const con =
+                res.Constructor ||
+                (typeof res.constructor !== "function"
+                  ? res.constructor
+                  : undefined);
+              let conId = con
+                ? (con.constructorId || con.name || "")
+                    .toLowerCase()
+                    .replace(/\s+/g, "_")
+                : "";
+              if (conId === "red_bull_racing") conId = "red_bull";
 
+              return {
+                number: res.number,
+                driver: res.driver || res.Driver,
+                driverColor: conId
+                  ? teamColors[String(selectedYear)]?.[conId] ||
+                    teamColors["2025"]?.[conId]
+                  : undefined,
+                fastestLap: res.fastestLap || res.FastestLap,
+                grid: res.grid,
+                position: res.position,
+                status: res.status,
+                time: res.time || (res.Time && res.Time.time),
+              };
+            });
+          }
 
-        }
+          return {
+            ...race,
+            results: resultsForRace,
+          };
+        }),
+      );
 
-        return {
-          ...race,
-          results: resultsForRace
-        };
-      }));
-
-      console.log(`[RaceResultsPage] Enriched Details for ${selectedYear}:`, enrichedDetails);
+      console.log(
+        `[RaceResultsPage] Enriched Details for ${selectedYear}:`,
+        enrichedDetails,
+      );
       setRaceDetails(enrichedDetails);
       setRaces(racesMK || {});
       setIsLoading(false);
@@ -70,22 +95,30 @@ export function RaceResultsPage({ selectedYear }) {
     // Find the index of the current race: last race with results, or first upcoming race
     let currentIndex = -1;
     const lastWithResults = raceDetails.reduce((lastIdx, race, idx) => {
-      return (race.results && race.results.length > 0) ? idx : lastIdx;
+      return race.results && race.results.length > 0 ? idx : lastIdx;
     }, -1);
 
     if (lastWithResults >= 0) {
       // If the last race with results is the final race, scroll to it; otherwise scroll to the next upcoming
-      currentIndex = lastWithResults < raceDetails.length - 1 ? lastWithResults + 1 : lastWithResults;
+      currentIndex =
+        lastWithResults < raceDetails.length - 1
+          ? lastWithResults + 1
+          : lastWithResults;
     } else {
       // No races have results yet — find the first upcoming by date
-      currentIndex = raceDetails.findIndex(race => race.date && new Date(race.date) >= now);
+      currentIndex = raceDetails.findIndex(
+        (race) => race.date && new Date(race.date) >= now,
+      );
       if (currentIndex === -1) currentIndex = 0;
     }
 
     if (currentIndex >= 0 && raceRefs.current[currentIndex]) {
       hasScrolled.current = true;
       setTimeout(() => {
-        raceRefs.current[currentIndex]?.scrollIntoView({ behavior: "smooth", block: "center" });
+        raceRefs.current[currentIndex]?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
       }, 150);
     }
   }, [isLoading, raceDetails]);
@@ -110,14 +143,12 @@ export function RaceResultsPage({ selectedYear }) {
     <div className="standard-scroll-container">
       <div className="race-results max-w-[120rem] m-auto mt-32  pb-64">
         {isLoading ? (
-          <Loading
-            message={`Loading ${selectedYear} Race Results`}
-          />
+          <Loading message={`Loading ${selectedYear} Race Results`} />
         ) : (
           <ul className="race-result">
             {processedRaces.map((race, index) => (
               <li
-                ref={el => raceRefs.current[index] = el}
+                ref={(el) => (raceRefs.current[index] = el)}
                 key={index}
                 className={classNames(
                   "bg-glow-dark bg-gradient-to-b from-white/[0.07] to-white/[0.02] backdrop-blur-md border border-white/15 hover:border-white/25 shadow-[0_12px_40px_rgba(0,0,0,0.45)] hover:shadow-[0_0_40px_rgba(255,255,255,0.08)] rounded-[2.4rem] mt-64 mb-16 px-32 pb-12 group duration-300 transition-all ease-in-out relative",
@@ -156,12 +187,27 @@ export function RaceResultsPage({ selectedYear }) {
                   <div className="flex flex-col items-center justify-center -mt-[5.5rem] mb-[2.5rem] w-full min-h-[16rem] relative">
                     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/10 to-transparent opacity-30 rounded-[2rem] pointer-events-none"></div>
                     <div className="flex flex-col items-center justify-center p-12 backdrop-blur-sm bg-white/5 border border-white/10 rounded-3xl shadow-[0_0_20px_rgba(255,255,255,0.03)] w-[90%] max-w-[30rem] z-10 transition-transform duration-300 group-hover:scale-[1.02]">
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-[4.2rem] w-[4.2rem] text-brand-blue-400 mb-6 drop-shadow-[0_0_8px_rgba(59,130,246,0.5)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="h-[4.2rem] w-[4.2rem] text-brand-blue-400 mb-6 drop-shadow-[0_0_8px_rgba(59,130,246,0.5)]"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={1.5}
+                          d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
                       </svg>
-                      <span className="uppercase text-neutral-300 tracking-[0.3em] font-display text-xl mb-4 text-center gradient-text-light">Upcoming Race</span>
+                      <span className="uppercase text-neutral-300 tracking-[0.3em] font-display text-xl mb-4 text-center gradient-text-light">
+                        Upcoming Race
+                      </span>
                       <div className="h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent my-2 w-[80%]" />
-                      <span className="text-[1.3rem] text-neutral-400 text-center font-medium px-4 mt-2">Data will be available after the race completes.</span>
+                      <span className="text-[1.3rem] text-neutral-400 text-center font-medium px-4 mt-2">
+                        Data will be available after the race completes.
+                      </span>
                     </div>
                   </div>
                 )}
