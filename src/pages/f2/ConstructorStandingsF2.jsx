@@ -101,6 +101,10 @@ export function ConstructorStandingsF2({ selectedYear, championshipLevel }) {
             className="mt-[20rem] mb-[20rem]"
             message={`Loading ${selectedYear} Constructor Standings`}
           />
+        ) : standings.length === 0 ? (
+          <div className="text-center py-32 text-neutral-400">
+            No standings available for {selectedYear}.
+          </div>
         ) : (
           <ul>
             {standings.map((standing, index) => (

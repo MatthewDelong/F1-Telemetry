@@ -301,13 +301,13 @@ if ($source === 'f1') {
     $pathsToTry = [$pathWithoutQuery];
     
     // Extract year from path if it exists (e.g., from 'races/2025/results.json' or 'constructors/2025/drivers.json')
-    if (preg_match('/(\d{4})/', $pathWithoutQuery, $matches)) {
+    $hasYear = preg_match('/(\d{4})/', $pathWithoutQuery, $matches);
+    if ($hasYear) {
         $year = $matches[1];
         $fileName = basename($pathWithoutQuery);
         $pathsToTry[] = $year . '/' . $fileName;
-    }
-
-    if (basename($pathWithoutQuery) !== $pathWithoutQuery) {
+    } else if (basename($pathWithoutQuery) !== $pathWithoutQuery) {
+        // Only fall back to un-yeared filename for non-year-scoped paths (e.g. races/racesbyMK.json)
         $pathsToTry[] = basename($pathWithoutQuery);
     }
 
