@@ -46,7 +46,9 @@ const SERIES_THEME = {
     roundText: "text-red-400",
     badgeBg: "bg-red-500/15 border-red-500/35 text-red-300",
     nextDot: "bg-red-500",
-    trackStroke: "rgba(239, 68, 68, 0.45)",
+    trackStroke: "#ff4d4d",
+    trackGlow: "rgba(225, 6, 0, 0.65)",
+    trackSpotlight: "from-red-500/20",
     footerHover: "group-hover:text-red-300",
   },
   F2: {
@@ -57,7 +59,9 @@ const SERIES_THEME = {
     roundText: "text-sky-400",
     badgeBg: "bg-sky-500/15 border-sky-400/35 text-sky-300",
     nextDot: "bg-sky-400",
-    trackStroke: "rgba(56, 189, 248, 0.45)",
+    trackStroke: "#38bdf8",
+    trackGlow: "rgba(56, 189, 248, 0.6)",
+    trackSpotlight: "from-sky-500/20",
     footerHover: "group-hover:text-sky-300",
   },
   F1A: {
@@ -68,7 +72,9 @@ const SERIES_THEME = {
     roundText: "text-fuchsia-400",
     badgeBg: "bg-fuchsia-500/15 border-fuchsia-400/35 text-fuchsia-300",
     nextDot: "bg-fuchsia-400",
-    trackStroke: "rgba(232, 121, 249, 0.45)",
+    trackStroke: "#f472b6",
+    trackGlow: "rgba(232, 121, 249, 0.6)",
+    trackSpotlight: "from-fuchsia-500/20",
     footerHover: "group-hover:text-fuchsia-300",
   },
 };
@@ -339,14 +345,22 @@ export const RaceResultCard = React.forwardRef(
             })}
           </div>
         ) : (
-          <div className="relative flex flex-col items-center justify-center px-6 py-4 min-h-[12.5rem]">
+          <div className="relative flex flex-col items-center justify-center px-6 py-4 min-h-[13.5rem]">
+            <div
+              className={classNames(
+                "absolute inset-x-10 inset-y-2 rounded-full bg-radial opacity-70 blur-xl pointer-events-none bg-gradient-to-b to-transparent",
+                theme.trackSpotlight,
+              )}
+            />
             <CircuitSilhouette
               trackKey={circuitId || raceName}
               strokeColor={theme.trackStroke}
-              className="w-[17rem] h-[10.5rem] transition-transform duration-500 group-hover:scale-105 drop-shadow-[0_0_16px_rgba(255,255,255,0.08)]"
+              glowColor={theme.trackGlow}
+              animateDot={isNextRace}
+              className="relative z-10 w-[19.5rem] h-[12rem] transition-transform duration-500 group-hover:scale-105"
             />
             {isNextRace && countdown && (
-              <div className={classNames("mt-2 px-3.5 py-1 rounded-full border text-[1.15rem] font-display font-bold tracking-[0.15em]", theme.badgeBg)}>
+              <div className={classNames("relative z-10 mt-2 px-3.5 py-1 rounded-full border text-[1.15rem] font-display font-bold tracking-[0.15em]", theme.badgeBg)}>
                 {countdown}
               </div>
             )}

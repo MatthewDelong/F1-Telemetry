@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 import { locationMaps } from "../utils/locationMaps";
 
 const pathCache = new Map();
@@ -38,15 +38,17 @@ function normalizePointsToPath(rawPoints, width = 140, height = 84, pad = 10) {
   const offsetX = pad + (availW - spanX * scale) / 2;
   const offsetY = pad + (availH - spanY * scale) / 2;
 
+  let start = null;
   const d = sampled
     .map((p, idx) => {
-      const x = (offsetX + (p.x - minX) * scale).toFixed(1);
-      const y = (offsetY + (-p.y - minY) * scale).toFixed(1);
+      const x = Number((offsetX + (p.x - minX) * scale).toFixed(1));
+      const y = Number((offsetY + (-p.y - minY) * scale).toFixed(1));
+      if (idx === 0) start = { x, y };
       return `${idx === 0 ? "M" : "L"}${x} ${y}`;
     })
     .join(" ");
 
-  return `${d} Z`;
+  return { path: `${d} Z`, start };
 }
 
 async function loadTrackPath(canonicalKey) {
@@ -56,10 +58,10 @@ async function loadTrackPath(canonicalKey) {
   const promise = fetch(`/trackdata/${canonicalKey}.json`)
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => {
-      const path = data ? normalizePointsToPath(data) : null;
-      pathCache.set(canonicalKey, path);
+      const result = data ? normalizePointsToPath(data) : null;
+      pathCache.set(canonicalKey, result);
       pendingCache.delete(canonicalKey);
-      return path;
+      return result;
     })
     .catch(() => {
       pathCache.set(canonicalKey, null);
@@ -74,14 +76,16 @@ async function loadTrackPath(canonicalKey) {
 export function CircuitSilhouette({
   trackKey,
   className = "",
-  strokeColor = "rgba(255, 255, 255, 0.35)",
-  strokeWidth = 2.2,
+  strokeColor = "#ff4d4d",
+  glowColor = "rgba(239, 68, 68, 0.5)",
+  animateDot = false,
 }) {
-  const [svgPath, setSvgPath] = useState(null);
+  const [trackData, setTrackData] = useState(null);
+  const filterId = useId();
 
   useEffect(() => {
     if (!trackKey) {
-      setSvgPath(null);
+      setTrackData(null);
       return;
     }
     const clean = String(trackKey)
@@ -90,15 +94,15 @@ export function CircuitSilhouette({
       .trim();
     const canonicalKey = locationMaps[clean] || clean;
     let cancelled = false;
-    loadTrackPath(canonicalKey).then((p) => {
-      if (!cancelled) setSvgPath(p);
+    loadTrackPath(canonicalKey).then((res) => {
+      if (!cancelled) setTrackData(res);
     });
     return () => {
       cancelled = true;
     };
   }, [trackKey]);
 
-  if (!svgPath) return null;
+  if (!trackData?.path) return null;
 
   return (
     <svg
@@ -108,13 +112,74 @@ export function CircuitSilhouette({
       className={className}
       aria-hidden="true"
     >
+      <defs>
+        <filter id={filterId} x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="1.2" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+
+      {/* Outer neon/series glow */}
       <path
-        d={svgPath}
-        stroke={strokeColor}
-        strokeWidth={strokeWidth}
+        d={trackData.path}
+        stroke={glowColor}
+        strokeWidth={3.2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity={0.25}
+        filter={`url(#${filterId})`}
+      />
+
+      {/* Dark tarmac ribbon */}
+      <path
+        d={trackData.path}
+        stroke="rgba(255, 255, 255, 0.12)"
+        strokeWidth={2.6}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
+
+      {/* Crisp bright racing line */}
+      <path
+        d={trackData.path}
+        stroke={strokeColor}
+        strokeWidth={1.4}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      {/* Start/Finish marker */}
+      {trackData.start && (
+        <g>
+          <circle
+            cx={trackData.start.x}
+            cy={trackData.start.y}
+            r={2.4}
+            fill={glowColor}
+            opacity={0.5}
+          />
+          <circle
+            cx={trackData.start.x}
+            cy={trackData.start.y}
+            r={1.3}
+            fill="#ffffff"
+          />
+        </g>
+      )}
+
+      {/* Animated telemetry dot for Next Race */}
+      {animateDot && (
+        <circle r={2.3} fill="#ffffff" filter={`url(#${filterId})`}>
+          <animateMotion
+            dur="7s"
+            repeatCount="indefinite"
+            path={trackData.path}
+          />
+        </circle>
+      )}
     </svg>
   );
 }
