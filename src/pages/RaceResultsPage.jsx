@@ -14,7 +14,7 @@ import {
 import teamColors from "../utils/teamColors.json";
 import classNames from "classnames";
 
-import { RaceResultItem, Loading, Button } from "../components";
+import { RaceResultCard, Loading } from "../components";
 import { useNavigate } from "react-router-dom";
 import { formatDateTime } from "../utils/formatDate";
 
@@ -139,99 +139,51 @@ export function RaceResultsPage({ selectedYear }) {
     });
   }, [raceDetails]);
 
+  const nextRaceIndex = useMemo(() => {
+    const now = new Date();
+    const idx = processedRaces.findIndex(
+      (r) => (!r.results || r.results.length === 0) && r.date && new Date(r.date) >= now,
+    );
+    if (idx >= 0) return idx;
+    return processedRaces.findIndex((r) => !r.results || r.results.length === 0);
+  }, [processedRaces]);
+
   return (
     <div className="standard-scroll-container">
-      <div className="race-results max-w-[120rem] m-auto mt-32  pb-64">
+      <div className="race-results max-w-[120rem] m-auto mt-32 pb-64 px-4 sm:px-8">
         {isLoading ? (
           <Loading message={`Loading ${selectedYear} Race Results`} />
         ) : (
           <ul className="race-result">
-            {processedRaces.map((race, index) => (
-              <li
-                ref={(el) => (raceRefs.current[index] = el)}
-                key={index}
-                className={classNames(
-                  "bg-glow-dark bg-gradient-to-b from-white/[0.07] to-white/[0.02] backdrop-blur-md border border-white/15 hover:border-white/25 shadow-[0_12px_40px_rgba(0,0,0,0.45)] hover:shadow-[0_0_40px_rgba(255,255,255,0.08)] rounded-[2.4rem] mt-64 mb-16 px-32 pb-12 group duration-300 transition-all ease-in-out relative",
-                  {
-                    "hover:scale-[.98] hover:cursor-pointer": true,
-                  },
-                  `${race.raceName}`,
-                )}
-                onClick={() => {
-                  if (races?.[race.raceName]?.["meeting_key"]) {
-                    navigateToRaceResult(race);
+            {processedRaces.map((race, index) => {
+              const mk = races?.[race.raceName]?.["meeting_key"];
+              return (
+                <RaceResultCard
+                  ref={(el) => (raceRefs.current[index] = el)}
+                  key={race.round || index}
+                  series="F1"
+                  roundNumber={race.displayRound}
+                  raceName={race.raceName}
+                  circuitId={race.Circuit?.circuitId}
+                  circuitName={race.Circuit?.circuitName}
+                  dateText={formatDateTime(race.date, race.time)}
+                  rawDate={race.date}
+                  rawTime={race.time}
+                  isNextRace={index === nextRaceIndex}
+                  isSprint={Boolean(race.Sprint)}
+                  podiums={
+                    race.results && race.results.length > 0
+                      ? [{ results: race.results }]
+                      : []
                   }
-                }}
-              >
-                {race.results && race.results.length > 0 ? (
-                  <ul className="race-results__list -mt-48 group-hover:scale-[1.10] duration-150 transition-transform ease-in-out">
-                    {race.results.map((result, resultIndex) => (
-                      <RaceResultItem
-                        className={`race-results__list__item-${resultIndex + 1}`}
-                        carNumber={result.number}
-                        driver={result.driver}
-                        driverColor={result.driverColor}
-                        fastestLap={result.fastestLap}
-                        startPosition={parseInt(result.grid, 10)}
-                        key={resultIndex}
-                        index={resultIndex}
-                        endPosition={parseInt(result.position, 10)}
-                        status={result.status}
-                        time={result.time}
-                        year={selectedYear}
-                        wireframe={race.results.length === 0}
-                      />
-                    ))}
-                  </ul>
-                ) : (
-                  <div className="flex flex-col items-center justify-center -mt-[5.5rem] mb-[2.5rem] w-full min-h-[16rem] relative">
-                    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/10 to-transparent opacity-30 rounded-[2rem] pointer-events-none"></div>
-                    <div className="flex flex-col items-center justify-center p-12 backdrop-blur-sm bg-white/5 border border-white/10 rounded-3xl shadow-[0_0_20px_rgba(255,255,255,0.03)] w-[90%] max-w-[30rem] z-10 transition-transform duration-300 group-hover:scale-[1.02]">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="h-[4.2rem] w-[4.2rem] text-brand-blue-400 mb-6 drop-shadow-[0_0_8px_rgba(59,130,246,0.5)]"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={1.5}
-                          d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                        />
-                      </svg>
-                      <span className="uppercase text-neutral-300 tracking-[0.3em] font-display text-xl mb-4 text-center gradient-text-light">
-                        Upcoming Race
-                      </span>
-                      <div className="h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent my-2 w-[80%]" />
-                      <span className="text-[1.3rem] text-neutral-400 text-center font-medium px-4 mt-2">
-                        Data will be available after the race completes.
-                      </span>
-                    </div>
-                  </div>
-                )}
-                <div className="text-center mb-8 mt-12">
-                  <div className="uppercase text-xs text-brand-blue-400 font-bold tracking-widest leading-none mb-4 mt-24">
-                    {`Round ${race.displayRound}`}
-                  </div>
-                  <p className="font-display tracking-xs leading-none mb-4 font-bold gradient-text-light text-2xl">
-                    {race.raceName}
-                  </p>
-                  <div className="text-sm text-neutral-400 tracking-sm leading-none font-medium">
-                    {formatDateTime(race.date, race.time)}
-                  </div>
-                </div>
-                <Button
-                  buttonStyle="hollow"
-                  size="sm"
-                  disabled={!races?.[race.raceName]?.["meeting_key"]}
-                  className="opacity-100 lg:opacity-0 lg:group-hover:opacity-100 absolute bottom-[-1.2rem] left-1/2 -translate-x-1/2 rounded-full px-16 py-8 tracking-widest uppercase !bg-black/60 !backdrop-blur-md !border-white/10 shadow-[0_0_20px_rgba(255,255,255,0.05)] transition-all duration-300 hover:!bg-black/80 hover:shadow-[0_0_30px_rgba(255,255,255,0.1)] font-display"
-                >
-                  View Race Data
-                </Button>
-              </li>
-            ))}
+                  year={selectedYear}
+                  hasLink={Boolean(mk)}
+                  onClick={() => {
+                    if (mk) navigateToRaceResult(race);
+                  }}
+                />
+              );
+            })}
           </ul>
         )}
       </div>
