@@ -94,7 +94,7 @@ export function LandingPage() {
               race.raceName,
               data.raceResults[0],
             );
-            setRaceData(data);
+            setRaceData({ ...data, season });
             return;
           }
         } catch (e) {
@@ -106,7 +106,7 @@ export function LandingPage() {
       // Fallback — fetch most recent without a specific round
       console.log("[Podium] All failed, using fallback");
       const fallback = await fetchMostRecentRace(currentYear);
-      setRaceData(fallback);
+      setRaceData(fallback ? { ...fallback, season: fallback.season || currentYear } : fallback);
     };
     fetchData();
   }, []);
@@ -193,10 +193,12 @@ export function LandingPage() {
   };
 
   // Helper: get team colour from teamColors.json
+  const latestRaceYear = raceData?.season || selectedYear;
+
   const getTeamColor = (constructorId) => {
     if (!constructorId) return "#ffffff";
     const yearColors =
-      teamColorsData[String(selectedYear)] || teamColorsData["2025"] || {};
+      teamColorsData[String(latestRaceYear)] || teamColorsData["2025"] || {};
     let key = constructorId.toLowerCase().replace(/\s+/g, "_");
     if (key === "red_bull_racing") key = "red_bull";
     return yearColors[key] ? `#${yearColors[key]}` : "#ffffff";
@@ -248,7 +250,7 @@ export function LandingPage() {
           r.FastestLap?.rank === "1",
         _debug_fastestLap: r.fastestLap,
         _debug_FastestLap: r.FastestLap,
-        headshot: `/images/${selectedYear}/drivers/${driverCode}.png`,
+        headshot: `/images/${latestRaceYear}/drivers/${driverCode}.png`,
         nationality:
           r.driver?.nationality ||
           r.driver?.country_code ||
@@ -477,7 +479,7 @@ export function LandingPage() {
             Latest F1 Race Results
           </p>
           <p className="heading-2 text-center uppercase">
-            {selectedYear} {raceData?.raceName}
+            {raceData ? `${latestRaceYear} ${raceData.raceName}` : ""}
           </p>
 
           {/* Podium */}
@@ -573,7 +575,7 @@ export function LandingPage() {
             {(() => {
               const getTeamColor = (constructorId) =>
                 "#" +
-                (teamColorsData[String(selectedYear)]?.[constructorId] ||
+                (teamColorsData[String(latestRaceYear)]?.[constructorId] ||
                   "ffffff");
               const p1 = podiumDrivers?.find((d) => d.position === 1) || {};
               const p2 = podiumDrivers?.find((d) => d.position === 2) || {};
@@ -616,7 +618,7 @@ export function LandingPage() {
                     <ViewLatestRaceButton
                       meetingKey={raceData?.meetingKey}
                       driverCodes={topThreeDriverCodes}
-                      year={selectedYear}
+                      year={latestRaceYear}
                       className="z-30 scale-110"
                     />
                   </div>
@@ -642,7 +644,7 @@ export function LandingPage() {
                       </p>
                     </div>
                     <TeammateComparisonButton
-                      year={selectedYear}
+                      year={latestRaceYear}
                       onTeamChange={setHeadToHeadColor}
                       className="z-30 scale-110"
                     />
