@@ -55,7 +55,7 @@ export function RaceResultsPage({ selectedYear }) {
 
       console.log(`[RaceResultsPage] Enriched Details for ${selectedYear}:`, enrichedDetails);
       setRaceDetails(enrichedDetails);
-      setRaces(racesMK);
+      setRaces(racesMK || {});
       setIsLoading(false);
     };
 
@@ -92,8 +92,8 @@ export function RaceResultsPage({ selectedYear }) {
 
   let navigate = useNavigate();
   const navigateToRaceResult = (race) => {
-    // console.log(race);
-    navigate(`/race/${races[race.raceName]?.["meeting_key"]}`);
+    const mk = races?.[race.raceName]?.["meeting_key"];
+    if (mk) navigate(`/race/${mk}`);
   };
 
   const processedRaces = useMemo(() => {
@@ -127,7 +127,7 @@ export function RaceResultsPage({ selectedYear }) {
                   `${race.raceName}`,
                 )}
                 onClick={() => {
-                  if (races[race.raceName]?.["meeting_key"]) {
+                  if (races?.[race.raceName]?.["meeting_key"]) {
                     navigateToRaceResult(race);
                   }
                 }}
@@ -179,7 +179,7 @@ export function RaceResultsPage({ selectedYear }) {
                 <Button
                   buttonStyle="hollow"
                   size="sm"
-                  disabled={!races[race.raceName]?.["meeting_key"]}
+                  disabled={!races?.[race.raceName]?.["meeting_key"]}
                   className="opacity-100 lg:opacity-0 lg:group-hover:opacity-100 absolute bottom-[-1.2rem] left-1/2 -translate-x-1/2 rounded-full px-16 py-8 tracking-widest uppercase !bg-black/60 !backdrop-blur-md !border-white/10 shadow-[0_0_20px_rgba(255,255,255,0.05)] transition-all duration-300 hover:!bg-black/80 hover:shadow-[0_0_30px_rgba(255,255,255,0.1)] font-display"
                 >
                   View Race Data

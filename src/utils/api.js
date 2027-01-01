@@ -495,7 +495,7 @@ export const fetchRaceMeetingKeys = async (selectedYear) => {
       throw new Error("Failed to fetch races");
     }
     const races = await raceResponse.json();
-    const yearRaces = races[selectedYear];
+    const yearRaces = races[selectedYear] || {};
 
     let result = yearRaces;
     if (Number(selectedYear) === 2026 && yearRaces) {
@@ -521,7 +521,7 @@ export const fetchRaceMeetingKeys = async (selectedYear) => {
     return result;
   } catch (error) {
     console.error("Error fetching data:", error);
-    return undefined;
+    return {};
   }
 };
 
