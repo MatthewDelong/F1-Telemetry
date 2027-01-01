@@ -34,6 +34,7 @@ const CIRCUIT_COUNTRY_CODE = {
   interlagos: "br",
   losail: "qa",
   yas_marina: "ae",
+  sepang: "bh",
 };
 
 const SERIES_THEME = {
