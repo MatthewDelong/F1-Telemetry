@@ -2,12 +2,13 @@
 .race-result {
     display: grid;
     grid-template-columns: 1fr;
+    gap: 3.2rem;
     @media (min-width: 768px) {
-        gap: 1.6rem;
+        gap: 3.2rem 1.6rem;
         grid-template-columns: 1fr 1fr;
     }
     @media (min-width: 1280px) {
-        gap: 3.2rem;
+        gap: 4rem 3.2rem;
         grid-template-columns: 1fr 1fr 1fr;
     }
 }

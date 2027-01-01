@@ -41,7 +41,7 @@ const Top3Drivers = React.forwardRef(({ year, roundNumber, circuitId, meetingKey
     <li
       ref={ref}
       className={classNames(
-        "bg-glow-dark border border-white/5 shadow-xl hover:shadow-[0_0_40px_rgba(255,255,255,0.05)] rounded-[2.4rem] mt-56 px-32 group duration-300 transition-all ease-in-out relative hover:scale-[.98] hover:cursor-pointer",
+        "bg-glow-dark bg-gradient-to-b from-white/[0.07] to-white/[0.02] backdrop-blur-md border border-white/15 hover:border-white/25 shadow-[0_12px_40px_rgba(0,0,0,0.45)] hover:shadow-[0_0_40px_rgba(255,255,255,0.08)] rounded-[2.4rem] mt-64 mb-16 px-32 pb-12 group duration-300 transition-all ease-in-out relative hover:scale-[.98] hover:cursor-pointer",
         {
           "col-span-full": podiumCount > 1,
         },
