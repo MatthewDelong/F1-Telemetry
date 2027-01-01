@@ -1,13 +1,13 @@
 import React from "react";
 
 // Race start times are the official FIA local start times (published 9 Dec 2026).
-// UK time is calculated from the track's time zone, so BST/GMT and each
-// country's daylight saving changes are handled automatically.
-const UK_ZONE = "Europe/London";
+// User local time is calculated from the track's time zone and formatted in the
+// visitor's browser time zone, handling daylight saving changes automatically.
+const USER_ZONE = Intl.DateTimeFormat().resolvedOptions().timeZone || undefined;
 
 const getZoneParts = (utcMs, timeZone) => {
   const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone,
+    ...(timeZone ? { timeZone } : {}),
     hourCycle: "h23",
     year: "numeric",
     month: "2-digit",
@@ -41,24 +41,28 @@ const localToUtcMs = (dateStr, timeStr, timeZone) => {
   return guess - getOffsetMs(first, timeZone);
 };
 
-const getUkTime = (race) => {
+const getUserTime = (race) => {
   if (!race.raceTime || !race.timeZone) return null;
   try {
     const utcMs = localToUtcMs(race.date, race.raceTime, race.timeZone);
     const parts = new Intl.DateTimeFormat("en-GB", {
-      timeZone: UK_ZONE,
-      hourCycle: "h23",
-      hour: "2-digit",
+      ...(USER_ZONE ? { timeZone: USER_ZONE } : {}),
+      hour: "numeric",
       minute: "2-digit",
+      hour12: true,
       timeZoneName: "short",
     }).formatToParts(new Date(utcMs));
     const get = (type) => parts.find((p) => p.type === type)?.value ?? "";
-    const ukDate = getZoneParts(utcMs, UK_ZONE);
-    const ukDay = Date.UTC(+ukDate.year, +ukDate.month - 1, +ukDate.day);
+    const dayPeriod = get("dayPeriod");
+    const timeStr = dayPeriod
+      ? `${get("hour")}:${get("minute")} ${dayPeriod.toUpperCase()}`
+      : `${get("hour")}:${get("minute")}`;
+    const userDate = getZoneParts(utcMs, USER_ZONE);
+    const userDay = Date.UTC(+userDate.year, +userDate.month - 1, +userDate.day);
     const [y, m, d] = race.date.split("-").map(Number);
-    const dayShift = Math.round((ukDay - Date.UTC(y, m - 1, d)) / 86400000);
+    const dayShift = Math.round((userDay - Date.UTC(y, m - 1, d)) / 86400000);
     return {
-      time: `${get("hour")}:${get("minute")}`,
+      time: timeStr,
       zone: get("timeZoneName"),
       dayShift,
     };
@@ -386,7 +390,7 @@ const RaceCalendar2027 = ({ onRaceClick }) => {
   const rightColumn = RACES_DATA_2027.slice(midpoint);
 
   const renderRaceRow = (race) => {
-    const uk = getUkTime(race);
+    const userTime = getUserTime(race);
     return (
       <div
         key={race.isTesting ? "testing" : race.round}
@@ -438,21 +442,21 @@ const RaceCalendar2027 = ({ onRaceClick }) => {
               <span>
                 Track <span className="text-neutral-300">{race.raceTime}</span>
               </span>
-              {uk && (
+              {userTime && (
                 <span
                   title={
-                    uk.dayShift
-                      ? `UK time is on the ${uk.dayShift > 0 ? "next" : "previous"} day`
+                    userTime.dayShift
+                      ? `Your local time is on the ${userTime.dayShift > 0 ? "next" : "previous"} day`
                       : undefined
                   }
                 >
-                  UK{" "}
+                  Your Time{" "}
                   <span className="text-neutral-300">
-                    {uk.time} {uk.zone}
+                    {userTime.time} {userTime.zone}
                   </span>
-                  {uk.dayShift !== 0 && (
+                  {userTime.dayShift !== 0 && (
                     <span className="ml-2 text-amber-400/90">
-                      {uk.dayShift > 0 ? `+${uk.dayShift}` : uk.dayShift} day
+                      {userTime.dayShift > 0 ? `+${userTime.dayShift}` : userTime.dayShift} day
                     </span>
                   )}
                 </span>
@@ -494,7 +498,7 @@ const RaceCalendar2027 = ({ onRaceClick }) => {
           Click any race to preview circuit details
         </p>
         <p className="text-neutral-500 text-[0.6rem] font-semibold tracking-wide mt-2">
-          Race start times: Track = local time at the circuit, UK = London time
+          Race start times: Track = local time at the circuit, Your Time = your browser timezone
         </p>
         <p className="text-[0.7rem] text-amber-400/90 mt-4 font-semibold tracking-wide">
           ⚠️ Subject to change due to Middle East conflict

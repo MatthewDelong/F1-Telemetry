@@ -23,8 +23,8 @@ export const formatDateTime = (date, time) => {
     hour12: true,
     timeZoneName: "short",
   };
-  const formattedDate = dateObject.toLocaleDateString(undefined, optionsDate);
-  const formattedTime = dateObject.toLocaleTimeString(undefined, optionsTime);
+  const formattedDate = dateObject.toLocaleDateString("en-GB", optionsDate);
+  const formattedTime = dateObject.toLocaleTimeString("en-GB", optionsTime);
 
   const formattedTimeCapitalized = formattedTime
     .replace("am", "AM")
