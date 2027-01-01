@@ -170,16 +170,28 @@ def update_driverData():
             standings_data = json.load(f)
         standings_by_round = standings_data if isinstance(standings_data, dict) else {}
         round_keys = [int(k) for k in standings_by_round if str(k).isdigit()]
-        if not round_keys:
-            raise ValueError("driverStandings.json has no round entries")
-        # Latest round = highest numeric key (ignores the 'latest' alias)
-        standings_list = standings_by_round[str(max(round_keys))]
+        if round_keys:
+            # Latest round = highest numeric key (ignores the 'latest' alias)
+            standings_list = standings_by_round[str(max(round_keys))]
+        else:
+            print("Local driverStandings.json has no round entries yet; checking API")
     except Exception as e:
         print(f"Local driverStandings unavailable ({e}); falling back to API")
-        url_standings = f'{api_url}/current/driverStandings.json?limit=1000'
-        resp_standings = safe_get(url_standings)
-        if resp_standings.status_code == 200:
-            standings_list = resp_standings.json()["MRData"]["StandingsTable"]["StandingsLists"][0]["DriverStandings"]
+
+    if not standings_list:
+        try:
+            url_standings = f'{api_url}/current/driverStandings.json?limit=1000'
+            resp_standings = safe_get(url_standings)
+            if resp_standings.status_code == 200:
+                lists = resp_standings.json().get("MRData", {}).get("StandingsTable", {}).get("StandingsLists", [])
+                if lists:
+                    standings_list = lists[0].get("DriverStandings", [])
+        except Exception as e:
+            print(f"API driverStandings unavailable ({e}); continuing with empty standings")
+
+    if not races:
+        print(f"No race results for {current_year} yet; skipping driver data update.")
+        return
 
     drivers_data = {}
     reset_seasons = set()  # (driverId, season) pairs whose race-keyed data has been cleared
