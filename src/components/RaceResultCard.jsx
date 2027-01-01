@@ -18,6 +18,8 @@ const CIRCUIT_COUNTRY_CODE = {
   monaco: "mc",
   catalunya: "es",
   madrid: "es",
+  madring: "es",
+  portimao: "pt",
   red_bull_ring: "at",
   silverstone: "gb",
   spa: "be",
