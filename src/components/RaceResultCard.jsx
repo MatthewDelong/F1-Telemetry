@@ -300,14 +300,26 @@ export const RaceResultCard = React.forwardRef(
 
         {/* Main Body: Podiums OR Circuit Silhouette */}
         {hasResults ? (
-          <div className="px-5 py-4 flex flex-col md:flex-row items-center justify-center gap-6 relative z-10">
+          <div
+            className={classNames(
+              "px-5 py-4 flex flex-col lg:flex-row items-center justify-center relative z-10",
+              isMultiPodium ? "gap-4 xl:gap-5" : "gap-6",
+            )}
+          >
             {podiums.map((session, sIdx) => {
               // Order as P2, P1, P3 for classic podium elevation
               const ordered = [session.results[1], session.results[0], session.results[2]].filter(Boolean);
               return (
-                <div key={sIdx} className="flex flex-col items-center">
+                <div
+                  key={sIdx}
+                  className={classNames(
+                    "flex flex-col items-center",
+                    isMultiPodium &&
+                      "rounded-2xl bg-black/30 border border-white/10 px-3.5 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]",
+                  )}
+                >
                   {session.label && (
-                    <span className="uppercase text-[1.05rem] text-neutral-400 font-display font-semibold tracking-[0.2em] mb-5">
+                    <span className="uppercase text-[1rem] text-neutral-300 font-display font-semibold tracking-[0.18em] mb-4 px-3 py-1 rounded-full bg-white/5 border border-white/10">
                       {session.label}
                     </span>
                   )}
