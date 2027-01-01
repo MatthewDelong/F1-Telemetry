@@ -220,18 +220,22 @@ export const RaceResultCard = React.forwardRef(
     const iso = circuitId ? CIRCUIT_COUNTRY_CODE[circuitId.toLowerCase()] : null;
     const flagSrc = iso ? `/images/flags/${iso}.webp` : null;
 
+    const showCountdown = series === "F1" && isNextRace && Boolean(rawDate);
     const [countdown, setCountdown] = useState(() =>
-      isNextRace ? getCountdownText(rawDate, rawTime) : null,
+      showCountdown ? getCountdownText(rawDate, rawTime) : null,
     );
 
     useEffect(() => {
-      if (!isNextRace || !rawDate) return;
+      if (!showCountdown) {
+        setCountdown(null);
+        return;
+      }
       setCountdown(getCountdownText(rawDate, rawTime));
       const id = setInterval(() => {
         setCountdown(getCountdownText(rawDate, rawTime));
       }, 60000);
       return () => clearInterval(id);
-    }, [isNextRace, rawDate, rawTime]);
+    }, [showCountdown, rawDate, rawTime]);
 
     return (
       <li

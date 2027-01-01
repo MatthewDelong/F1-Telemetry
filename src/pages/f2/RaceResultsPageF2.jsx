@@ -153,7 +153,6 @@ export function RaceResultsPageF2({ selectedYear, championshipLevel }) {
                   circuitId={circuit.circuitId}
                   circuitName={f1Race?.Circuit?.circuitName || circuit.location}
                   dateText={formatDate(f1Race?.date)}
-                  rawDate={f1Race?.date}
                   isNextRace={index === nextRaceIndex}
                   podiums={podiums}
                   year={selectedYear}
