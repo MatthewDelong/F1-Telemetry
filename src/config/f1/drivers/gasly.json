@@ -1,2955 +1,2955 @@
 {
-    "driverId": "gasly",
-    "driverCode": "GAS",
-    "driverNumber": "10",
-    "lastUpdate": "2026-12-07T06:36:46.202520",
-    "totalWins": 1,
-    "totalPodiums": 5,
-    "totalPoles": 1,
-    "totalDNFs": 46,
-    "totalRaces": 193,
-    "winRate": 0.005,
-    "podiumRate": 0.025,
-    "poleRate": 0.005,
-    "dnfRate": 0.23,
-    "seasonWins": {
-        "2017": 0,
-        "2018": 0,
-        "2019": 0,
-        "2020": 1,
-        "2021": 0,
-        "2022": 0,
-        "2023": 0,
-        "2024": 0,
-        "2025": 0,
-        "2026": 0
+  "driverId": "gasly",
+  "driverCode": "GAS",
+  "driverNumber": "10",
+  "lastUpdate": "2026-12-07T06:36:46.202520",
+  "totalWins": 1,
+  "totalPodiums": 5,
+  "totalPoles": 1,
+  "totalDNFs": 46,
+  "totalRaces": 193,
+  "winRate": 0.005,
+  "podiumRate": 0.025,
+  "poleRate": 0.005,
+  "dnfRate": 0.23,
+  "seasonWins": {
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 1,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0,
+    "2026": 0
+  },
+  "seasonPodiums": {
+    "2017": 0,
+    "2018": 0,
+    "2019": 1,
+    "2020": 1,
+    "2021": 1,
+    "2022": 0,
+    "2023": 1,
+    "2024": 1,
+    "2025": 0,
+    "2026": 0
+  },
+  "seasonPoles": {
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0,
+    "2026": 1
+  },
+  "seasonDNFs": {
+    "2017": 0,
+    "2018": 5,
+    "2019": 3,
+    "2020": 3,
+    "2021": 4,
+    "2022": 3,
+    "2023": 3,
+    "2024": 13,
+    "2025": 12,
+    "2026": 0
+  },
+  "poles": {
+    "2017": [],
+    "2018": [],
+    "2019": [],
+    "2020": [],
+    "2021": [],
+    "2022": [],
+    "2023": [],
+    "2024": [],
+    "2025": [],
+    "2026": [
+      "Italy Grand Prix"
+    ]
+  },
+  "podiums": {
+    "2017": {},
+    "2018": {},
+    "2019": {
+      "Brazil Grand Prix": "2"
     },
-    "seasonPodiums": {
-        "2017": 0,
-        "2018": 0,
-        "2019": 1,
-        "2020": 1,
-        "2021": 1,
-        "2022": 0,
-        "2023": 1,
-        "2024": 1,
-        "2025": 0,
-        "2026": 0
+    "2020": {
+      "Italy Grand Prix": "1"
     },
-    "seasonPoles": {
-        "2017": 0,
-        "2018": 0,
-        "2019": 0,
-        "2020": 0,
-        "2021": 0,
-        "2022": 0,
-        "2023": 0,
-        "2024": 0,
-        "2025": 0,
-        "2026": 1
+    "2021": {
+      "Azerbaijan Grand Prix": "3"
     },
-    "seasonDNFs": {
-        "2017": 0,
-        "2018": 5,
-        "2019": 3,
-        "2020": 3,
-        "2021": 4,
-        "2022": 3,
-        "2023": 3,
-        "2024": 13,
-        "2025": 12,
-        "2026": 0
+    "2022": {},
+    "2023": {
+      "Netherlands Grand Prix": "3"
     },
-    "poles": {
-        "2017": [],
-        "2018": [],
-        "2019": [],
-        "2020": [],
-        "2021": [],
-        "2022": [],
-        "2023": [],
-        "2024": [],
-        "2025": [],
-        "2026": [
-            "Italy Grand Prix"
+    "2024": {
+      "S\u00e3o Paulo Grand Prix": "3"
+    },
+    "2025": {},
+    "2026": {}
+  },
+  "DNFs": {
+    "2017": {},
+    "2018": {
+      "Australia Grand Prix": "Engine",
+      "French Grand Prix": "Collision",
+      "Russian Grand Prix": "Brakes",
+      "Abu Dhabi Grand Prix": "Engine",
+      "Spain Grand Prix": "Collision"
+    },
+    "2019": {
+      "Azerbaijan Grand Prix": "Transmission",
+      "German Grand Prix": "Collision",
+      "United States Grand Prix": "Suspension"
+    },
+    "2020": {
+      "Hungary Grand Prix": "Engine",
+      "Tuscan Grand Prix": "Collision",
+      "Emilia Romagna Grand Prix": "Water pressure"
+    },
+    "2021": {
+      "Styrian Grand Prix": "Collision",
+      "Italy Grand Prix": "Suspension",
+      "Bahrain Grand Prix": "Retired",
+      "United States Grand Prix": "Suspension"
+    },
+    "2022": {
+      "Miami Grand Prix": "Suspension",
+      "Great Britain Grand Prix": "Collision damage",
+      "Bahrain Grand Prix": "Power Unit"
+    },
+    "2023": {
+      "Australia Grand Prix": "Retired",
+      "Great Britain Grand Prix": "Retired",
+      "Hungary Grand Prix": "Retired"
+    },
+    "2024": {
+      "Saudi Arabia Grand Prix": "Retired",
+      "Australia Grand Prix": "Lapped",
+      "Japan Grand Prix": "Lapped",
+      "Emilia Romagna Grand Prix": "Lapped",
+      "Monaco Grand Prix": "Lapped",
+      "Great Britain Grand Prix": "Did not start",
+      "Hungary Grand Prix": "Retired",
+      "Netherlands Grand Prix": "Lapped",
+      "Italy Grand Prix": "Lapped",
+      "Singapore Grand Prix": "Lapped",
+      "Mexico Grand Prix": "Lapped",
+      "Las Vegas Grand Prix": "Retired",
+      "Bahrain Grand Prix": "Lapped"
+    },
+    "2025": {
+      "Saudi Arabia Grand Prix": "Retired",
+      "Monaco Grand Prix": "Retired",
+      "Canada Grand Prix": "Lapped",
+      "Austria Grand Prix": "Lapped",
+      "Hungary Grand Prix": "Lapped",
+      "Italy Grand Prix": "Lapped",
+      "Azerbaijan Grand Prix": "Lapped",
+      "Singapore Grand Prix": "Lapped",
+      "Mexico Grand Prix": "Lapped",
+      "Qatar Grand Prix": "Lapped",
+      "Abu Dhabi Grand Prix": "Lapped",
+      "United States Grand Prix": "Lapped"
+    },
+    "2026": {}
+  },
+  "fastLaps": {
+    "2017": {
+      "Malaysian Grand Prix": "1:37.170",
+      "Japan Grand Prix": "1:34.533",
+      "Brazil Grand Prix": "1:13.323",
+      "Abu Dhabi Grand Prix": "1:43.844",
+      "Mexico Grand Prix": "1:20.859"
+    },
+    "2018": {
+      "Australia Grand Prix": "1:30.649",
+      "China Grand Prix": "1:38.367",
+      "Azerbaijan Grand Prix": "1:48.035",
+      "Monaco Grand Prix": "1:17.099",
+      "Canada Grand Prix": "1:15.699",
+      "French Grand Prix": -1,
+      "Austria Grand Prix": "1:09.295",
+      "Great Britain Grand Prix": "1:33.465",
+      "German Grand Prix": "1:17.762",
+      "Hungary Grand Prix": "1:21.685",
+      "Belgium Grand Prix": "1:48.588",
+      "Italy Grand Prix": "1:24.059",
+      "Singapore Grand Prix": "1:46.063",
+      "Russian Grand Prix": "1:44.071",
+      "Japan Grand Prix": "1:34.133",
+      "Brazil Grand Prix": "1:13.822",
+      "Abu Dhabi Grand Prix": "1:43.988",
+      "Mexico Grand Prix": "1:22.755",
+      "Bahrain Grand Prix": "1:34.863",
+      "Spain Grand Prix": -1,
+      "United States Grand Prix": "1:40.098"
+    },
+    "2019": {
+      "Australia Grand Prix": "1:27.229",
+      "China Grand Prix": "1:34.742",
+      "Azerbaijan Grand Prix": "1:45.712",
+      "Monaco Grand Prix": "1:14.279",
+      "Canada Grand Prix": "1:16.157",
+      "French Grand Prix": "1:35.197",
+      "Austria Grand Prix": "1:08.790",
+      "Great Britain Grand Prix": "1:29.544",
+      "German Grand Prix": "1:17.495",
+      "Hungary Grand Prix": "1:21.045",
+      "Belgium Grand Prix": "1:49.700",
+      "Italy Grand Prix": "1:23.885",
+      "Singapore Grand Prix": "1:45.769",
+      "Russian Grand Prix": "1:38.606",
+      "Japan Grand Prix": "1:35.321",
+      "Brazil Grand Prix": "1:12.425",
+      "Abu Dhabi Grand Prix": "1:42.414",
+      "Mexico Grand Prix": "1:19.530",
+      "Bahrain Grand Prix": "1:35.291",
+      "Spain Grand Prix": "1:20.536",
+      "United States Grand Prix": "1:40.850"
+    },
+    "2020": {
+      "Austria Grand Prix": "1:09.025",
+      "Styrian Grand Prix": "1:07.827",
+      "Hungary Grand Prix": "1:23.939",
+      "Great Britain Grand Prix": "1:29.603",
+      "70th Anniversary Grand Prix": "1:30.092",
+      "Belgium Grand Prix": "1:47.839",
+      "Italy Grand Prix": "1:24.037",
+      "Tuscan Grand Prix": -1,
+      "Russian Grand Prix": "1:37.231",
+      "Eifel Grand Prix": "1:30.110",
+      "Portuguese Grand Prix": "1:20.551",
+      "Emilia Romagna Grand Prix": "1:20.403",
+      "Turkish Grand Prix": "1:39.586",
+      "Abu Dhabi Grand Prix": "1:42.474",
+      "Bahrain Grand Prix": "57.220",
+      "Spain Grand Prix": "1:22.543"
+    },
+    "2021": {
+      "Emilia Romagna Grand Prix": "1:18.994",
+      "Portuguese Grand Prix": "1:22.014",
+      "Monaco Grand Prix": "1:15.412",
+      "Azerbaijan Grand Prix": "1:45.220",
+      "French Grand Prix": "1:38.103",
+      "Styrian Grand Prix": -1,
+      "Austria Grand Prix": "1:08.146",
+      "Great Britain Grand Prix": "1:30.266",
+      "Hungary Grand Prix": "1:18.394",
+      "Belgium Grand Prix": -1,
+      "Netherlands Grand Prix": "1:14.818",
+      "Italy Grand Prix": "1:29.005",
+      "Russian Grand Prix": "1:38.279",
+      "Turkish Grand Prix": "1:32.814",
+      "Mexico Grand Prix": "1:20.510",
+      "S\u00e3o Paulo Grand Prix": "1:13.227",
+      "Qatar Grand Prix": "1:27.019",
+      "Saudi Arabia Grand Prix": "1:32.297",
+      "Abu Dhabi Grand Prix": "1:27.342",
+      "Bahrain Grand Prix": "1:34.090",
+      "Spain Grand Prix": "1:21.375",
+      "United States Grand Prix": "1:42.015"
+    },
+    "2022": {
+      "Saudi Arabia Grand Prix": "1:33.468",
+      "Australia Grand Prix": "1:22.731",
+      "Emilia Romagna Grand Prix": "1:21.713",
+      "Miami Grand Prix": "1:34.487",
+      "Monaco Grand Prix": "1:17.344",
+      "Azerbaijan Grand Prix": "1:48.519",
+      "Canada Grand Prix": "1:17.810",
+      "Great Britain Grand Prix": "1:34.614",
+      "Austria Grand Prix": "1:10.104",
+      "French Grand Prix": "1:38.786",
+      "Hungary Grand Prix": "1:23.199",
+      "Belgium Grand Prix": "1:53.002",
+      "Netherlands Grand Prix": "1:15.165",
+      "Italy Grand Prix": "1:26.718",
+      "Singapore Grand Prix": "1:50.569",
+      "Japan Grand Prix": "1:46.545",
+      "Mexico Grand Prix": "1:22.277",
+      "S\u00e3o Paulo Grand Prix": "1:15.327",
+      "Abu Dhabi Grand Prix": "1:31.081",
+      "Bahrain Grand Prix": "1:37.324",
+      "Spain Grand Prix": "1:26.987",
+      "United States Grand Prix": "1:42.320"
+    },
+    "2023": {
+      "Saudi Arabia Grand Prix": "1:33.392",
+      "Australia Grand Prix": "1:20.995",
+      "Azerbaijan Grand Prix": "1:45.540",
+      "Miami Grand Prix": "1:31.971",
+      "Monaco Grand Prix": "1:15.831",
+      "Canada Grand Prix": "1:16.425",
+      "Austria Grand Prix": "1:09.046",
+      "Great Britain Grand Prix": "1:31.539",
+      "Hungary Grand Prix": -1,
+      "Belgium Grand Prix": "1:50.911",
+      "Netherlands Grand Prix": "1:14.441",
+      "Italy Grand Prix": "1:25.758",
+      "Singapore Grand Prix": "1:38.277",
+      "Japan Grand Prix": "1:36.371",
+      "Qatar Grand Prix": "1:26.310",
+      "Mexico Grand Prix": "1:23.230",
+      "S\u00e3o Paulo Grand Prix": "1:14.521",
+      "Las Vegas Grand Prix": "1:36.913",
+      "Abu Dhabi Grand Prix": "1:29.016",
+      "Bahrain Grand Prix": "1:35.068",
+      "Spain Grand Prix": "1:18.375",
+      "United States Grand Prix": "1:40.412"
+    },
+    "2024": {
+      "Saudi Arabia Grand Prix": -1,
+      "Australia Grand Prix": "1:21.090",
+      "Japan Grand Prix": "1:36.642",
+      "China Grand Prix": "1:39.198",
+      "Miami Grand Prix": "1:32.055",
+      "Emilia Romagna Grand Prix": "1:21.371",
+      "Monaco Grand Prix": "1:15.625",
+      "Canada Grand Prix": "1:17.013",
+      "Austria Grand Prix": "1:09.609",
+      "Great Britain Grand Prix": -1,
+      "Hungary Grand Prix": "1:23.340",
+      "Belgium Grand Prix": "1:47.418",
+      "Netherlands Grand Prix": "1:14.855",
+      "Italy Grand Prix": "1:23.755",
+      "Azerbaijan Grand Prix": "1:48.018",
+      "Singapore Grand Prix": "1:36.927",
+      "Mexico Grand Prix": "1:21.274",
+      "S\u00e3o Paulo Grand Prix": "1:21.645",
+      "Las Vegas Grand Prix": "1:38.314",
+      "Qatar Grand Prix": "1:23.705",
+      "Abu Dhabi Grand Prix": "1:29.251",
+      "Bahrain Grand Prix": "1:34.805",
+      "Spain Grand Prix": "1:19.045",
+      "United States Grand Prix": "1:38.311"
+    },
+    "2025": {
+      "Australia Grand Prix": "1:25.020",
+      "China Grand Prix": -1,
+      "Japan Grand Prix": "1:31.820",
+      "Saudi Arabia Grand Prix": -1,
+      "Miami Grand Prix": "1:31.159",
+      "Emilia Romagna Grand Prix": "1:20.398",
+      "Monaco Grand Prix": "1:18.054",
+      "Canada Grand Prix": "1:14.993",
+      "Austria Grand Prix": "1:10.151",
+      "Great Britain Grand Prix": "1:30.751",
+      "Belgium Grand Prix": "1:47.177",
+      "Hungary Grand Prix": "1:21.433",
+      "Netherlands Grand Prix": "1:15.248",
+      "Italy Grand Prix": "1:22.185",
+      "Azerbaijan Grand Prix": "1:45.492",
+      "Singapore Grand Prix": "1:34.573",
+      "Mexico Grand Prix": "1:22.271",
+      "S\u00e3o Paulo Grand Prix": "1:13.736",
+      "Las Vegas Grand Prix": "1:35.674",
+      "Qatar Grand Prix": "1:25.376",
+      "Abu Dhabi Grand Prix": "1:27.767",
+      "Bahrain Grand Prix": "1:36.531",
+      "Spain Grand Prix": "1:17.896",
+      "United States Grand Prix": "1:39.270"
+    },
+    "2026": {
+      "Australia Grand Prix": "1:24.486",
+      "China Grand Prix": "1:36.505",
+      "Japan Grand Prix": "1:33.691",
+      "Miami Grand Prix": "1:34.856",
+      "Canada Grand Prix": "1:15.390",
+      "Monaco Grand Prix": "1:15.497",
+      "Barcelona-Catalunya Grand Prix": "1:21.960",
+      "Austria Grand Prix": "1:11.466",
+      "Great Britain Grand Prix": "1:34.179",
+      "Belgium Grand Prix": "1:51.101",
+      "Hungary Grand Prix": "1:22.871",
+      "Netherlands Grand Prix": "1:16.220",
+      "Italy Grand Prix": "1:24.927",
+      "Spain Grand Prix": "1:38.141",
+      "Azerbaijan Grand Prix": "1:47.822",
+      "Bahrain Grand Prix (Malaysia)": "1:41.514",
+      "Singapore Grand Prix": "1:37.390",
+      "United States Grand Prix": "1:40.193",
+      "Mexico Grand Prix": "1:20.754",
+      "Brazil Grand Prix": "1:14.462",
+      "Las Vegas Grand Prix": "1:36.057",
+      "Qatar Grand Prix": "1:27.292",
+      "Abu Dhabi Grand Prix": "1:30.027"
+    }
+  },
+  "finalStandings": {
+    "2017": {
+      "year": "2017",
+      "position": "21",
+      "points": "0"
+    },
+    "2018": {
+      "year": "2018",
+      "position": "15",
+      "points": "29"
+    },
+    "2019": {
+      "year": "2019",
+      "position": "7",
+      "points": "95"
+    },
+    "2020": {
+      "year": "2020",
+      "position": "10",
+      "points": "75"
+    },
+    "2021": {
+      "year": "2021",
+      "position": "9",
+      "points": "110"
+    },
+    "2022": {
+      "year": "2022",
+      "position": "14",
+      "points": "23"
+    },
+    "2023": {
+      "year": "2023",
+      "position": "11",
+      "points": "62"
+    },
+    "2024": {
+      "year": "2024",
+      "position": "10",
+      "points": "42"
+    },
+    "2025": {
+      "year": "2025",
+      "position": "18",
+      "points": "22"
+    },
+    "2026": {
+      "year": "2026",
+      "position": "10",
+      "points": "54"
+    }
+  },
+  "posAfterRace": {
+    "2017": {
+      "year": "2017",
+      "pos": {
+        "Malaysian Grand Prix": {
+          "points": 0
+        },
+        "Japan Grand Prix": {
+          "points": 0
+        },
+        "Brazil Grand Prix": {
+          "points": 0
+        },
+        "Abu Dhabi Grand Prix": {
+          "points": 0
+        },
+        "Mexico Grand Prix": {
+          "points": 0
+        }
+      }
+    },
+    "2018": {
+      "year": "2018",
+      "pos": {
+        "Australia Grand Prix": {
+          "points": 0
+        },
+        "China Grand Prix": {
+          "points": 12
+        },
+        "Azerbaijan Grand Prix": {
+          "points": 12
+        },
+        "Monaco Grand Prix": {
+          "points": 18
+        },
+        "Canada Grand Prix": {
+          "points": 18
+        },
+        "French Grand Prix": {
+          "points": 18
+        },
+        "Austria Grand Prix": {
+          "points": 18
+        },
+        "Great Britain Grand Prix": {
+          "points": 18
+        },
+        "German Grand Prix": {
+          "points": 18
+        },
+        "Hungary Grand Prix": {
+          "points": 26
+        },
+        "Belgium Grand Prix": {
+          "points": 28
+        },
+        "Italy Grand Prix": {
+          "points": 28
+        },
+        "Singapore Grand Prix": {
+          "points": 28
+        },
+        "Russian Grand Prix": {
+          "points": 28
+        },
+        "Japan Grand Prix": {
+          "points": 28
+        },
+        "Brazil Grand Prix": {
+          "points": 29
+        },
+        "Abu Dhabi Grand Prix": {
+          "points": 29
+        },
+        "Mexico Grand Prix": {
+          "points": 29
+        },
+        "Bahrain Grand Prix": {
+          "points": 12
+        },
+        "Spain Grand Prix": {
+          "points": 12
+        },
+        "United States Grand Prix": {
+          "points": 28
+        }
+      }
+    },
+    "2019": {
+      "year": "2019",
+      "pos": {
+        "Australia Grand Prix": {
+          "points": 0
+        },
+        "China Grand Prix": {
+          "points": 13
+        },
+        "Azerbaijan Grand Prix": {
+          "points": 13
+        },
+        "Monaco Grand Prix": {
+          "points": 32
+        },
+        "Canada Grand Prix": {
+          "points": 36
+        },
+        "French Grand Prix": {
+          "points": 37
+        },
+        "Austria Grand Prix": {
+          "points": 43
+        },
+        "Great Britain Grand Prix": {
+          "points": 55
+        },
+        "German Grand Prix": {
+          "points": 55
+        },
+        "Hungary Grand Prix": {
+          "points": 63
+        },
+        "Belgium Grand Prix": {
+          "points": 65
+        },
+        "Italy Grand Prix": {
+          "points": 65
+        },
+        "Singapore Grand Prix": {
+          "points": 69
+        },
+        "Russian Grand Prix": {
+          "points": 69
+        },
+        "Japan Grand Prix": {
+          "points": 75
+        },
+        "Brazil Grand Prix": {
+          "points": 95
+        },
+        "Abu Dhabi Grand Prix": {
+          "points": 95
+        },
+        "Mexico Grand Prix": {
+          "points": 77
+        },
+        "Bahrain Grand Prix": {
+          "points": 4
+        },
+        "Spain Grand Prix": {
+          "points": 21
+        },
+        "United States Grand Prix": {
+          "points": 77
+        }
+      }
+    },
+    "2020": {
+      "year": "2020",
+      "pos": {
+        "Austria Grand Prix": {
+          "points": 6
+        },
+        "Styrian Grand Prix": {
+          "points": 6
+        },
+        "Hungary Grand Prix": {
+          "points": 6
+        },
+        "Great Britain Grand Prix": {
+          "points": 12
+        },
+        "70th Anniversary Grand Prix": {
+          "points": 12
+        },
+        "Belgium Grand Prix": {
+          "points": 18
+        },
+        "Italy Grand Prix": {
+          "points": 43
+        },
+        "Tuscan Grand Prix": {
+          "points": 43
+        },
+        "Russian Grand Prix": {
+          "points": 45
+        },
+        "Eifel Grand Prix": {
+          "points": 53
+        },
+        "Portuguese Grand Prix": {
+          "points": 63
+        },
+        "Emilia Romagna Grand Prix": {
+          "points": 63
+        },
+        "Turkish Grand Prix": {
+          "points": 63
+        },
+        "Abu Dhabi Grand Prix": {
+          "points": 75
+        },
+        "Bahrain Grand Prix": {
+          "points": 71
+        },
+        "Spain Grand Prix": {
+          "points": 14
+        }
+      }
+    },
+    "2021": {
+      "year": "2021",
+      "pos": {
+        "Emilia Romagna Grand Prix": {
+          "points": 6
+        },
+        "Portuguese Grand Prix": {
+          "points": 7
+        },
+        "Monaco Grand Prix": {
+          "points": 16
+        },
+        "Azerbaijan Grand Prix": {
+          "points": 31
+        },
+        "French Grand Prix": {
+          "points": 37
+        },
+        "Styrian Grand Prix": {
+          "points": 37
+        },
+        "Austria Grand Prix": {
+          "points": 39
+        },
+        "Great Britain Grand Prix": {
+          "points": 39
+        },
+        "Hungary Grand Prix": {
+          "points": 50
+        },
+        "Belgium Grand Prix": {
+          "points": 54
+        },
+        "Netherlands Grand Prix": {
+          "points": 66
+        },
+        "Italy Grand Prix": {
+          "points": 66
+        },
+        "Russian Grand Prix": {
+          "points": 66
+        },
+        "Turkish Grand Prix": {
+          "points": 74
+        },
+        "Mexico Grand Prix": {
+          "points": 86
+        },
+        "S\u00e3o Paulo Grand Prix": {
+          "points": 92
+        },
+        "Qatar Grand Prix": {
+          "points": 92
+        },
+        "Saudi Arabia Grand Prix": {
+          "points": 100
+        },
+        "Abu Dhabi Grand Prix": {
+          "points": 110
+        },
+        "Bahrain Grand Prix": {
+          "points": 0
+        },
+        "Spain Grand Prix": {
+          "points": 8
+        },
+        "United States Grand Prix": {
+          "points": 74
+        }
+      }
+    },
+    "2022": {
+      "year": "2022",
+      "pos": {
+        "Saudi Arabia Grand Prix": {
+          "points": 4
+        },
+        "Australia Grand Prix": {
+          "points": 6
+        },
+        "Emilia Romagna Grand Prix": {
+          "points": 6
+        },
+        "Miami Grand Prix": {
+          "points": 6
+        },
+        "Monaco Grand Prix": {
+          "points": 6
+        },
+        "Azerbaijan Grand Prix": {
+          "points": 16
+        },
+        "Canada Grand Prix": {
+          "points": 16
+        },
+        "Great Britain Grand Prix": {
+          "points": 16
+        },
+        "Austria Grand Prix": {
+          "points": 16
+        },
+        "French Grand Prix": {
+          "points": 16
+        },
+        "Hungary Grand Prix": {
+          "points": 16
+        },
+        "Belgium Grand Prix": {
+          "points": 18
+        },
+        "Netherlands Grand Prix": {
+          "points": 18
+        },
+        "Italy Grand Prix": {
+          "points": 22
+        },
+        "Singapore Grand Prix": {
+          "points": 23
+        },
+        "Japan Grand Prix": {
+          "points": 23
+        },
+        "Mexico Grand Prix": {
+          "points": 23
+        },
+        "S\u00e3o Paulo Grand Prix": {
+          "points": 23
+        },
+        "Abu Dhabi Grand Prix": {
+          "points": 23
+        },
+        "Bahrain Grand Prix": {
+          "points": 0
+        },
+        "Spain Grand Prix": {
+          "points": 6
+        },
+        "United States Grand Prix": {
+          "points": 23
+        }
+      }
+    },
+    "2023": {
+      "year": "2023",
+      "pos": {
+        "Saudi Arabia Grand Prix": {
+          "points": 4
+        },
+        "Australia Grand Prix": {
+          "points": 4
+        },
+        "Azerbaijan Grand Prix": {
+          "points": 4
+        },
+        "Miami Grand Prix": {
+          "points": 8
+        },
+        "Monaco Grand Prix": {
+          "points": 14
+        },
+        "Canada Grand Prix": {
+          "points": 15
+        },
+        "Austria Grand Prix": {
+          "points": 16
+        },
+        "Great Britain Grand Prix": {
+          "points": 16
+        },
+        "Hungary Grand Prix": {
+          "points": 16
+        },
+        "Belgium Grand Prix": {
+          "points": 16
+        },
+        "Netherlands Grand Prix": {
+          "points": 31
+        },
+        "Italy Grand Prix": {
+          "points": 31
+        },
+        "Singapore Grand Prix": {
+          "points": 39
+        },
+        "Japan Grand Prix": {
+          "points": 40
+        },
+        "Qatar Grand Prix": {
+          "points": 40
+        },
+        "Mexico Grand Prix": {
+          "points": 48
+        },
+        "S\u00e3o Paulo Grand Prix": {
+          "points": 54
+        },
+        "Las Vegas Grand Prix": {
+          "points": 54
+        },
+        "Abu Dhabi Grand Prix": {
+          "points": 54
+        },
+        "Bahrain Grand Prix": {
+          "points": 2
+        },
+        "Spain Grand Prix": {
+          "points": 15
+        },
+        "United States Grand Prix": {
+          "points": 48
+        }
+      }
+    },
+    "2024": {
+      "year": "2024",
+      "pos": {
+        "Saudi Arabia Grand Prix": {
+          "points": 0
+        },
+        "Australia Grand Prix": {
+          "points": 0
+        },
+        "Japan Grand Prix": {
+          "points": 0
+        },
+        "China Grand Prix": {
+          "points": 0
+        },
+        "Miami Grand Prix": {
+          "points": 0
+        },
+        "Emilia Romagna Grand Prix": {
+          "points": 0
+        },
+        "Monaco Grand Prix": {
+          "points": 1
+        },
+        "Canada Grand Prix": {
+          "points": 3
+        },
+        "Austria Grand Prix": {
+          "points": 6
+        },
+        "Great Britain Grand Prix": {
+          "points": 6
+        },
+        "Hungary Grand Prix": {
+          "points": 6
+        },
+        "Belgium Grand Prix": {
+          "points": 6
+        },
+        "Netherlands Grand Prix": {
+          "points": 8
+        },
+        "Italy Grand Prix": {
+          "points": 8
+        },
+        "Azerbaijan Grand Prix": {
+          "points": 8
+        },
+        "Singapore Grand Prix": {
+          "points": 8
+        },
+        "Mexico Grand Prix": {
+          "points": 9
+        },
+        "S\u00e3o Paulo Grand Prix": {
+          "points": 24
+        },
+        "Las Vegas Grand Prix": {
+          "points": 24
+        },
+        "Qatar Grand Prix": {
+          "points": 34
+        },
+        "Abu Dhabi Grand Prix": {
+          "points": 40
+        },
+        "Bahrain Grand Prix": {
+          "points": 0
+        },
+        "Spain Grand Prix": {
+          "points": 5
+        },
+        "United States Grand Prix": {
+          "points": 8
+        }
+      }
+    },
+    "2025": {
+      "year": "2025",
+      "pos": {
+        "Australia Grand Prix": {
+          "points": 0
+        },
+        "China Grand Prix": {
+          "points": 0
+        },
+        "Japan Grand Prix": {
+          "points": 0
+        },
+        "Saudi Arabia Grand Prix": {
+          "points": 6
+        },
+        "Miami Grand Prix": {
+          "points": 6
+        },
+        "Emilia Romagna Grand Prix": {
+          "points": 6
+        },
+        "Monaco Grand Prix": {
+          "points": 6
+        },
+        "Canada Grand Prix": {
+          "points": 10
+        },
+        "Austria Grand Prix": {
+          "points": 10
+        },
+        "Great Britain Grand Prix": {
+          "points": 18
+        },
+        "Belgium Grand Prix": {
+          "points": 19
+        },
+        "Hungary Grand Prix": {
+          "points": 19
+        },
+        "Netherlands Grand Prix": {
+          "points": 19
+        },
+        "Italy Grand Prix": {
+          "points": 19
+        },
+        "Azerbaijan Grand Prix": {
+          "points": 19
+        },
+        "Singapore Grand Prix": {
+          "points": 19
+        },
+        "Mexico Grand Prix": {
+          "points": 19
+        },
+        "S\u00e3o Paulo Grand Prix": {
+          "points": 20
+        },
+        "Las Vegas Grand Prix": {
+          "points": 20
+        },
+        "Qatar Grand Prix": {
+          "points": 20
+        },
+        "Abu Dhabi Grand Prix": {
+          "points": 20
+        },
+        "Bahrain Grand Prix": {
+          "points": 6
+        },
+        "Spain Grand Prix": {
+          "points": 10
+        },
+        "United States Grand Prix": {
+          "points": 19
+        }
+      }
+    },
+    "2026": {
+      "year": "2026",
+      "pos": {
+        "Australia Grand Prix": {
+          "points": 1
+        },
+        "China Grand Prix": {
+          "points": 9
+        },
+        "Japan Grand Prix": {
+          "points": 15
+        },
+        "Miami Grand Prix": {
+          "points": 16
+        },
+        "Canada Grand Prix": {
+          "points": 20
+        },
+        "Monaco Grand Prix": {
+          "points": 26
+        },
+        "Barcelona-Catalunya Grand Prix": {
+          "points": 32
+        },
+        "Austria Grand Prix": {
+          "points": 32
+        },
+        "Great Britain Grand Prix": {
+          "points": 33
+        },
+        "Belgium Grand Prix": {
+          "points": 33
+        },
+        "Hungary Grand Prix": {
+          "points": 33
+        },
+        "Netherlands Grand Prix": {
+          "points": 35
+        },
+        "Italy Grand Prix": {
+          "points": 41
+        },
+        "Spain Grand Prix": {
+          "points": 41
+        },
+        "Azerbaijan Grand Prix": {
+          "points": 41
+        },
+        "Bahrain Grand Prix (Malaysia)": {
+          "points": 41
+        },
+        "Singapore Grand Prix": {
+          "points": 41
+        },
+        "United States Grand Prix": {
+          "points": 42
+        },
+        "Mexico Grand Prix": {
+          "points": 42
+        },
+        "Brazil Grand Prix": {
+          "points": 42
+        },
+        "Las Vegas Grand Prix": {
+          "points": 52
+        },
+        "Qatar Grand Prix": {
+          "points": 52
+        },
+        "Abu Dhabi Grand Prix": {
+          "points": 54
+        }
+      }
+    }
+  },
+  "racePosition": {
+    "2017": {
+      "positions": {
+        "Malaysian Grand Prix": "14",
+        "Japan Grand Prix": "13",
+        "Brazil Grand Prix": "12",
+        "Abu Dhabi Grand Prix": "16",
+        "Mexico Grand Prix": "13"
+      }
+    },
+    "2018": {
+      "positions": {
+        "Australia Grand Prix": "18",
+        "China Grand Prix": "18",
+        "Azerbaijan Grand Prix": "12",
+        "Monaco Grand Prix": "7",
+        "Canada Grand Prix": "11",
+        "French Grand Prix": "20",
+        "Austria Grand Prix": "11",
+        "Great Britain Grand Prix": "13",
+        "German Grand Prix": "14",
+        "Hungary Grand Prix": "6",
+        "Belgium Grand Prix": "9",
+        "Italy Grand Prix": "14",
+        "Singapore Grand Prix": "13",
+        "Russian Grand Prix": "19",
+        "Japan Grand Prix": "11",
+        "Brazil Grand Prix": "13",
+        "Abu Dhabi Grand Prix": "16",
+        "Mexico Grand Prix": "10",
+        "Bahrain Grand Prix": "4",
+        "Spain Grand Prix": "19",
+        "United States Grand Prix": "12"
+      }
+    },
+    "2019": {
+      "positions": {
+        "Australia Grand Prix": "11",
+        "China Grand Prix": "6",
+        "Azerbaijan Grand Prix": "17",
+        "Monaco Grand Prix": "5",
+        "Canada Grand Prix": "8",
+        "French Grand Prix": "10",
+        "Austria Grand Prix": "7",
+        "Great Britain Grand Prix": "4",
+        "German Grand Prix": "14",
+        "Hungary Grand Prix": "6",
+        "Belgium Grand Prix": "9",
+        "Italy Grand Prix": "11",
+        "Singapore Grand Prix": "8",
+        "Russian Grand Prix": "14",
+        "Japan Grand Prix": "7",
+        "Brazil Grand Prix": "2",
+        "Abu Dhabi Grand Prix": "18",
+        "Mexico Grand Prix": "9",
+        "Bahrain Grand Prix": "8",
+        "Spain Grand Prix": "6",
+        "United States Grand Prix": "16"
+      }
+    },
+    "2020": {
+      "positions": {
+        "Austria Grand Prix": "7",
+        "Styrian Grand Prix": "15",
+        "Hungary Grand Prix": "20",
+        "Great Britain Grand Prix": "7",
+        "70th Anniversary Grand Prix": "11",
+        "Belgium Grand Prix": "8",
+        "Italy Grand Prix": "1",
+        "Tuscan Grand Prix": "20",
+        "Russian Grand Prix": "9",
+        "Eifel Grand Prix": "6",
+        "Portuguese Grand Prix": "5",
+        "Emilia Romagna Grand Prix": "20",
+        "Turkish Grand Prix": "13",
+        "Abu Dhabi Grand Prix": "8",
+        "Bahrain Grand Prix": "11",
+        "Spain Grand Prix": "9"
+      }
+    },
+    "2021": {
+      "positions": {
+        "Emilia Romagna Grand Prix": "7",
+        "Portuguese Grand Prix": "10",
+        "Monaco Grand Prix": "6",
+        "Azerbaijan Grand Prix": "3",
+        "French Grand Prix": "7",
+        "Styrian Grand Prix": "20",
+        "Austria Grand Prix": "9",
+        "Great Britain Grand Prix": "11",
+        "Hungary Grand Prix": "5",
+        "Belgium Grand Prix": "6",
+        "Netherlands Grand Prix": "4",
+        "Italy Grand Prix": "19",
+        "Russian Grand Prix": "13",
+        "Turkish Grand Prix": "6",
+        "Mexico Grand Prix": "4",
+        "S\u00e3o Paulo Grand Prix": "7",
+        "Qatar Grand Prix": "11",
+        "Saudi Arabia Grand Prix": "6",
+        "Abu Dhabi Grand Prix": "5",
+        "Bahrain Grand Prix": "17",
+        "Spain Grand Prix": "10",
+        "United States Grand Prix": "20"
+      }
+    },
+    "2022": {
+      "positions": {
+        "Saudi Arabia Grand Prix": "8",
+        "Australia Grand Prix": "9",
+        "Emilia Romagna Grand Prix": "12",
+        "Miami Grand Prix": "18",
+        "Monaco Grand Prix": "11",
+        "Azerbaijan Grand Prix": "5",
+        "Canada Grand Prix": "14",
+        "Great Britain Grand Prix": "16",
+        "Austria Grand Prix": "15",
+        "French Grand Prix": "12",
+        "Hungary Grand Prix": "12",
+        "Belgium Grand Prix": "9",
+        "Netherlands Grand Prix": "11",
+        "Italy Grand Prix": "8",
+        "Singapore Grand Prix": "10",
+        "Japan Grand Prix": "18",
+        "Mexico Grand Prix": "11",
+        "S\u00e3o Paulo Grand Prix": "14",
+        "Abu Dhabi Grand Prix": "14",
+        "Bahrain Grand Prix": "20",
+        "Spain Grand Prix": "13",
+        "United States Grand Prix": "14"
+      }
+    },
+    "2023": {
+      "positions": {
+        "Saudi Arabia Grand Prix": "9",
+        "Australia Grand Prix": "13",
+        "Azerbaijan Grand Prix": "14",
+        "Miami Grand Prix": "8",
+        "Monaco Grand Prix": "7",
+        "Canada Grand Prix": "12",
+        "Austria Grand Prix": "10",
+        "Great Britain Grand Prix": "18",
+        "Hungary Grand Prix": "20",
+        "Belgium Grand Prix": "11",
+        "Netherlands Grand Prix": "3",
+        "Italy Grand Prix": "15",
+        "Singapore Grand Prix": "6",
+        "Japan Grand Prix": "10",
+        "Qatar Grand Prix": "12",
+        "Mexico Grand Prix": "11",
+        "S\u00e3o Paulo Grand Prix": "7",
+        "Las Vegas Grand Prix": "11",
+        "Abu Dhabi Grand Prix": "13",
+        "Bahrain Grand Prix": "9",
+        "Spain Grand Prix": "10",
+        "United States Grand Prix": "6"
+      }
+    },
+    "2024": {
+      "positions": {
+        "Saudi Arabia Grand Prix": "20",
+        "Australia Grand Prix": "13",
+        "Japan Grand Prix": "16",
+        "China Grand Prix": "13",
+        "Miami Grand Prix": "12",
+        "Emilia Romagna Grand Prix": "16",
+        "Monaco Grand Prix": "10",
+        "Canada Grand Prix": "9",
+        "Austria Grand Prix": "10",
+        "Great Britain Grand Prix": "20",
+        "Hungary Grand Prix": "20",
+        "Belgium Grand Prix": "13",
+        "Netherlands Grand Prix": "9",
+        "Italy Grand Prix": "15",
+        "Azerbaijan Grand Prix": "12",
+        "Singapore Grand Prix": "17",
+        "Mexico Grand Prix": "10",
+        "S\u00e3o Paulo Grand Prix": "3",
+        "Las Vegas Grand Prix": "20",
+        "Qatar Grand Prix": "5",
+        "Abu Dhabi Grand Prix": "7",
+        "Bahrain Grand Prix": "18",
+        "Spain Grand Prix": "9",
+        "United States Grand Prix": "12"
+      }
+    },
+    "2025": {
+      "positions": {
+        "Australia Grand Prix": "11",
+        "China Grand Prix": "20",
+        "Japan Grand Prix": "13",
+        "Saudi Arabia Grand Prix": "20",
+        "Miami Grand Prix": "13",
+        "Emilia Romagna Grand Prix": "13",
+        "Monaco Grand Prix": "20",
+        "Canada Grand Prix": "15",
+        "Austria Grand Prix": "13",
+        "Great Britain Grand Prix": "6",
+        "Belgium Grand Prix": "10",
+        "Hungary Grand Prix": "19",
+        "Netherlands Grand Prix": "17",
+        "Italy Grand Prix": "16",
+        "Azerbaijan Grand Prix": "18",
+        "Singapore Grand Prix": "19",
+        "Mexico Grand Prix": "15",
+        "S\u00e3o Paulo Grand Prix": "10",
+        "Las Vegas Grand Prix": "13",
+        "Qatar Grand Prix": "16",
+        "Abu Dhabi Grand Prix": "19",
+        "Bahrain Grand Prix": "7",
+        "Spain Grand Prix": "8",
+        "United States Grand Prix": "19"
+      }
+    },
+    "2026": {
+      "year": "2026",
+      "positions": {
+        "Australia Grand Prix": "10",
+        "China Grand Prix": "6",
+        "Japan Grand Prix": "7",
+        "Miami Grand Prix": "21",
+        "Canada Grand Prix": "8",
+        "Monaco Grand Prix": "7",
+        "Barcelona-Catalunya Grand Prix": "7",
+        "Austria Grand Prix": "13",
+        "Great Britain Grand Prix": "10",
+        "Belgium Grand Prix": "11",
+        "Hungary Grand Prix": "12",
+        "Netherlands Grand Prix": "10",
+        "Italy Grand Prix": "7",
+        "Spain Grand Prix": "12",
+        "Azerbaijan Grand Prix": "18",
+        "Bahrain Grand Prix (Malaysia)": "16",
+        "Singapore Grand Prix": "11",
+        "United States Grand Prix": "10",
+        "Mexico Grand Prix": "17",
+        "Brazil Grand Prix": "14",
+        "Las Vegas Grand Prix": "5",
+        "Qatar Grand Prix": "14",
+        "Abu Dhabi Grand Prix": "9"
+      }
+    }
+  },
+  "qualiPosition": {
+    "2017": {
+      "positions": {
+        "Malaysian Grand Prix": "15",
+        "Japan Grand Prix": "17",
+        "Brazil Grand Prix": "17",
+        "Abu Dhabi Grand Prix": "17"
+      }
+    },
+    "2018": {
+      "positions": {
+        "Australia Grand Prix": "20",
+        "China Grand Prix": "17",
+        "Azerbaijan Grand Prix": "17",
+        "Monaco Grand Prix": "10",
+        "Canada Grand Prix": "16",
+        "French Grand Prix": "14",
+        "Austria Grand Prix": "12",
+        "Great Britain Grand Prix": "14",
+        "German Grand Prix": "17",
+        "Hungary Grand Prix": "6",
+        "Belgium Grand Prix": "11",
+        "Italy Grand Prix": "9",
+        "Singapore Grand Prix": "15",
+        "Russian Grand Prix": "13",
+        "Japan Grand Prix": "7",
+        "Brazil Grand Prix": "10",
+        "Abu Dhabi Grand Prix": "17",
+        "Mexico Grand Prix": "15",
+        "Bahrain Grand Prix": "6",
+        "Spain Grand Prix": "12",
+        "United States Grand Prix": "13"
+      }
+    },
+    "2019": {
+      "positions": {
+        "Australia Grand Prix": "17",
+        "China Grand Prix": "6",
+        "Azerbaijan Grand Prix": "20",
+        "Monaco Grand Prix": "5",
+        "Canada Grand Prix": "5",
+        "French Grand Prix": "9",
+        "Austria Grand Prix": "9",
+        "Great Britain Grand Prix": "5",
+        "German Grand Prix": "4",
+        "Hungary Grand Prix": "6",
+        "Belgium Grand Prix": "16",
+        "Italy Grand Prix": "15",
+        "Singapore Grand Prix": "12",
+        "Russian Grand Prix": "11",
+        "Japan Grand Prix": "9",
+        "Brazil Grand Prix": "7",
+        "Abu Dhabi Grand Prix": "12",
+        "Mexico Grand Prix": "10",
+        "Bahrain Grand Prix": "13",
+        "Spain Grand Prix": "6",
+        "United States Grand Prix": "10"
+      }
+    },
+    "2020": {
+      "positions": {
+        "Austria Grand Prix": "12",
+        "Styrian Grand Prix": "8",
+        "Hungary Grand Prix": "10",
+        "Great Britain Grand Prix": "11",
+        "70th Anniversary Grand Prix": "7",
+        "Belgium Grand Prix": "12",
+        "Italy Grand Prix": "10",
+        "Tuscan Grand Prix": "16",
+        "Russian Grand Prix": "9",
+        "Eifel Grand Prix": "12",
+        "Portuguese Grand Prix": "9",
+        "Emilia Romagna Grand Prix": "4",
+        "Turkish Grand Prix": "15",
+        "Abu Dhabi Grand Prix": "10",
+        "Bahrain Grand Prix": "9",
+        "Spain Grand Prix": "10"
+      }
+    },
+    "2021": {
+      "positions": {
+        "Emilia Romagna Grand Prix": "5",
+        "Portuguese Grand Prix": "9",
+        "Monaco Grand Prix": "6",
+        "Azerbaijan Grand Prix": "4",
+        "French Grand Prix": "6",
+        "Styrian Grand Prix": "6",
+        "Austria Grand Prix": "6",
+        "Great Britain Grand Prix": "12",
+        "Hungary Grand Prix": "5",
+        "Belgium Grand Prix": "6",
+        "Netherlands Grand Prix": "4",
+        "Italy Grand Prix": "6",
+        "Russian Grand Prix": "12",
+        "Turkish Grand Prix": "5",
+        "Mexico Grand Prix": "5",
+        "S\u00e3o Paulo Grand Prix": "5",
+        "Qatar Grand Prix": "4",
+        "Saudi Arabia Grand Prix": "6",
+        "Abu Dhabi Grand Prix": "12",
+        "Bahrain Grand Prix": "5",
+        "Spain Grand Prix": "12",
+        "United States Grand Prix": "9"
+      }
+    },
+    "2022": {
+      "positions": {
+        "Saudi Arabia Grand Prix": "9",
+        "Australia Grand Prix": "11",
+        "Emilia Romagna Grand Prix": "17",
+        "Miami Grand Prix": "7",
+        "Monaco Grand Prix": "17",
+        "Azerbaijan Grand Prix": "6",
+        "Canada Grand Prix": "16",
+        "Great Britain Grand Prix": "11",
+        "Austria Grand Prix": "10",
+        "French Grand Prix": "16",
+        "Hungary Grand Prix": "19",
+        "Belgium Grand Prix": "12",
+        "Netherlands Grand Prix": "11",
+        "Italy Grand Prix": "9",
+        "Singapore Grand Prix": "7",
+        "Japan Grand Prix": "17",
+        "Mexico Grand Prix": "14",
+        "S\u00e3o Paulo Grand Prix": "12",
+        "Abu Dhabi Grand Prix": "17",
+        "Bahrain Grand Prix": "10",
+        "Spain Grand Prix": "14",
+        "United States Grand Prix": "13"
+      }
+    },
+    "2023": {
+      "positions": {
+        "Saudi Arabia Grand Prix": "10",
+        "Australia Grand Prix": "9",
+        "Azerbaijan Grand Prix": "19",
+        "Miami Grand Prix": "5",
+        "Monaco Grand Prix": "7",
+        "Canada Grand Prix": "17",
+        "Austria Grand Prix": "9",
+        "Great Britain Grand Prix": "10",
+        "Hungary Grand Prix": "15",
+        "Belgium Grand Prix": "12",
+        "Netherlands Grand Prix": "12",
+        "Italy Grand Prix": "17",
+        "Singapore Grand Prix": "12",
+        "Japan Grand Prix": "12",
+        "Qatar Grand Prix": "7",
+        "Mexico Grand Prix": "11",
+        "S\u00e3o Paulo Grand Prix": "13",
+        "Las Vegas Grand Prix": "5",
+        "Abu Dhabi Grand Prix": "10",
+        "Bahrain Grand Prix": "20",
+        "Spain Grand Prix": "4",
+        "United States Grand Prix": "7"
+      }
+    },
+    "2024": {
+      "positions": {
+        "Saudi Arabia Grand Prix": "18",
+        "Australia Grand Prix": "17",
+        "Japan Grand Prix": "17",
+        "China Grand Prix": "15",
+        "Miami Grand Prix": "12",
+        "Emilia Romagna Grand Prix": "15",
+        "Monaco Grand Prix": "10",
+        "Canada Grand Prix": "15",
+        "Austria Grand Prix": "13",
+        "Great Britain Grand Prix": "20",
+        "Hungary Grand Prix": "20",
+        "Belgium Grand Prix": "12",
+        "Netherlands Grand Prix": "9",
+        "Italy Grand Prix": "14",
+        "Azerbaijan Grand Prix": "15",
+        "Singapore Grand Prix": "18",
+        "Mexico Grand Prix": "8",
+        "S\u00e3o Paulo Grand Prix": "15",
+        "Las Vegas Grand Prix": "3",
+        "Qatar Grand Prix": "11",
+        "Abu Dhabi Grand Prix": "6",
+        "Bahrain Grand Prix": "20",
+        "Spain Grand Prix": "7",
+        "United States Grand Prix": "7"
+      }
+    },
+    "2025": {
+      "positions": {
+        "Australia Grand Prix": "9",
+        "China Grand Prix": "16",
+        "Japan Grand Prix": "11",
+        "Saudi Arabia Grand Prix": "9",
+        "Miami Grand Prix": "18",
+        "Emilia Romagna Grand Prix": "10",
+        "Monaco Grand Prix": "18",
+        "Canada Grand Prix": "20",
+        "Austria Grand Prix": "10",
+        "Great Britain Grand Prix": "10",
+        "Belgium Grand Prix": "13",
+        "Hungary Grand Prix": "17",
+        "Netherlands Grand Prix": "14",
+        "Italy Grand Prix": "19",
+        "Azerbaijan Grand Prix": "18",
+        "Singapore Grand Prix": "18",
+        "Mexico Grand Prix": "18",
+        "S\u00e3o Paulo Grand Prix": "9",
+        "Las Vegas Grand Prix": "10",
+        "Qatar Grand Prix": "9",
+        "Abu Dhabi Grand Prix": "19",
+        "Bahrain Grand Prix": "5",
+        "Spain Grand Prix": "8",
+        "United States Grand Prix": "14"
+      }
+    },
+    "2026": {
+      "year": "2026",
+      "positions": {
+        "Australia Grand Prix": "14",
+        "China Grand Prix": "7",
+        "Japan Grand Prix": "7",
+        "Miami Grand Prix": "9",
+        "Canada Grand Prix": "14",
+        "Monaco Grand Prix": "9",
+        "Barcelona-Catalunya Grand Prix": "14",
+        "Austria Grand Prix": "11",
+        "Great Britain Grand Prix": "15",
+        "Belgium Grand Prix": "10",
+        "Hungary Grand Prix": "12",
+        "Netherlands Grand Prix": "11",
+        "Italy Grand Prix": "1",
+        "Spain Grand Prix": "14",
+        "Azerbaijan Grand Prix": "7",
+        "Bahrain Grand Prix (Malaysia)": "9",
+        "Singapore Grand Prix": "7",
+        "United States Grand Prix": "10",
+        "Mexico Grand Prix": "9",
+        "Brazil Grand Prix": "15",
+        "Las Vegas Grand Prix": "8",
+        "Qatar Grand Prix": "12",
+        "Abu Dhabi Grand Prix": "11"
+      }
+    }
+  },
+  "positionsGainLost": {
+    "2017": {
+      "Malaysian Grand Prix": 1,
+      "Japan Grand Prix": 4,
+      "Brazil Grand Prix": 5,
+      "Abu Dhabi Grand Prix": 1
+    },
+    "2018": {
+      "Australia Grand Prix": 2,
+      "China Grand Prix": -1,
+      "Azerbaijan Grand Prix": 5,
+      "Monaco Grand Prix": 3,
+      "Canada Grand Prix": 5,
+      "French Grand Prix": -6,
+      "Austria Grand Prix": 1,
+      "Great Britain Grand Prix": 1,
+      "German Grand Prix": 3,
+      "Hungary Grand Prix": 0,
+      "Belgium Grand Prix": 2,
+      "Italy Grand Prix": -5,
+      "Singapore Grand Prix": 2,
+      "Russian Grand Prix": -6,
+      "Japan Grand Prix": -4,
+      "Brazil Grand Prix": -3,
+      "Abu Dhabi Grand Prix": 1,
+      "Mexico Grand Prix": 5,
+      "Bahrain Grand Prix": 2,
+      "Spain Grand Prix": -7,
+      "United States Grand Prix": 1
+    },
+    "2019": {
+      "Australia Grand Prix": 6,
+      "China Grand Prix": 0,
+      "Azerbaijan Grand Prix": 3,
+      "Monaco Grand Prix": 0,
+      "Canada Grand Prix": -3,
+      "French Grand Prix": -1,
+      "Austria Grand Prix": 2,
+      "Great Britain Grand Prix": 1,
+      "German Grand Prix": -10,
+      "Hungary Grand Prix": 0,
+      "Belgium Grand Prix": 7,
+      "Italy Grand Prix": 4,
+      "Singapore Grand Prix": 4,
+      "Russian Grand Prix": -3,
+      "Japan Grand Prix": 2,
+      "Brazil Grand Prix": 5,
+      "Abu Dhabi Grand Prix": -6,
+      "Mexico Grand Prix": 1,
+      "Bahrain Grand Prix": 5,
+      "Spain Grand Prix": 0,
+      "United States Grand Prix": -6
+    },
+    "2020": {
+      "Austria Grand Prix": 5,
+      "Styrian Grand Prix": -7,
+      "Hungary Grand Prix": -10,
+      "Great Britain Grand Prix": 4,
+      "70th Anniversary Grand Prix": -4,
+      "Belgium Grand Prix": 4,
+      "Italy Grand Prix": 9,
+      "Tuscan Grand Prix": -4,
+      "Russian Grand Prix": 0,
+      "Eifel Grand Prix": 6,
+      "Portuguese Grand Prix": 4,
+      "Emilia Romagna Grand Prix": -16,
+      "Turkish Grand Prix": 2,
+      "Abu Dhabi Grand Prix": 2,
+      "Bahrain Grand Prix": -2,
+      "Spain Grand Prix": 1
+    },
+    "2021": {
+      "Emilia Romagna Grand Prix": -2,
+      "Portuguese Grand Prix": -1,
+      "Monaco Grand Prix": 0,
+      "Azerbaijan Grand Prix": 1,
+      "French Grand Prix": -1,
+      "Styrian Grand Prix": -14,
+      "Austria Grand Prix": -3,
+      "Great Britain Grand Prix": 1,
+      "Hungary Grand Prix": 0,
+      "Belgium Grand Prix": 0,
+      "Netherlands Grand Prix": 0,
+      "Italy Grand Prix": -13,
+      "Russian Grand Prix": -1,
+      "Turkish Grand Prix": -1,
+      "Mexico Grand Prix": 1,
+      "S\u00e3o Paulo Grand Prix": -2,
+      "Qatar Grand Prix": -7,
+      "Saudi Arabia Grand Prix": 0,
+      "Abu Dhabi Grand Prix": 7,
+      "Bahrain Grand Prix": -12,
+      "Spain Grand Prix": 2,
+      "United States Grand Prix": -11
+    },
+    "2022": {
+      "Saudi Arabia Grand Prix": 1,
+      "Australia Grand Prix": 2,
+      "Emilia Romagna Grand Prix": 5,
+      "Miami Grand Prix": -11,
+      "Monaco Grand Prix": 6,
+      "Azerbaijan Grand Prix": 1,
+      "Canada Grand Prix": 2,
+      "Great Britain Grand Prix": -5,
+      "Austria Grand Prix": -5,
+      "French Grand Prix": 4,
+      "Hungary Grand Prix": 7,
+      "Belgium Grand Prix": 3,
+      "Netherlands Grand Prix": 0,
+      "Italy Grand Prix": 1,
+      "Singapore Grand Prix": -3,
+      "Japan Grand Prix": -1,
+      "Mexico Grand Prix": 3,
+      "S\u00e3o Paulo Grand Prix": -2,
+      "Abu Dhabi Grand Prix": 3,
+      "Bahrain Grand Prix": -10,
+      "Spain Grand Prix": 1,
+      "United States Grand Prix": -1
+    },
+    "2023": {
+      "Saudi Arabia Grand Prix": 1,
+      "Australia Grand Prix": -4,
+      "Azerbaijan Grand Prix": 5,
+      "Miami Grand Prix": -3,
+      "Monaco Grand Prix": 0,
+      "Canada Grand Prix": 5,
+      "Austria Grand Prix": -1,
+      "Great Britain Grand Prix": -8,
+      "Hungary Grand Prix": -5,
+      "Belgium Grand Prix": 1,
+      "Netherlands Grand Prix": 9,
+      "Italy Grand Prix": 2,
+      "Singapore Grand Prix": 6,
+      "Japan Grand Prix": 2,
+      "Qatar Grand Prix": -5,
+      "Mexico Grand Prix": 0,
+      "S\u00e3o Paulo Grand Prix": 6,
+      "Las Vegas Grand Prix": -6,
+      "Abu Dhabi Grand Prix": -3,
+      "Bahrain Grand Prix": 11,
+      "Spain Grand Prix": -6,
+      "United States Grand Prix": 1
+    },
+    "2024": {
+      "Saudi Arabia Grand Prix": -2,
+      "Australia Grand Prix": 4,
+      "Japan Grand Prix": 1,
+      "China Grand Prix": 2,
+      "Miami Grand Prix": 0,
+      "Emilia Romagna Grand Prix": -1,
+      "Monaco Grand Prix": 0,
+      "Canada Grand Prix": 6,
+      "Austria Grand Prix": 3,
+      "Great Britain Grand Prix": 0,
+      "Hungary Grand Prix": 0,
+      "Belgium Grand Prix": -1,
+      "Netherlands Grand Prix": 0,
+      "Italy Grand Prix": -1,
+      "Azerbaijan Grand Prix": 3,
+      "Singapore Grand Prix": 1,
+      "Mexico Grand Prix": -2,
+      "S\u00e3o Paulo Grand Prix": 12,
+      "Las Vegas Grand Prix": -17,
+      "Qatar Grand Prix": 6,
+      "Abu Dhabi Grand Prix": -1,
+      "Bahrain Grand Prix": 2,
+      "Spain Grand Prix": -2,
+      "United States Grand Prix": -5
+    },
+    "2025": {
+      "Australia Grand Prix": -2,
+      "China Grand Prix": -4,
+      "Japan Grand Prix": -2,
+      "Saudi Arabia Grand Prix": -11,
+      "Miami Grand Prix": 5,
+      "Emilia Romagna Grand Prix": -3,
+      "Monaco Grand Prix": -2,
+      "Canada Grand Prix": 5,
+      "Austria Grand Prix": -3,
+      "Great Britain Grand Prix": 4,
+      "Belgium Grand Prix": 3,
+      "Hungary Grand Prix": -2,
+      "Netherlands Grand Prix": -3,
+      "Italy Grand Prix": 3,
+      "Azerbaijan Grand Prix": 0,
+      "Singapore Grand Prix": -1,
+      "Mexico Grand Prix": 3,
+      "S\u00e3o Paulo Grand Prix": -1,
+      "Las Vegas Grand Prix": -3,
+      "Qatar Grand Prix": -7,
+      "Abu Dhabi Grand Prix": 0,
+      "Bahrain Grand Prix": -2,
+      "Spain Grand Prix": 0,
+      "United States Grand Prix": -5
+    },
+    "2026": {
+      "Australia Grand Prix": 4,
+      "China Grand Prix": 1,
+      "Japan Grand Prix": 0,
+      "Miami Grand Prix": -12,
+      "Canada Grand Prix": 6,
+      "Monaco Grand Prix": 2,
+      "Barcelona-Catalunya Grand Prix": 7,
+      "Austria Grand Prix": -2,
+      "Great Britain Grand Prix": 5,
+      "Belgium Grand Prix": -1,
+      "Hungary Grand Prix": 0,
+      "Netherlands Grand Prix": 1,
+      "Italy Grand Prix": -6,
+      "Spain Grand Prix": 2,
+      "Azerbaijan Grand Prix": -11,
+      "Bahrain Grand Prix (Malaysia)": -7,
+      "Singapore Grand Prix": -4,
+      "United States Grand Prix": 0,
+      "Mexico Grand Prix": -8,
+      "Brazil Grand Prix": 1,
+      "Las Vegas Grand Prix": 3,
+      "Qatar Grand Prix": -2,
+      "Abu Dhabi Grand Prix": 2
+    }
+  },
+  "driverQualifyingTimes": {
+    "2017": {
+      "QualiTimes": {
+        "Malaysian Grand Prix": [
+          "1:32.547",
+          "1:32.558",
+          "N/A"
+        ],
+        "Japan Grand Prix": [
+          "1:31.317",
+          "N/A",
+          "N/A"
+        ],
+        "Brazil Grand Prix": [
+          "1:10.686",
+          "N/A",
+          "N/A"
+        ],
+        "Abu Dhabi Grand Prix": [
+          "1:39.724",
+          "N/A",
+          "N/A"
         ]
+      }
+    },
+    "2018": {
+      "QualiTimes": {
+        "Australia Grand Prix": [
+          "1:25.295",
+          "N/A",
+          "N/A"
+        ],
+        "China Grand Prix": [
+          "1:34.101",
+          "N/A",
+          "N/A"
+        ],
+        "Azerbaijan Grand Prix": [
+          "1:44.496",
+          "N/A",
+          "N/A"
+        ],
+        "Monaco Grand Prix": [
+          "1:12.941",
+          "1:12.313",
+          "1:12.221"
+        ],
+        "Canada Grand Prix": [
+          "1:13.047",
+          "N/A",
+          "N/A"
+        ],
+        "French Grand Prix": [
+          "1:32.447",
+          "1:32.460",
+          "N/A"
+        ],
+        "Austria Grand Prix": [
+          "1:05.011",
+          "1:04.874",
+          "N/A"
+        ],
+        "Great Britain Grand Prix": [
+          "1:28.399",
+          "1:28.343",
+          "N/A"
+        ],
+        "German Grand Prix": [
+          "1:13.749",
+          "N/A",
+          "N/A"
+        ],
+        "Hungary Grand Prix": [
+          "1:18.577",
+          "1:31.286",
+          "1:37.591"
+        ],
+        "Belgium Grand Prix": [
+          "1:44.221",
+          "1:43.844",
+          "N/A"
+        ],
+        "Italy Grand Prix": [
+          "1:21.834",
+          "1:21.667",
+          "1:21.350"
+        ],
+        "Singapore Grand Prix": [
+          "1:39.614",
+          "1:39.691",
+          "N/A"
+        ],
+        "Russian Grand Prix": [
+          "1:34.383",
+          "N/A",
+          "N/A"
+        ],
+        "Japan Grand Prix": [
+          "1:30.137",
+          "1:29.810",
+          "1:30.093"
+        ],
+        "Brazil Grand Prix": [
+          "1:09.046",
+          "1:08.616",
+          "1:09.029"
+        ],
+        "Abu Dhabi Grand Prix": [
+          "1:38.166",
+          "N/A",
+          "N/A"
+        ],
+        "Mexico Grand Prix": [
+          "1:16.828",
+          "N/A",
+          "N/A"
+        ],
+        "Bahrain Grand Prix": [
+          "1:30.121",
+          "1:29.836",
+          "1:29.329"
+        ],
+        "Spain Grand Prix": [
+          "1:18.550",
+          "1:18.463",
+          "N/A"
+        ],
+        "United States Grand Prix": [
+          "1:34.850",
+          "N/A",
+          "N/A"
+        ]
+      }
+    },
+    "2019": {
+      "QualiTimes": {
+        "Australia Grand Prix": [
+          "1:23.020",
+          "N/A",
+          "N/A"
+        ],
+        "China Grand Prix": [
+          "1:33.863",
+          "1:32.948",
+          "1:32.930"
+        ],
+        "Azerbaijan Grand Prix": [
+          "N/A",
+          "N/A",
+          "N/A"
+        ],
+        "Monaco Grand Prix": [
+          "1:11.740",
+          "1:11.457",
+          "1:11.041"
+        ],
+        "Canada Grand Prix": [
+          "1:12.023",
+          "1:11.196",
+          "1:11.079"
+        ],
+        "French Grand Prix": [
+          "1:31.152",
+          "1:30.421",
+          "1:30.184"
+        ],
+        "Austria Grand Prix": [
+          "1:04.412",
+          "1:03.988",
+          "1:04.199"
+        ],
+        "Great Britain Grand Prix": [
+          "1:26.273",
+          "1:26.038",
+          "1:25.590"
+        ],
+        "German Grand Prix": [
+          "1:12.991",
+          "1:12.385",
+          "1:12.522"
+        ],
+        "Hungary Grand Prix": [
+          "1:16.716",
+          "1:16.393",
+          "1:15.450"
+        ],
+        "Belgium Grand Prix": [
+          "1:46.435",
+          "N/A",
+          "N/A"
+        ],
+        "Italy Grand Prix": [
+          "1:20.508",
+          "1:21.125",
+          "N/A"
+        ],
+        "Singapore Grand Prix": [
+          "1:39.085",
+          "1:38.699",
+          "N/A"
+        ],
+        "Russian Grand Prix": [
+          "1:34.456",
+          "1:33.950",
+          "N/A"
+        ],
+        "Japan Grand Prix": [
+          "1:29.411",
+          "1:28.779",
+          "1:28.836"
+        ],
+        "Brazil Grand Prix": [
+          "1:08.909",
+          "1:08.770",
+          "1:08.837"
+        ],
+        "Abu Dhabi Grand Prix": [
+          "1:37.198",
+          "1:37.089",
+          "N/A"
+        ],
+        "Mexico Grand Prix": [
+          "1:17.065",
+          "1:16.679",
+          "1:16.586"
+        ],
+        "Bahrain Grand Prix": [
+          "1:29.900",
+          "1:29.526",
+          "N/A"
+        ],
+        "Spain Grand Prix": [
+          "1:17.862",
+          "1:16.932",
+          "1:16.708"
+        ],
+        "United States Grand Prix": [
+          "1:33.556",
+          "1:33.715",
+          "1:33.601"
+        ]
+      }
+    },
+    "2020": {
+      "QualiTimes": {
+        "Austria Grand Prix": [
+          "1:04.603",
+          "1:04.305",
+          "N/A"
+        ],
+        "Styrian Grand Prix": [
+          "1:20.192",
+          "1:18.744",
+          "1:21.028"
+        ],
+        "Hungary Grand Prix": [
+          "1:15.767",
+          "1:15.508",
+          "N/A"
+        ],
+        "Great Britain Grand Prix": [
+          "1:26.343",
+          "1:26.501",
+          "N/A"
+        ],
+        "70th Anniversary Grand Prix": [
+          "1:27.154",
+          "1:26.523",
+          "1:26.534"
+        ],
+        "Belgium Grand Prix": [
+          "1:43.262",
+          "1:42.745",
+          "N/A"
+        ],
+        "Italy Grand Prix": [
+          "1:20.145",
+          "1:19.909",
+          "1:20.177"
+        ],
+        "Tuscan Grand Prix": [
+          "1:17.125",
+          "N/A",
+          "N/A"
+        ],
+        "Russian Grand Prix": [
+          "1:33.734",
+          "1:33.139",
+          "1:33.000"
+        ],
+        "Eifel Grand Prix": [
+          "1:27.072",
+          "1:26.776",
+          "N/A"
+        ],
+        "Portuguese Grand Prix": [
+          "1:17.209",
+          "1:17.367",
+          "1:17.803"
+        ],
+        "Emilia Romagna Grand Prix": [
+          "1:15.183",
+          "1:14.681",
+          "1:14.502"
+        ],
+        "Turkish Grand Prix": [
+          "2:05.579",
+          "1:58.556",
+          "N/A"
+        ],
+        "Abu Dhabi Grand Prix": [
+          "1:36.545",
+          "1:36.282",
+          "1:36.242"
+        ],
+        "Bahrain Grand Prix": [
+          "54.207",
+          "53.941",
+          "54.154"
+        ],
+        "Spain Grand Prix": [
+          "1:17.356",
+          "1:16.800",
+          "1:17.136"
+        ]
+      }
+    },
+    "2021": {
+      "QualiTimes": {
+        "Emilia Romagna Grand Prix": [
+          "1:15.548",
+          "1:14.927",
+          "1:14.790"
+        ],
+        "Portuguese Grand Prix": [
+          "1:19.464",
+          "1:19.052",
+          "1:19.475"
+        ],
+        "Monaco Grand Prix": [
+          "1:11.560",
+          "1:11.179",
+          "1:10.900"
+        ],
+        "Azerbaijan Grand Prix": [
+          "1:42.288",
+          "1:41.932",
+          "1:41.565"
+        ],
+        "French Grand Prix": [
+          "1:31.898",
+          "1:31.353",
+          "1:30.868"
+        ],
+        "Styrian Grand Prix": [
+          "1:04.765",
+          "1:04.429",
+          "1:04.236"
+        ],
+        "Austria Grand Prix": [
+          "1:04.841",
+          "1:04.412",
+          "1:04.107"
+        ],
+        "Great Britain Grand Prix": [
+          "1:27.600",
+          "1:27.273",
+          "N/A"
+        ],
+        "Hungary Grand Prix": [
+          "1:16.874",
+          "1:16.394",
+          "1:16.483"
+        ],
+        "Belgium Grand Prix": [
+          "2:00.387",
+          "1:56.440",
+          "2:01.164"
+        ],
+        "Netherlands Grand Prix": [
+          "1:10.274",
+          "1:09.541",
+          "1:09.478"
+        ],
+        "Italy Grand Prix": [
+          "1:21.440",
+          "1:20.556",
+          "1:20.260"
+        ],
+        "Russian Grand Prix": [
+          "1:47.828",
+          "1:46.641",
+          "N/A"
+        ],
+        "Turkish Grand Prix": [
+          "1:24.704",
+          "1:23.817",
+          "1:23.326"
+        ],
+        "Mexico Grand Prix": [
+          "1:16.908",
+          "1:16.955",
+          "1:16.456"
+        ],
+        "S\u00e3o Paulo Grand Prix": [
+          "1:09.347",
+          "1:08.903",
+          "1:08.777"
+        ],
+        "Qatar Grand Prix": [
+          "1:22.535",
+          "1:21.728",
+          "1:21.640"
+        ],
+        "Saudi Arabia Grand Prix": [
+          "1:28.401",
+          "1:28.314",
+          "1:28.125"
+        ],
+        "Abu Dhabi Grand Prix": [
+          "1:23.489",
+          "1:24.043",
+          "N/A"
+        ],
+        "Bahrain Grand Prix": [
+          "1:30.848",
+          "1:30.513",
+          "1:29.809"
+        ],
+        "Spain Grand Prix": [
+          "1:18.190",
+          "1:17.982",
+          "N/A"
+        ],
+        "United States Grand Prix": [
+          "1:34.567",
+          "1:34.583",
+          "1:34.118"
+        ]
+      }
+    },
+    "2022": {
+      "QualiTimes": {
+        "Saudi Arabia Grand Prix": [
+          "1:29.891",
+          "1:29.418",
+          "1:29.254"
+        ],
+        "Australia Grand Prix": [
+          "1:19.580",
+          "1:19.226",
+          "N/A"
+        ],
+        "Emilia Romagna Grand Prix": [
+          "1:20.732",
+          "N/A",
+          "N/A"
+        ],
+        "Miami Grand Prix": [
+          "1:30.779",
+          "1:30.128",
+          "1:29.690"
+        ],
+        "Monaco Grand Prix": [
+          "1:13.660",
+          "N/A",
+          "N/A"
+        ],
+        "Azerbaijan Grand Prix": [
+          "1:43.268",
+          "1:43.129",
+          "1:42.845"
+        ],
+        "Canada Grand Prix": [
+          "1:34.492",
+          "N/A",
+          "N/A"
+        ],
+        "Great Britain Grand Prix": [
+          "1:41.680",
+          "1:43.702",
+          "N/A"
+        ],
+        "Austria Grand Prix": [
+          "1:06.589",
+          "1:06.160",
+          "N/A"
+        ],
+        "French Grand Prix": [
+          "1:33.439",
+          "N/A",
+          "N/A"
+        ],
+        "Hungary Grand Prix": [
+          "1:19.527",
+          "N/A",
+          "N/A"
+        ],
+        "Belgium Grand Prix": [
+          "1:46.183",
+          "1:45.827",
+          "N/A"
+        ],
+        "Netherlands Grand Prix": [
+          "1:11.705",
+          "1:11.512",
+          "N/A"
+        ],
+        "Italy Grand Prix": [
+          "1:22.010",
+          "1:22.062",
+          "1:22.648"
+        ],
+        "Singapore Grand Prix": [
+          "1:55.606",
+          "1:53.546",
+          "1:51.211"
+        ],
+        "Japan Grand Prix": [
+          "1:31.322",
+          "N/A",
+          "N/A"
+        ],
+        "Mexico Grand Prix": [
+          "1:20.256",
+          "1:19.672",
+          "N/A"
+        ],
+        "S\u00e3o Paulo Grand Prix": [
+          "1:14.371",
+          "1:11.675",
+          "N/A"
+        ],
+        "Abu Dhabi Grand Prix": [
+          "1:25.859",
+          "N/A",
+          "N/A"
+        ],
+        "Bahrain Grand Prix": [
+          "1:32.096",
+          "1:31.635",
+          "1:32.338"
+        ],
+        "Spain Grand Prix": [
+          "1:20.719",
+          "1:20.861",
+          "N/A"
+        ],
+        "United States Grand Prix": [
+          "1:36.577",
+          "1:36.740",
+          "N/A"
+        ]
+      }
+    },
+    "2023": {
+      "QualiTimes": {
+        "Saudi Arabia Grand Prix": [
+          "1:29.890",
+          "1:29.411",
+          "1:29.357"
+        ],
+        "Australia Grand Prix": [
+          "1:18.312",
+          "1:17.574",
+          "1:17.675"
+        ],
+        "Azerbaijan Grand Prix": [
+          "1:44.853",
+          "N/A",
+          "N/A"
+        ],
+        "Miami Grand Prix": [
+          "1:28.061",
+          "1:27.612",
+          "1:27.786"
+        ],
+        "Monaco Grand Prix": [
+          "1:13.033",
+          "1:12.169",
+          "1:11.933"
+        ],
+        "Canada Grand Prix": [
+          "1:22.886",
+          "N/A",
+          "N/A"
+        ],
+        "Austria Grand Prix": [
+          "1:05.515",
+          "1:05.308",
+          "1:05.170"
+        ],
+        "Great Britain Grand Prix": [
+          "1:29.533",
+          "1:28.751",
+          "1:27.689"
+        ],
+        "Hungary Grand Prix": [
+          "1:18.743",
+          "1:18.217",
+          "N/A"
+        ],
+        "Belgium Grand Prix": [
+          "1:59.511",
+          "1:53.671",
+          "N/A"
+        ],
+        "Netherlands Grand Prix": [
+          "1:21.735",
+          "1:20.128",
+          "N/A"
+        ],
+        "Italy Grand Prix": [
+          "1:22.545",
+          "N/A",
+          "N/A"
+        ],
+        "Singapore Grand Prix": [
+          "1:32.452",
+          "1:32.274",
+          "N/A"
+        ],
+        "Japan Grand Prix": [
+          "1:30.843",
+          "1:30.509",
+          "N/A"
+        ],
+        "Qatar Grand Prix": [
+          "1:25.566",
+          "1:24.918",
+          "1:24.553"
+        ],
+        "Mexico Grand Prix": [
+          "1:18.945",
+          "1:18.521",
+          "N/A"
+        ],
+        "S\u00e3o Paulo Grand Prix": [
+          "1:10.793",
+          "1:10.567",
+          "N/A"
+        ],
+        "Las Vegas Grand Prix": [
+          "1:34.272",
+          "1:33.494",
+          "1:33.239"
+        ],
+        "Abu Dhabi Grand Prix": [
+          "1:24.600",
+          "1:24.078",
+          "1:24.548"
+        ],
+        "Bahrain Grand Prix": [
+          "1:32.181",
+          "N/A",
+          "N/A"
+        ],
+        "Spain Grand Prix": [
+          "1:13.471",
+          "1:13.186",
+          "1:12.816"
+        ],
+        "United States Grand Prix": [
+          "1:36.158",
+          "1:35.496",
+          "1:35.089"
+        ]
+      }
+    },
+    "2024": {
+      "QualiTimes": {
+        "Saudi Arabia Grand Prix": [
+          "1:29.479",
+          "N/A",
+          "N/A"
+        ],
+        "Australia Grand Prix": [
+          "1:17.982",
+          "N/A",
+          "N/A"
+        ],
+        "Japan Grand Prix": [
+          "1:30.119",
+          "N/A",
+          "N/A"
+        ],
+        "China Grand Prix": [
+          "1:35.287",
+          "1:35.463",
+          "N/A"
+        ],
+        "Miami Grand Prix": [
+          "1:27.976",
+          "1:28.324",
+          "N/A"
+        ],
+        "Emilia Romagna Grand Prix": [
+          "1:16.015",
+          "1:16.381",
+          "N/A"
+        ],
+        "Monaco Grand Prix": [
+          "1:11.714",
+          "1:10.896",
+          "1:11.311"
+        ],
+        "Canada Grand Prix": [
+          "1:13.289",
+          "1:12.940",
+          "N/A"
+        ],
+        "Austria Grand Prix": [
+          "1:05.598",
+          "1:05.359",
+          "N/A"
+        ],
+        "Great Britain Grand Prix": [
+          "1:39.804",
+          "N/A",
+          "N/A"
+        ],
+        "Hungary Grand Prix": [
+          "1:18.166",
+          "N/A",
+          "N/A"
+        ],
+        "Belgium Grand Prix": [
+          "1:54.911",
+          "1:54.635",
+          "N/A"
+        ],
+        "Netherlands Grand Prix": [
+          "1:11.718",
+          "1:10.815",
+          "1:10.977"
+        ],
+        "Italy Grand Prix": [
+          "1:20.748",
+          "1:20.738",
+          "N/A"
+        ],
+        "Azerbaijan Grand Prix": [
+          "N/A",
+          "1:43.179",
+          "N/A"
+        ],
+        "Singapore Grand Prix": [
+          "1:31.312",
+          "N/A",
+          "N/A"
+        ],
+        "Mexico Grand Prix": [
+          "1:17.149",
+          "1:17.048",
+          "1:16.892"
+        ],
+        "S\u00e3o Paulo Grand Prix": [
+          "1:29.420",
+          "1:29.614",
+          "N/A"
+        ],
+        "Las Vegas Grand Prix": [
+          "1:33.691",
+          "1:32.879",
+          "1:32.664"
+        ],
+        "Qatar Grand Prix": [
+          "1:21.843",
+          "1:21.437",
+          "N/A"
+        ],
+        "Abu Dhabi Grand Prix": [
+          "1:23.548",
+          "1:23.086",
+          "1:22.984"
+        ],
+        "Bahrain Grand Prix": [
+          "1:30.948",
+          "N/A",
+          "N/A"
+        ],
+        "Spain Grand Prix": [
+          "1:12.651",
+          "1:12.079",
+          "1:11.857"
+        ],
+        "United States Grand Prix": [
+          "1:33.550",
+          "1:33.162",
+          "1:33.018"
+        ]
+      }
+    },
+    "2025": {
+      "QualiTimes": {
+        "Australia Grand Prix": [
+          "1:16.328",
+          "1:16.112",
+          "1:15.980"
+        ],
+        "China Grand Prix": [
+          "1:31.992",
+          "N/A",
+          "N/A"
+        ],
+        "Japan Grand Prix": [
+          "1:28.186",
+          "1:27.822",
+          "N/A"
+        ],
+        "Saudi Arabia Grand Prix": [
+          "1:28.421",
+          "1:28.025",
+          "1:28.367"
+        ],
+        "Miami Grand Prix": [
+          "N/A",
+          "N/A",
+          "N/A"
+        ],
+        "Emilia Romagna Grand Prix": [
+          "1:15.937",
+          "1:15.505",
+          "1:15.787"
+        ],
+        "Monaco Grand Prix": [
+          "1:11.994",
+          "N/A",
+          "N/A"
+        ],
+        "Canada Grand Prix": [
+          "1:12.667",
+          "N/A",
+          "N/A"
+        ],
+        "Austria Grand Prix": [
+          "1:05.054",
+          "1:04.846",
+          "1:05.649"
+        ],
+        "Great Britain Grand Prix": [
+          "1:26.328",
+          "1:25.711",
+          "1:25.785"
+        ],
+        "Belgium Grand Prix": [
+          "1:41.800",
+          "1:41.633",
+          "N/A"
+        ],
+        "Hungary Grand Prix": [
+          "1:15.966",
+          "N/A",
+          "N/A"
+        ],
+        "Netherlands Grand Prix": [
+          "1:09.894",
+          "1:09.637",
+          "N/A"
+        ],
+        "Italy Grand Prix": [
+          "1:20.103",
+          "N/A",
+          "N/A"
+        ],
+        "Azerbaijan Grand Prix": [
+          "1:43.139",
+          "N/A",
+          "N/A"
+        ],
+        "Singapore Grand Prix": [
+          "1:31.261",
+          "N/A",
+          "N/A"
+        ],
+        "Mexico Grand Prix": [
+          "1:17.546",
+          "N/A",
+          "N/A"
+        ],
+        "S\u00e3o Paulo Grand Prix": [
+          "1:09.885",
+          "1:09.857",
+          "1:10.002"
+        ],
+        "Las Vegas Grand Prix": [
+          "1:54.432",
+          "1:51.760",
+          "1:51.540"
+        ],
+        "Qatar Grand Prix": [
+          "1:20.681",
+          "1:20.324",
+          "1:20.477"
+        ],
+        "Abu Dhabi Grand Prix": [
+          "1:23.468",
+          "N/A",
+          "N/A"
+        ],
+        "Bahrain Grand Prix": [
+          "1:31.462",
+          "1:30.643",
+          "1:30.216"
+        ],
+        "Spain Grand Prix": [
+          "1:13.081",
+          "1:12.611",
+          "1:12.199"
+        ],
+        "United States Grand Prix": [
+          "1:33.599",
+          "1:33.651",
+          "N/A"
+        ]
+      }
+    },
+    "2026": {
+      "year": "2026",
+      "QualiTimes": {
+        "Australia Grand Prix": [
+          "1:21.138",
+          "1:20.501",
+          "N/A"
+        ],
+        "China Grand Prix": [
+          "1:33.788",
+          "1:33.003",
+          "1:32.873"
+        ],
+        "Japan Grand Prix": [
+          "1:30.584",
+          "1:29.874",
+          "1:29.691"
+        ],
+        "Miami Grand Prix": [
+          "1:29.914",
+          "1:29.070",
+          "1:28.810"
+        ],
+        "Canada Grand Prix": [
+          "1:14.698",
+          "1:14.187",
+          "N/A"
+        ],
+        "Monaco Grand Prix": [
+          "1:14.469",
+          "1:13.762",
+          "1:13.226"
+        ],
+        "Barcelona-Catalunya Grand Prix": [
+          "1:16.599",
+          "1:16.261",
+          "N/A"
+        ],
+        "Austria Grand Prix": [
+          "1:08.038",
+          "1:07.223",
+          "N/A"
+        ],
+        "Great Britain Grand Prix": [
+          "1:30.345",
+          "1:30.063",
+          "N/A"
+        ],
+        "Belgium Grand Prix": [
+          "1:46.679",
+          "1:46.331",
+          "N/A"
+        ],
+        "Hungary Grand Prix": [
+          "1:19.741",
+          "1:18.844",
+          "N/A"
+        ],
+        "Netherlands Grand Prix": [
+          "1:13.115",
+          "1:12.616",
+          "N/A"
+        ],
+        "Italy Grand Prix": [
+          "1:22.612",
+          "1:22.077",
+          "1:21.786"
+        ],
+        "Spain Grand Prix": [
+          "1:34.246",
+          "1:33.753",
+          "N/A"
+        ],
+        "Azerbaijan Grand Prix": [
+          "1:44.489",
+          "1:44.106",
+          "1:44.047"
+        ],
+        "Bahrain Grand Prix (Malaysia)": [
+          "1:37.174",
+          "1:36.410",
+          "1:37.210"
+        ],
+        "Singapore Grand Prix": [
+          "1:33.182",
+          "1:32.602",
+          "1:32.225"
+        ],
+        "United States Grand Prix": [
+          "1:35.969",
+          "1:35.080",
+          "N/A"
+        ],
+        "Mexico Grand Prix": [
+          "1:18.194",
+          "1:17.278",
+          "1:17.153"
+        ],
+        "Brazil Grand Prix": [
+          "1:33.449",
+          "N/A",
+          "N/A"
+        ],
+        "Las Vegas Grand Prix": [
+          "1:35.718",
+          "1:34.559",
+          "1:35.105"
+        ],
+        "Qatar Grand Prix": [
+          "1:23.675",
+          "1:23.568",
+          ""
+        ],
+        "Abu Dhabi Grand Prix": [
+          "1:25.503",
+          "1:25.169",
+          "N/A"
+        ]
+      }
+    }
+  },
+  "avgRacePositions": {
+    "2017": 13.6,
+    "2018": 12.857142857142858,
+    "2019": 9.333333333333334,
+    "2020": 10.625,
+    "2021": 9.363636363636363,
+    "2022": 12.454545454545455,
+    "2023": 10.681818181818182,
+    "2024": 12.875,
+    "2025": 14.583333333333334,
+    "2026": 11.08695652173913
+  },
+  "avgQualiPositions": {
+    "2017": 16.5,
+    "2018": 12.904761904761905,
+    "2019": 9.857142857142858,
+    "2020": 10.25,
+    "2021": 6.818181818181818,
+    "2022": 12.5,
+    "2023": 11.045454545454545,
+    "2024": 13.208333333333334,
+    "2025": 13.416666666666666,
+    "2026": 10.26086956521739
+  },
+  "rates": {
+    "wins": {
+      "2017": 0.0,
+      "2018": 0.0,
+      "2019": 0.0,
+      "2020": 0.0625,
+      "2021": 0.0,
+      "2022": 0.0,
+      "2023": 0.0,
+      "2024": 0.0,
+      "2025": 0.0,
+      "2026": 0.0
     },
     "podiums": {
-        "2017": {},
-        "2018": {},
-        "2019": {
-            "Brazil Grand Prix": "2"
-        },
-        "2020": {
-            "Italy Grand Prix": "1"
-        },
-        "2021": {
-            "Azerbaijan Grand Prix": "3"
-        },
-        "2022": {},
-        "2023": {
-            "Netherlands Grand Prix": "3"
-        },
-        "2024": {
-            "São Paulo Grand Prix": "3"
-        },
-        "2025": {},
-        "2026": {}
+      "2017": 0.0,
+      "2018": 0.0,
+      "2019": 0.047619047619047616,
+      "2020": 0.0625,
+      "2021": 0.045454545454545456,
+      "2022": 0.0,
+      "2023": 0.045454545454545456,
+      "2024": 0.041666666666666664,
+      "2025": 0.0,
+      "2026": 0.0
+    },
+    "poles": {
+      "2017": 0.0,
+      "2018": 0.0,
+      "2019": 0.0,
+      "2020": 0.0,
+      "2021": 0.0,
+      "2022": 0.0,
+      "2023": 0.0,
+      "2024": 0.0,
+      "2025": 0.0,
+      "2026": 0.043478260869565216
     },
     "DNFs": {
-        "2017": {},
-        "2018": {
-            "Australia Grand Prix": "Engine",
-            "French Grand Prix": "Collision",
-            "Russian Grand Prix": "Brakes",
-            "Abu Dhabi Grand Prix": "Engine",
-            "Spain Grand Prix": "Collision"
-        },
-        "2019": {
-            "Azerbaijan Grand Prix": "Transmission",
-            "German Grand Prix": "Collision",
-            "United States Grand Prix": "Suspension"
-        },
-        "2020": {
-            "Hungary Grand Prix": "Engine",
-            "Tuscan Grand Prix": "Collision",
-            "Emilia Romagna Grand Prix": "Water pressure"
-        },
-        "2021": {
-            "Styrian Grand Prix": "Collision",
-            "Italy Grand Prix": "Suspension",
-            "Bahrain Grand Prix": "Retired",
-            "United States Grand Prix": "Suspension"
-        },
-        "2022": {
-            "Miami Grand Prix": "Suspension",
-            "Great Britain Grand Prix": "Collision damage",
-            "Bahrain Grand Prix": "Power Unit"
-        },
-        "2023": {
-            "Australia Grand Prix": "Retired",
-            "Great Britain Grand Prix": "Retired",
-            "Hungary Grand Prix": "Retired"
-        },
-        "2024": {
-            "Saudi Arabia Grand Prix": "Retired",
-            "Australia Grand Prix": "Lapped",
-            "Japan Grand Prix": "Lapped",
-            "Emilia Romagna Grand Prix": "Lapped",
-            "Monaco Grand Prix": "Lapped",
-            "Great Britain Grand Prix": "Did not start",
-            "Hungary Grand Prix": "Retired",
-            "Netherlands Grand Prix": "Lapped",
-            "Italy Grand Prix": "Lapped",
-            "Singapore Grand Prix": "Lapped",
-            "Mexico Grand Prix": "Lapped",
-            "Las Vegas Grand Prix": "Retired",
-            "Bahrain Grand Prix": "Lapped"
-        },
-        "2025": {
-            "Saudi Arabia Grand Prix": "Retired",
-            "Monaco Grand Prix": "Retired",
-            "Canada Grand Prix": "Lapped",
-            "Austria Grand Prix": "Lapped",
-            "Hungary Grand Prix": "Lapped",
-            "Italy Grand Prix": "Lapped",
-            "Azerbaijan Grand Prix": "Lapped",
-            "Singapore Grand Prix": "Lapped",
-            "Mexico Grand Prix": "Lapped",
-            "Qatar Grand Prix": "Lapped",
-            "Abu Dhabi Grand Prix": "Lapped",
-            "United States Grand Prix": "Lapped"
-        },
-        "2026": {}
-    },
-    "fastLaps": {
-        "2017": {
-            "Malaysian Grand Prix": "1:37.170",
-            "Japan Grand Prix": "1:34.533",
-            "Brazil Grand Prix": "1:13.323",
-            "Abu Dhabi Grand Prix": "1:43.844",
-            "Mexico Grand Prix": "1:20.859"
-        },
-        "2018": {
-            "Australia Grand Prix": "1:30.649",
-            "China Grand Prix": "1:38.367",
-            "Azerbaijan Grand Prix": "1:48.035",
-            "Monaco Grand Prix": "1:17.099",
-            "Canada Grand Prix": "1:15.699",
-            "French Grand Prix": -1,
-            "Austria Grand Prix": "1:09.295",
-            "Great Britain Grand Prix": "1:33.465",
-            "German Grand Prix": "1:17.762",
-            "Hungary Grand Prix": "1:21.685",
-            "Belgium Grand Prix": "1:48.588",
-            "Italy Grand Prix": "1:24.059",
-            "Singapore Grand Prix": "1:46.063",
-            "Russian Grand Prix": "1:44.071",
-            "Japan Grand Prix": "1:34.133",
-            "Brazil Grand Prix": "1:13.822",
-            "Abu Dhabi Grand Prix": "1:43.988",
-            "Mexico Grand Prix": "1:22.755",
-            "Bahrain Grand Prix": "1:34.863",
-            "Spain Grand Prix": -1,
-            "United States Grand Prix": "1:40.098"
-        },
-        "2019": {
-            "Australia Grand Prix": "1:27.229",
-            "China Grand Prix": "1:34.742",
-            "Azerbaijan Grand Prix": "1:45.712",
-            "Monaco Grand Prix": "1:14.279",
-            "Canada Grand Prix": "1:16.157",
-            "French Grand Prix": "1:35.197",
-            "Austria Grand Prix": "1:08.790",
-            "Great Britain Grand Prix": "1:29.544",
-            "German Grand Prix": "1:17.495",
-            "Hungary Grand Prix": "1:21.045",
-            "Belgium Grand Prix": "1:49.700",
-            "Italy Grand Prix": "1:23.885",
-            "Singapore Grand Prix": "1:45.769",
-            "Russian Grand Prix": "1:38.606",
-            "Japan Grand Prix": "1:35.321",
-            "Brazil Grand Prix": "1:12.425",
-            "Abu Dhabi Grand Prix": "1:42.414",
-            "Mexico Grand Prix": "1:19.530",
-            "Bahrain Grand Prix": "1:35.291",
-            "Spain Grand Prix": "1:20.536",
-            "United States Grand Prix": "1:40.850"
-        },
-        "2020": {
-            "Austria Grand Prix": "1:09.025",
-            "Styrian Grand Prix": "1:07.827",
-            "Hungary Grand Prix": "1:23.939",
-            "Great Britain Grand Prix": "1:29.603",
-            "70th Anniversary Grand Prix": "1:30.092",
-            "Belgium Grand Prix": "1:47.839",
-            "Italy Grand Prix": "1:24.037",
-            "Tuscan Grand Prix": -1,
-            "Russian Grand Prix": "1:37.231",
-            "Eifel Grand Prix": "1:30.110",
-            "Portuguese Grand Prix": "1:20.551",
-            "Emilia Romagna Grand Prix": "1:20.403",
-            "Turkish Grand Prix": "1:39.586",
-            "Abu Dhabi Grand Prix": "1:42.474",
-            "Bahrain Grand Prix": "57.220",
-            "Spain Grand Prix": "1:22.543"
-        },
-        "2021": {
-            "Emilia Romagna Grand Prix": "1:18.994",
-            "Portuguese Grand Prix": "1:22.014",
-            "Monaco Grand Prix": "1:15.412",
-            "Azerbaijan Grand Prix": "1:45.220",
-            "French Grand Prix": "1:38.103",
-            "Styrian Grand Prix": -1,
-            "Austria Grand Prix": "1:08.146",
-            "Great Britain Grand Prix": "1:30.266",
-            "Hungary Grand Prix": "1:18.394",
-            "Belgium Grand Prix": -1,
-            "Netherlands Grand Prix": "1:14.818",
-            "Italy Grand Prix": "1:29.005",
-            "Russian Grand Prix": "1:38.279",
-            "Turkish Grand Prix": "1:32.814",
-            "Mexico Grand Prix": "1:20.510",
-            "São Paulo Grand Prix": "1:13.227",
-            "Qatar Grand Prix": "1:27.019",
-            "Saudi Arabia Grand Prix": "1:32.297",
-            "Abu Dhabi Grand Prix": "1:27.342",
-            "Bahrain Grand Prix": "1:34.090",
-            "Spain Grand Prix": "1:21.375",
-            "United States Grand Prix": "1:42.015"
-        },
-        "2022": {
-            "Saudi Arabia Grand Prix": "1:33.468",
-            "Australia Grand Prix": "1:22.731",
-            "Emilia Romagna Grand Prix": "1:21.713",
-            "Miami Grand Prix": "1:34.487",
-            "Monaco Grand Prix": "1:17.344",
-            "Azerbaijan Grand Prix": "1:48.519",
-            "Canada Grand Prix": "1:17.810",
-            "Great Britain Grand Prix": "1:34.614",
-            "Austria Grand Prix": "1:10.104",
-            "French Grand Prix": "1:38.786",
-            "Hungary Grand Prix": "1:23.199",
-            "Belgium Grand Prix": "1:53.002",
-            "Netherlands Grand Prix": "1:15.165",
-            "Italy Grand Prix": "1:26.718",
-            "Singapore Grand Prix": "1:50.569",
-            "Japan Grand Prix": "1:46.545",
-            "Mexico Grand Prix": "1:22.277",
-            "São Paulo Grand Prix": "1:15.327",
-            "Abu Dhabi Grand Prix": "1:31.081",
-            "Bahrain Grand Prix": "1:37.324",
-            "Spain Grand Prix": "1:26.987",
-            "United States Grand Prix": "1:42.320"
-        },
-        "2023": {
-            "Saudi Arabia Grand Prix": "1:33.392",
-            "Australia Grand Prix": "1:20.995",
-            "Azerbaijan Grand Prix": "1:45.540",
-            "Miami Grand Prix": "1:31.971",
-            "Monaco Grand Prix": "1:15.831",
-            "Canada Grand Prix": "1:16.425",
-            "Austria Grand Prix": "1:09.046",
-            "Great Britain Grand Prix": "1:31.539",
-            "Hungary Grand Prix": -1,
-            "Belgium Grand Prix": "1:50.911",
-            "Netherlands Grand Prix": "1:14.441",
-            "Italy Grand Prix": "1:25.758",
-            "Singapore Grand Prix": "1:38.277",
-            "Japan Grand Prix": "1:36.371",
-            "Qatar Grand Prix": "1:26.310",
-            "Mexico Grand Prix": "1:23.230",
-            "São Paulo Grand Prix": "1:14.521",
-            "Las Vegas Grand Prix": "1:36.913",
-            "Abu Dhabi Grand Prix": "1:29.016",
-            "Bahrain Grand Prix": "1:35.068",
-            "Spain Grand Prix": "1:18.375",
-            "United States Grand Prix": "1:40.412"
-        },
-        "2024": {
-            "Saudi Arabia Grand Prix": -1,
-            "Australia Grand Prix": "1:21.090",
-            "Japan Grand Prix": "1:36.642",
-            "China Grand Prix": "1:39.198",
-            "Miami Grand Prix": "1:32.055",
-            "Emilia Romagna Grand Prix": "1:21.371",
-            "Monaco Grand Prix": "1:15.625",
-            "Canada Grand Prix": "1:17.013",
-            "Austria Grand Prix": "1:09.609",
-            "Great Britain Grand Prix": -1,
-            "Hungary Grand Prix": "1:23.340",
-            "Belgium Grand Prix": "1:47.418",
-            "Netherlands Grand Prix": "1:14.855",
-            "Italy Grand Prix": "1:23.755",
-            "Azerbaijan Grand Prix": "1:48.018",
-            "Singapore Grand Prix": "1:36.927",
-            "Mexico Grand Prix": "1:21.274",
-            "São Paulo Grand Prix": "1:21.645",
-            "Las Vegas Grand Prix": "1:38.314",
-            "Qatar Grand Prix": "1:23.705",
-            "Abu Dhabi Grand Prix": "1:29.251",
-            "Bahrain Grand Prix": "1:34.805",
-            "Spain Grand Prix": "1:19.045",
-            "United States Grand Prix": "1:38.311"
-        },
-        "2025": {
-            "Australia Grand Prix": "1:25.020",
-            "China Grand Prix": -1,
-            "Japan Grand Prix": "1:31.820",
-            "Saudi Arabia Grand Prix": -1,
-            "Miami Grand Prix": "1:31.159",
-            "Emilia Romagna Grand Prix": "1:20.398",
-            "Monaco Grand Prix": "1:18.054",
-            "Canada Grand Prix": "1:14.993",
-            "Austria Grand Prix": "1:10.151",
-            "Great Britain Grand Prix": "1:30.751",
-            "Belgium Grand Prix": "1:47.177",
-            "Hungary Grand Prix": "1:21.433",
-            "Netherlands Grand Prix": "1:15.248",
-            "Italy Grand Prix": "1:22.185",
-            "Azerbaijan Grand Prix": "1:45.492",
-            "Singapore Grand Prix": "1:34.573",
-            "Mexico Grand Prix": "1:22.271",
-            "São Paulo Grand Prix": "1:13.736",
-            "Las Vegas Grand Prix": "1:35.674",
-            "Qatar Grand Prix": "1:25.376",
-            "Abu Dhabi Grand Prix": "1:27.767",
-            "Bahrain Grand Prix": "1:36.531",
-            "Spain Grand Prix": "1:17.896",
-            "United States Grand Prix": "1:39.270"
-        },
-        "2026": {
-            "Australia Grand Prix": "1:24.486",
-            "China Grand Prix": "1:36.505",
-            "Japan Grand Prix": "1:33.691",
-            "Miami Grand Prix": "1:34.856",
-            "Canada Grand Prix": "1:15.390",
-            "Monaco Grand Prix": "1:15.497",
-            "Barcelona-Catalunya Grand Prix": "1:21.960",
-            "Austria Grand Prix": "1:11.466",
-            "Great Britain Grand Prix": "1:34.179",
-            "Belgium Grand Prix": "1:51.101",
-            "Hungary Grand Prix": "1:22.871",
-            "Netherlands Grand Prix": "1:16.220",
-            "Italy Grand Prix": "1:24.927",
-            "Spain Grand Prix": "1:38.141",
-            "Azerbaijan Grand Prix": "1:47.822",
-            "Bahrain Grand Prix (Malaysia)": "1:41.514",
-            "Singapore Grand Prix": "1:37.390",
-            "United States Grand Prix": "1:40.193",
-            "Mexico Grand Prix": "1:20.754",
-            "Brazil Grand Prix": "1:14.462",
-            "Las Vegas Grand Prix": "1:36.057",
-            "Qatar Grand Prix": "1:27.292",
-            "Abu Dhabi Grand Prix": "1:30.027"
-        }
-    },
-    "finalStandings": {
-        "2017": {
-            "year": "2017",
-            "position": "21",
-            "points": "0"
-        },
-        "2018": {
-            "year": "2018",
-            "position": "15",
-            "points": "29"
-        },
-        "2019": {
-            "year": "2019",
-            "position": "7",
-            "points": "95"
-        },
-        "2020": {
-            "year": "2020",
-            "position": "10",
-            "points": "75"
-        },
-        "2021": {
-            "year": "2021",
-            "position": "9",
-            "points": "110"
-        },
-        "2022": {
-            "year": "2022",
-            "position": "14",
-            "points": "23"
-        },
-        "2023": {
-            "year": "2023",
-            "position": "11",
-            "points": "62"
-        },
-        "2024": {
-            "year": "2024",
-            "position": "10",
-            "points": "42"
-        },
-        "2025": {
-            "year": "2025",
-            "position": "18",
-            "points": "22"
-        },
-        "2026": {
-            "year": "2026",
-            "position": "10",
-            "points": "54"
-        }
-    },
-    "posAfterRace": {
-        "2017": {
-            "year": "2017",
-            "pos": {
-                "Malaysian Grand Prix": {
-                    "points": 0
-                },
-                "Japan Grand Prix": {
-                    "points": 0
-                },
-                "Brazil Grand Prix": {
-                    "points": 0
-                },
-                "Abu Dhabi Grand Prix": {
-                    "points": 0
-                },
-                "Mexico Grand Prix": {
-                    "points": 0
-                }
-            }
-        },
-        "2018": {
-            "year": "2018",
-            "pos": {
-                "Australia Grand Prix": {
-                    "points": 0
-                },
-                "China Grand Prix": {
-                    "points": 12
-                },
-                "Azerbaijan Grand Prix": {
-                    "points": 12
-                },
-                "Monaco Grand Prix": {
-                    "points": 18
-                },
-                "Canada Grand Prix": {
-                    "points": 18
-                },
-                "French Grand Prix": {
-                    "points": 18
-                },
-                "Austria Grand Prix": {
-                    "points": 18
-                },
-                "Great Britain Grand Prix": {
-                    "points": 18
-                },
-                "German Grand Prix": {
-                    "points": 18
-                },
-                "Hungary Grand Prix": {
-                    "points": 26
-                },
-                "Belgium Grand Prix": {
-                    "points": 28
-                },
-                "Italy Grand Prix": {
-                    "points": 28
-                },
-                "Singapore Grand Prix": {
-                    "points": 28
-                },
-                "Russian Grand Prix": {
-                    "points": 28
-                },
-                "Japan Grand Prix": {
-                    "points": 28
-                },
-                "Brazil Grand Prix": {
-                    "points": 29
-                },
-                "Abu Dhabi Grand Prix": {
-                    "points": 29
-                },
-                "Mexico Grand Prix": {
-                    "points": 29
-                },
-                "Bahrain Grand Prix": {
-                    "points": 12
-                },
-                "Spain Grand Prix": {
-                    "points": 12
-                },
-                "United States Grand Prix": {
-                    "points": 28
-                }
-            }
-        },
-        "2019": {
-            "year": "2019",
-            "pos": {
-                "Australia Grand Prix": {
-                    "points": 0
-                },
-                "China Grand Prix": {
-                    "points": 13
-                },
-                "Azerbaijan Grand Prix": {
-                    "points": 13
-                },
-                "Monaco Grand Prix": {
-                    "points": 32
-                },
-                "Canada Grand Prix": {
-                    "points": 36
-                },
-                "French Grand Prix": {
-                    "points": 37
-                },
-                "Austria Grand Prix": {
-                    "points": 43
-                },
-                "Great Britain Grand Prix": {
-                    "points": 55
-                },
-                "German Grand Prix": {
-                    "points": 55
-                },
-                "Hungary Grand Prix": {
-                    "points": 63
-                },
-                "Belgium Grand Prix": {
-                    "points": 65
-                },
-                "Italy Grand Prix": {
-                    "points": 65
-                },
-                "Singapore Grand Prix": {
-                    "points": 69
-                },
-                "Russian Grand Prix": {
-                    "points": 69
-                },
-                "Japan Grand Prix": {
-                    "points": 75
-                },
-                "Brazil Grand Prix": {
-                    "points": 95
-                },
-                "Abu Dhabi Grand Prix": {
-                    "points": 95
-                },
-                "Mexico Grand Prix": {
-                    "points": 77
-                },
-                "Bahrain Grand Prix": {
-                    "points": 4
-                },
-                "Spain Grand Prix": {
-                    "points": 21
-                },
-                "United States Grand Prix": {
-                    "points": 77
-                }
-            }
-        },
-        "2020": {
-            "year": "2020",
-            "pos": {
-                "Austria Grand Prix": {
-                    "points": 6
-                },
-                "Styrian Grand Prix": {
-                    "points": 6
-                },
-                "Hungary Grand Prix": {
-                    "points": 6
-                },
-                "Great Britain Grand Prix": {
-                    "points": 12
-                },
-                "70th Anniversary Grand Prix": {
-                    "points": 12
-                },
-                "Belgium Grand Prix": {
-                    "points": 18
-                },
-                "Italy Grand Prix": {
-                    "points": 43
-                },
-                "Tuscan Grand Prix": {
-                    "points": 43
-                },
-                "Russian Grand Prix": {
-                    "points": 45
-                },
-                "Eifel Grand Prix": {
-                    "points": 53
-                },
-                "Portuguese Grand Prix": {
-                    "points": 63
-                },
-                "Emilia Romagna Grand Prix": {
-                    "points": 63
-                },
-                "Turkish Grand Prix": {
-                    "points": 63
-                },
-                "Abu Dhabi Grand Prix": {
-                    "points": 75
-                },
-                "Bahrain Grand Prix": {
-                    "points": 71
-                },
-                "Spain Grand Prix": {
-                    "points": 14
-                }
-            }
-        },
-        "2021": {
-            "year": "2021",
-            "pos": {
-                "Emilia Romagna Grand Prix": {
-                    "points": 6
-                },
-                "Portuguese Grand Prix": {
-                    "points": 7
-                },
-                "Monaco Grand Prix": {
-                    "points": 16
-                },
-                "Azerbaijan Grand Prix": {
-                    "points": 31
-                },
-                "French Grand Prix": {
-                    "points": 37
-                },
-                "Styrian Grand Prix": {
-                    "points": 37
-                },
-                "Austria Grand Prix": {
-                    "points": 39
-                },
-                "Great Britain Grand Prix": {
-                    "points": 39
-                },
-                "Hungary Grand Prix": {
-                    "points": 50
-                },
-                "Belgium Grand Prix": {
-                    "points": 54
-                },
-                "Netherlands Grand Prix": {
-                    "points": 66
-                },
-                "Italy Grand Prix": {
-                    "points": 66
-                },
-                "Russian Grand Prix": {
-                    "points": 66
-                },
-                "Turkish Grand Prix": {
-                    "points": 74
-                },
-                "Mexico Grand Prix": {
-                    "points": 86
-                },
-                "São Paulo Grand Prix": {
-                    "points": 92
-                },
-                "Qatar Grand Prix": {
-                    "points": 92
-                },
-                "Saudi Arabia Grand Prix": {
-                    "points": 100
-                },
-                "Abu Dhabi Grand Prix": {
-                    "points": 110
-                },
-                "Bahrain Grand Prix": {
-                    "points": 0
-                },
-                "Spain Grand Prix": {
-                    "points": 8
-                },
-                "United States Grand Prix": {
-                    "points": 74
-                }
-            }
-        },
-        "2022": {
-            "year": "2022",
-            "pos": {
-                "Saudi Arabia Grand Prix": {
-                    "points": 4
-                },
-                "Australia Grand Prix": {
-                    "points": 6
-                },
-                "Emilia Romagna Grand Prix": {
-                    "points": 6
-                },
-                "Miami Grand Prix": {
-                    "points": 6
-                },
-                "Monaco Grand Prix": {
-                    "points": 6
-                },
-                "Azerbaijan Grand Prix": {
-                    "points": 16
-                },
-                "Canada Grand Prix": {
-                    "points": 16
-                },
-                "Great Britain Grand Prix": {
-                    "points": 16
-                },
-                "Austria Grand Prix": {
-                    "points": 16
-                },
-                "French Grand Prix": {
-                    "points": 16
-                },
-                "Hungary Grand Prix": {
-                    "points": 16
-                },
-                "Belgium Grand Prix": {
-                    "points": 18
-                },
-                "Netherlands Grand Prix": {
-                    "points": 18
-                },
-                "Italy Grand Prix": {
-                    "points": 22
-                },
-                "Singapore Grand Prix": {
-                    "points": 23
-                },
-                "Japan Grand Prix": {
-                    "points": 23
-                },
-                "Mexico Grand Prix": {
-                    "points": 23
-                },
-                "São Paulo Grand Prix": {
-                    "points": 23
-                },
-                "Abu Dhabi Grand Prix": {
-                    "points": 23
-                },
-                "Bahrain Grand Prix": {
-                    "points": 0
-                },
-                "Spain Grand Prix": {
-                    "points": 6
-                },
-                "United States Grand Prix": {
-                    "points": 23
-                }
-            }
-        },
-        "2023": {
-            "year": "2023",
-            "pos": {
-                "Saudi Arabia Grand Prix": {
-                    "points": 4
-                },
-                "Australia Grand Prix": {
-                    "points": 4
-                },
-                "Azerbaijan Grand Prix": {
-                    "points": 4
-                },
-                "Miami Grand Prix": {
-                    "points": 8
-                },
-                "Monaco Grand Prix": {
-                    "points": 14
-                },
-                "Canada Grand Prix": {
-                    "points": 15
-                },
-                "Austria Grand Prix": {
-                    "points": 16
-                },
-                "Great Britain Grand Prix": {
-                    "points": 16
-                },
-                "Hungary Grand Prix": {
-                    "points": 16
-                },
-                "Belgium Grand Prix": {
-                    "points": 16
-                },
-                "Netherlands Grand Prix": {
-                    "points": 31
-                },
-                "Italy Grand Prix": {
-                    "points": 31
-                },
-                "Singapore Grand Prix": {
-                    "points": 39
-                },
-                "Japan Grand Prix": {
-                    "points": 40
-                },
-                "Qatar Grand Prix": {
-                    "points": 40
-                },
-                "Mexico Grand Prix": {
-                    "points": 48
-                },
-                "São Paulo Grand Prix": {
-                    "points": 54
-                },
-                "Las Vegas Grand Prix": {
-                    "points": 54
-                },
-                "Abu Dhabi Grand Prix": {
-                    "points": 54
-                },
-                "Bahrain Grand Prix": {
-                    "points": 2
-                },
-                "Spain Grand Prix": {
-                    "points": 15
-                },
-                "United States Grand Prix": {
-                    "points": 48
-                }
-            }
-        },
-        "2024": {
-            "year": "2024",
-            "pos": {
-                "Saudi Arabia Grand Prix": {
-                    "points": 0
-                },
-                "Australia Grand Prix": {
-                    "points": 0
-                },
-                "Japan Grand Prix": {
-                    "points": 0
-                },
-                "China Grand Prix": {
-                    "points": 0
-                },
-                "Miami Grand Prix": {
-                    "points": 0
-                },
-                "Emilia Romagna Grand Prix": {
-                    "points": 0
-                },
-                "Monaco Grand Prix": {
-                    "points": 1
-                },
-                "Canada Grand Prix": {
-                    "points": 3
-                },
-                "Austria Grand Prix": {
-                    "points": 6
-                },
-                "Great Britain Grand Prix": {
-                    "points": 6
-                },
-                "Hungary Grand Prix": {
-                    "points": 6
-                },
-                "Belgium Grand Prix": {
-                    "points": 6
-                },
-                "Netherlands Grand Prix": {
-                    "points": 8
-                },
-                "Italy Grand Prix": {
-                    "points": 8
-                },
-                "Azerbaijan Grand Prix": {
-                    "points": 8
-                },
-                "Singapore Grand Prix": {
-                    "points": 8
-                },
-                "Mexico Grand Prix": {
-                    "points": 9
-                },
-                "São Paulo Grand Prix": {
-                    "points": 24
-                },
-                "Las Vegas Grand Prix": {
-                    "points": 24
-                },
-                "Qatar Grand Prix": {
-                    "points": 34
-                },
-                "Abu Dhabi Grand Prix": {
-                    "points": 40
-                },
-                "Bahrain Grand Prix": {
-                    "points": 0
-                },
-                "Spain Grand Prix": {
-                    "points": 5
-                },
-                "United States Grand Prix": {
-                    "points": 8
-                }
-            }
-        },
-        "2025": {
-            "year": "2025",
-            "pos": {
-                "Australia Grand Prix": {
-                    "points": 0
-                },
-                "China Grand Prix": {
-                    "points": 0
-                },
-                "Japan Grand Prix": {
-                    "points": 0
-                },
-                "Saudi Arabia Grand Prix": {
-                    "points": 6
-                },
-                "Miami Grand Prix": {
-                    "points": 6
-                },
-                "Emilia Romagna Grand Prix": {
-                    "points": 6
-                },
-                "Monaco Grand Prix": {
-                    "points": 6
-                },
-                "Canada Grand Prix": {
-                    "points": 10
-                },
-                "Austria Grand Prix": {
-                    "points": 10
-                },
-                "Great Britain Grand Prix": {
-                    "points": 18
-                },
-                "Belgium Grand Prix": {
-                    "points": 19
-                },
-                "Hungary Grand Prix": {
-                    "points": 19
-                },
-                "Netherlands Grand Prix": {
-                    "points": 19
-                },
-                "Italy Grand Prix": {
-                    "points": 19
-                },
-                "Azerbaijan Grand Prix": {
-                    "points": 19
-                },
-                "Singapore Grand Prix": {
-                    "points": 19
-                },
-                "Mexico Grand Prix": {
-                    "points": 19
-                },
-                "São Paulo Grand Prix": {
-                    "points": 20
-                },
-                "Las Vegas Grand Prix": {
-                    "points": 20
-                },
-                "Qatar Grand Prix": {
-                    "points": 20
-                },
-                "Abu Dhabi Grand Prix": {
-                    "points": 20
-                },
-                "Bahrain Grand Prix": {
-                    "points": 6
-                },
-                "Spain Grand Prix": {
-                    "points": 10
-                },
-                "United States Grand Prix": {
-                    "points": 19
-                }
-            }
-        },
-        "2026": {
-            "year": "2026",
-            "pos": {
-                "Australia Grand Prix": {
-                    "points": 1
-                },
-                "China Grand Prix": {
-                    "points": 9
-                },
-                "Japan Grand Prix": {
-                    "points": 15
-                },
-                "Miami Grand Prix": {
-                    "points": 16
-                },
-                "Canada Grand Prix": {
-                    "points": 20
-                },
-                "Monaco Grand Prix": {
-                    "points": 26
-                },
-                "Barcelona-Catalunya Grand Prix": {
-                    "points": 32
-                },
-                "Austria Grand Prix": {
-                    "points": 32
-                },
-                "Great Britain Grand Prix": {
-                    "points": 33
-                },
-                "Belgium Grand Prix": {
-                    "points": 33
-                },
-                "Hungary Grand Prix": {
-                    "points": 33
-                },
-                "Netherlands Grand Prix": {
-                    "points": 35
-                },
-                "Italy Grand Prix": {
-                    "points": 41
-                },
-                "Spain Grand Prix": {
-                    "points": 41
-                },
-                "Azerbaijan Grand Prix": {
-                    "points": 41
-                },
-                "Bahrain Grand Prix (Malaysia)": {
-                    "points": 41
-                },
-                "Singapore Grand Prix": {
-                    "points": 41
-                },
-                "United States Grand Prix": {
-                    "points": 42
-                },
-                "Mexico Grand Prix": {
-                    "points": 42
-                },
-                "Brazil Grand Prix": {
-                    "points": 42
-                },
-                "Las Vegas Grand Prix": {
-                    "points": 52
-                },
-                "Qatar Grand Prix": {
-                    "points": 52
-                },
-                "Abu Dhabi Grand Prix": {
-                    "points": 54
-                }
-            }
-        }
-    },
-    "racePosition": {
-        "2017": {
-            "positions": {
-                "Malaysian Grand Prix": "14",
-                "Japan Grand Prix": "13",
-                "Brazil Grand Prix": "12",
-                "Abu Dhabi Grand Prix": "16",
-                "Mexico Grand Prix": "13"
-            }
-        },
-        "2018": {
-            "positions": {
-                "Australia Grand Prix": "18",
-                "China Grand Prix": "18",
-                "Azerbaijan Grand Prix": "12",
-                "Monaco Grand Prix": "7",
-                "Canada Grand Prix": "11",
-                "French Grand Prix": "20",
-                "Austria Grand Prix": "11",
-                "Great Britain Grand Prix": "13",
-                "German Grand Prix": "14",
-                "Hungary Grand Prix": "6",
-                "Belgium Grand Prix": "9",
-                "Italy Grand Prix": "14",
-                "Singapore Grand Prix": "13",
-                "Russian Grand Prix": "19",
-                "Japan Grand Prix": "11",
-                "Brazil Grand Prix": "13",
-                "Abu Dhabi Grand Prix": "16",
-                "Mexico Grand Prix": "10",
-                "Bahrain Grand Prix": "4",
-                "Spain Grand Prix": "19",
-                "United States Grand Prix": "12"
-            }
-        },
-        "2019": {
-            "positions": {
-                "Australia Grand Prix": "11",
-                "China Grand Prix": "6",
-                "Azerbaijan Grand Prix": "17",
-                "Monaco Grand Prix": "5",
-                "Canada Grand Prix": "8",
-                "French Grand Prix": "10",
-                "Austria Grand Prix": "7",
-                "Great Britain Grand Prix": "4",
-                "German Grand Prix": "14",
-                "Hungary Grand Prix": "6",
-                "Belgium Grand Prix": "9",
-                "Italy Grand Prix": "11",
-                "Singapore Grand Prix": "8",
-                "Russian Grand Prix": "14",
-                "Japan Grand Prix": "7",
-                "Brazil Grand Prix": "2",
-                "Abu Dhabi Grand Prix": "18",
-                "Mexico Grand Prix": "9",
-                "Bahrain Grand Prix": "8",
-                "Spain Grand Prix": "6",
-                "United States Grand Prix": "16"
-            }
-        },
-        "2020": {
-            "positions": {
-                "Austria Grand Prix": "7",
-                "Styrian Grand Prix": "15",
-                "Hungary Grand Prix": "20",
-                "Great Britain Grand Prix": "7",
-                "70th Anniversary Grand Prix": "11",
-                "Belgium Grand Prix": "8",
-                "Italy Grand Prix": "1",
-                "Tuscan Grand Prix": "20",
-                "Russian Grand Prix": "9",
-                "Eifel Grand Prix": "6",
-                "Portuguese Grand Prix": "5",
-                "Emilia Romagna Grand Prix": "20",
-                "Turkish Grand Prix": "13",
-                "Abu Dhabi Grand Prix": "8",
-                "Bahrain Grand Prix": "11",
-                "Spain Grand Prix": "9"
-            }
-        },
-        "2021": {
-            "positions": {
-                "Emilia Romagna Grand Prix": "7",
-                "Portuguese Grand Prix": "10",
-                "Monaco Grand Prix": "6",
-                "Azerbaijan Grand Prix": "3",
-                "French Grand Prix": "7",
-                "Styrian Grand Prix": "20",
-                "Austria Grand Prix": "9",
-                "Great Britain Grand Prix": "11",
-                "Hungary Grand Prix": "5",
-                "Belgium Grand Prix": "6",
-                "Netherlands Grand Prix": "4",
-                "Italy Grand Prix": "19",
-                "Russian Grand Prix": "13",
-                "Turkish Grand Prix": "6",
-                "Mexico Grand Prix": "4",
-                "São Paulo Grand Prix": "7",
-                "Qatar Grand Prix": "11",
-                "Saudi Arabia Grand Prix": "6",
-                "Abu Dhabi Grand Prix": "5",
-                "Bahrain Grand Prix": "17",
-                "Spain Grand Prix": "10",
-                "United States Grand Prix": "20"
-            }
-        },
-        "2022": {
-            "positions": {
-                "Saudi Arabia Grand Prix": "8",
-                "Australia Grand Prix": "9",
-                "Emilia Romagna Grand Prix": "12",
-                "Miami Grand Prix": "18",
-                "Monaco Grand Prix": "11",
-                "Azerbaijan Grand Prix": "5",
-                "Canada Grand Prix": "14",
-                "Great Britain Grand Prix": "16",
-                "Austria Grand Prix": "15",
-                "French Grand Prix": "12",
-                "Hungary Grand Prix": "12",
-                "Belgium Grand Prix": "9",
-                "Netherlands Grand Prix": "11",
-                "Italy Grand Prix": "8",
-                "Singapore Grand Prix": "10",
-                "Japan Grand Prix": "18",
-                "Mexico Grand Prix": "11",
-                "São Paulo Grand Prix": "14",
-                "Abu Dhabi Grand Prix": "14",
-                "Bahrain Grand Prix": "20",
-                "Spain Grand Prix": "13",
-                "United States Grand Prix": "14"
-            }
-        },
-        "2023": {
-            "positions": {
-                "Saudi Arabia Grand Prix": "9",
-                "Australia Grand Prix": "13",
-                "Azerbaijan Grand Prix": "14",
-                "Miami Grand Prix": "8",
-                "Monaco Grand Prix": "7",
-                "Canada Grand Prix": "12",
-                "Austria Grand Prix": "10",
-                "Great Britain Grand Prix": "18",
-                "Hungary Grand Prix": "20",
-                "Belgium Grand Prix": "11",
-                "Netherlands Grand Prix": "3",
-                "Italy Grand Prix": "15",
-                "Singapore Grand Prix": "6",
-                "Japan Grand Prix": "10",
-                "Qatar Grand Prix": "12",
-                "Mexico Grand Prix": "11",
-                "São Paulo Grand Prix": "7",
-                "Las Vegas Grand Prix": "11",
-                "Abu Dhabi Grand Prix": "13",
-                "Bahrain Grand Prix": "9",
-                "Spain Grand Prix": "10",
-                "United States Grand Prix": "6"
-            }
-        },
-        "2024": {
-            "positions": {
-                "Saudi Arabia Grand Prix": "20",
-                "Australia Grand Prix": "13",
-                "Japan Grand Prix": "16",
-                "China Grand Prix": "13",
-                "Miami Grand Prix": "12",
-                "Emilia Romagna Grand Prix": "16",
-                "Monaco Grand Prix": "10",
-                "Canada Grand Prix": "9",
-                "Austria Grand Prix": "10",
-                "Great Britain Grand Prix": "20",
-                "Hungary Grand Prix": "20",
-                "Belgium Grand Prix": "13",
-                "Netherlands Grand Prix": "9",
-                "Italy Grand Prix": "15",
-                "Azerbaijan Grand Prix": "12",
-                "Singapore Grand Prix": "17",
-                "Mexico Grand Prix": "10",
-                "São Paulo Grand Prix": "3",
-                "Las Vegas Grand Prix": "20",
-                "Qatar Grand Prix": "5",
-                "Abu Dhabi Grand Prix": "7",
-                "Bahrain Grand Prix": "18",
-                "Spain Grand Prix": "9",
-                "United States Grand Prix": "12"
-            }
-        },
-        "2025": {
-            "positions": {
-                "Australia Grand Prix": "11",
-                "China Grand Prix": "20",
-                "Japan Grand Prix": "13",
-                "Saudi Arabia Grand Prix": "20",
-                "Miami Grand Prix": "13",
-                "Emilia Romagna Grand Prix": "13",
-                "Monaco Grand Prix": "20",
-                "Canada Grand Prix": "15",
-                "Austria Grand Prix": "13",
-                "Great Britain Grand Prix": "6",
-                "Belgium Grand Prix": "10",
-                "Hungary Grand Prix": "19",
-                "Netherlands Grand Prix": "17",
-                "Italy Grand Prix": "16",
-                "Azerbaijan Grand Prix": "18",
-                "Singapore Grand Prix": "19",
-                "Mexico Grand Prix": "15",
-                "São Paulo Grand Prix": "10",
-                "Las Vegas Grand Prix": "13",
-                "Qatar Grand Prix": "16",
-                "Abu Dhabi Grand Prix": "19",
-                "Bahrain Grand Prix": "7",
-                "Spain Grand Prix": "8",
-                "United States Grand Prix": "19"
-            }
-        },
-        "2026": {
-            "year": "2026",
-            "positions": {
-                "Australia Grand Prix": "10",
-                "China Grand Prix": "6",
-                "Japan Grand Prix": "7",
-                "Miami Grand Prix": "21",
-                "Canada Grand Prix": "8",
-                "Monaco Grand Prix": "7",
-                "Barcelona-Catalunya Grand Prix": "7",
-                "Austria Grand Prix": "13",
-                "Great Britain Grand Prix": "10",
-                "Belgium Grand Prix": "11",
-                "Hungary Grand Prix": "12",
-                "Netherlands Grand Prix": "10",
-                "Italy Grand Prix": "7",
-                "Spain Grand Prix": "12",
-                "Azerbaijan Grand Prix": "18",
-                "Bahrain Grand Prix (Malaysia)": "16",
-                "Singapore Grand Prix": "11",
-                "United States Grand Prix": "10",
-                "Mexico Grand Prix": "17",
-                "Brazil Grand Prix": "14",
-                "Las Vegas Grand Prix": "5",
-                "Qatar Grand Prix": "14",
-                "Abu Dhabi Grand Prix": "9"
-            }
-        }
-    },
-    "qualiPosition": {
-        "2017": {
-            "positions": {
-                "Malaysian Grand Prix": "15",
-                "Japan Grand Prix": "17",
-                "Brazil Grand Prix": "17",
-                "Abu Dhabi Grand Prix": "17"
-            }
-        },
-        "2018": {
-            "positions": {
-                "Australia Grand Prix": "20",
-                "China Grand Prix": "17",
-                "Azerbaijan Grand Prix": "17",
-                "Monaco Grand Prix": "10",
-                "Canada Grand Prix": "16",
-                "French Grand Prix": "14",
-                "Austria Grand Prix": "12",
-                "Great Britain Grand Prix": "14",
-                "German Grand Prix": "17",
-                "Hungary Grand Prix": "6",
-                "Belgium Grand Prix": "11",
-                "Italy Grand Prix": "9",
-                "Singapore Grand Prix": "15",
-                "Russian Grand Prix": "13",
-                "Japan Grand Prix": "7",
-                "Brazil Grand Prix": "10",
-                "Abu Dhabi Grand Prix": "17",
-                "Mexico Grand Prix": "15",
-                "Bahrain Grand Prix": "6",
-                "Spain Grand Prix": "12",
-                "United States Grand Prix": "13"
-            }
-        },
-        "2019": {
-            "positions": {
-                "Australia Grand Prix": "17",
-                "China Grand Prix": "6",
-                "Azerbaijan Grand Prix": "20",
-                "Monaco Grand Prix": "5",
-                "Canada Grand Prix": "5",
-                "French Grand Prix": "9",
-                "Austria Grand Prix": "9",
-                "Great Britain Grand Prix": "5",
-                "German Grand Prix": "4",
-                "Hungary Grand Prix": "6",
-                "Belgium Grand Prix": "16",
-                "Italy Grand Prix": "15",
-                "Singapore Grand Prix": "12",
-                "Russian Grand Prix": "11",
-                "Japan Grand Prix": "9",
-                "Brazil Grand Prix": "7",
-                "Abu Dhabi Grand Prix": "12",
-                "Mexico Grand Prix": "10",
-                "Bahrain Grand Prix": "13",
-                "Spain Grand Prix": "6",
-                "United States Grand Prix": "10"
-            }
-        },
-        "2020": {
-            "positions": {
-                "Austria Grand Prix": "12",
-                "Styrian Grand Prix": "8",
-                "Hungary Grand Prix": "10",
-                "Great Britain Grand Prix": "11",
-                "70th Anniversary Grand Prix": "7",
-                "Belgium Grand Prix": "12",
-                "Italy Grand Prix": "10",
-                "Tuscan Grand Prix": "16",
-                "Russian Grand Prix": "9",
-                "Eifel Grand Prix": "12",
-                "Portuguese Grand Prix": "9",
-                "Emilia Romagna Grand Prix": "4",
-                "Turkish Grand Prix": "15",
-                "Abu Dhabi Grand Prix": "10",
-                "Bahrain Grand Prix": "9",
-                "Spain Grand Prix": "10"
-            }
-        },
-        "2021": {
-            "positions": {
-                "Emilia Romagna Grand Prix": "5",
-                "Portuguese Grand Prix": "9",
-                "Monaco Grand Prix": "6",
-                "Azerbaijan Grand Prix": "4",
-                "French Grand Prix": "6",
-                "Styrian Grand Prix": "6",
-                "Austria Grand Prix": "6",
-                "Great Britain Grand Prix": "12",
-                "Hungary Grand Prix": "5",
-                "Belgium Grand Prix": "6",
-                "Netherlands Grand Prix": "4",
-                "Italy Grand Prix": "6",
-                "Russian Grand Prix": "12",
-                "Turkish Grand Prix": "5",
-                "Mexico Grand Prix": "5",
-                "São Paulo Grand Prix": "5",
-                "Qatar Grand Prix": "4",
-                "Saudi Arabia Grand Prix": "6",
-                "Abu Dhabi Grand Prix": "12",
-                "Bahrain Grand Prix": "5",
-                "Spain Grand Prix": "12",
-                "United States Grand Prix": "9"
-            }
-        },
-        "2022": {
-            "positions": {
-                "Saudi Arabia Grand Prix": "9",
-                "Australia Grand Prix": "11",
-                "Emilia Romagna Grand Prix": "17",
-                "Miami Grand Prix": "7",
-                "Monaco Grand Prix": "17",
-                "Azerbaijan Grand Prix": "6",
-                "Canada Grand Prix": "16",
-                "Great Britain Grand Prix": "11",
-                "Austria Grand Prix": "10",
-                "French Grand Prix": "16",
-                "Hungary Grand Prix": "19",
-                "Belgium Grand Prix": "12",
-                "Netherlands Grand Prix": "11",
-                "Italy Grand Prix": "9",
-                "Singapore Grand Prix": "7",
-                "Japan Grand Prix": "17",
-                "Mexico Grand Prix": "14",
-                "São Paulo Grand Prix": "12",
-                "Abu Dhabi Grand Prix": "17",
-                "Bahrain Grand Prix": "10",
-                "Spain Grand Prix": "14",
-                "United States Grand Prix": "13"
-            }
-        },
-        "2023": {
-            "positions": {
-                "Saudi Arabia Grand Prix": "10",
-                "Australia Grand Prix": "9",
-                "Azerbaijan Grand Prix": "19",
-                "Miami Grand Prix": "5",
-                "Monaco Grand Prix": "7",
-                "Canada Grand Prix": "17",
-                "Austria Grand Prix": "9",
-                "Great Britain Grand Prix": "10",
-                "Hungary Grand Prix": "15",
-                "Belgium Grand Prix": "12",
-                "Netherlands Grand Prix": "12",
-                "Italy Grand Prix": "17",
-                "Singapore Grand Prix": "12",
-                "Japan Grand Prix": "12",
-                "Qatar Grand Prix": "7",
-                "Mexico Grand Prix": "11",
-                "São Paulo Grand Prix": "13",
-                "Las Vegas Grand Prix": "5",
-                "Abu Dhabi Grand Prix": "10",
-                "Bahrain Grand Prix": "20",
-                "Spain Grand Prix": "4",
-                "United States Grand Prix": "7"
-            }
-        },
-        "2024": {
-            "positions": {
-                "Saudi Arabia Grand Prix": "18",
-                "Australia Grand Prix": "17",
-                "Japan Grand Prix": "17",
-                "China Grand Prix": "15",
-                "Miami Grand Prix": "12",
-                "Emilia Romagna Grand Prix": "15",
-                "Monaco Grand Prix": "10",
-                "Canada Grand Prix": "15",
-                "Austria Grand Prix": "13",
-                "Great Britain Grand Prix": "20",
-                "Hungary Grand Prix": "20",
-                "Belgium Grand Prix": "12",
-                "Netherlands Grand Prix": "9",
-                "Italy Grand Prix": "14",
-                "Azerbaijan Grand Prix": "15",
-                "Singapore Grand Prix": "18",
-                "Mexico Grand Prix": "8",
-                "São Paulo Grand Prix": "15",
-                "Las Vegas Grand Prix": "3",
-                "Qatar Grand Prix": "11",
-                "Abu Dhabi Grand Prix": "6",
-                "Bahrain Grand Prix": "20",
-                "Spain Grand Prix": "7",
-                "United States Grand Prix": "7"
-            }
-        },
-        "2025": {
-            "positions": {
-                "Australia Grand Prix": "9",
-                "China Grand Prix": "16",
-                "Japan Grand Prix": "11",
-                "Saudi Arabia Grand Prix": "9",
-                "Miami Grand Prix": "18",
-                "Emilia Romagna Grand Prix": "10",
-                "Monaco Grand Prix": "18",
-                "Canada Grand Prix": "20",
-                "Austria Grand Prix": "10",
-                "Great Britain Grand Prix": "10",
-                "Belgium Grand Prix": "13",
-                "Hungary Grand Prix": "17",
-                "Netherlands Grand Prix": "14",
-                "Italy Grand Prix": "19",
-                "Azerbaijan Grand Prix": "18",
-                "Singapore Grand Prix": "18",
-                "Mexico Grand Prix": "18",
-                "São Paulo Grand Prix": "9",
-                "Las Vegas Grand Prix": "10",
-                "Qatar Grand Prix": "9",
-                "Abu Dhabi Grand Prix": "19",
-                "Bahrain Grand Prix": "5",
-                "Spain Grand Prix": "8",
-                "United States Grand Prix": "14"
-            }
-        },
-        "2026": {
-            "year": "2026",
-            "positions": {
-                "Australia Grand Prix": "14",
-                "China Grand Prix": "7",
-                "Japan Grand Prix": "7",
-                "Miami Grand Prix": "9",
-                "Canada Grand Prix": "14",
-                "Monaco Grand Prix": "9",
-                "Barcelona-Catalunya Grand Prix": "14",
-                "Austria Grand Prix": "11",
-                "Great Britain Grand Prix": "15",
-                "Belgium Grand Prix": "10",
-                "Hungary Grand Prix": "12",
-                "Netherlands Grand Prix": "11",
-                "Italy Grand Prix": "1",
-                "Spain Grand Prix": "14",
-                "Azerbaijan Grand Prix": "7",
-                "Bahrain Grand Prix (Malaysia)": "9",
-                "Singapore Grand Prix": "7",
-                "United States Grand Prix": "10",
-                "Mexico Grand Prix": "9",
-                "Brazil Grand Prix": "15",
-                "Las Vegas Grand Prix": "8",
-                "Qatar Grand Prix": "12",
-                "Abu Dhabi Grand Prix": "11"
-            }
-        }
-    },
-    "positionsGainLost": {
-        "2017": {
-            "Malaysian Grand Prix": 1,
-            "Japan Grand Prix": 4,
-            "Brazil Grand Prix": 5,
-            "Abu Dhabi Grand Prix": 1
-        },
-        "2018": {
-            "Australia Grand Prix": 2,
-            "China Grand Prix": -1,
-            "Azerbaijan Grand Prix": 5,
-            "Monaco Grand Prix": 3,
-            "Canada Grand Prix": 5,
-            "French Grand Prix": -6,
-            "Austria Grand Prix": 1,
-            "Great Britain Grand Prix": 1,
-            "German Grand Prix": 3,
-            "Hungary Grand Prix": 0,
-            "Belgium Grand Prix": 2,
-            "Italy Grand Prix": -5,
-            "Singapore Grand Prix": 2,
-            "Russian Grand Prix": -6,
-            "Japan Grand Prix": -4,
-            "Brazil Grand Prix": -3,
-            "Abu Dhabi Grand Prix": 1,
-            "Mexico Grand Prix": 5,
-            "Bahrain Grand Prix": 2,
-            "Spain Grand Prix": -7,
-            "United States Grand Prix": 1
-        },
-        "2019": {
-            "Australia Grand Prix": 6,
-            "China Grand Prix": 0,
-            "Azerbaijan Grand Prix": 3,
-            "Monaco Grand Prix": 0,
-            "Canada Grand Prix": -3,
-            "French Grand Prix": -1,
-            "Austria Grand Prix": 2,
-            "Great Britain Grand Prix": 1,
-            "German Grand Prix": -10,
-            "Hungary Grand Prix": 0,
-            "Belgium Grand Prix": 7,
-            "Italy Grand Prix": 4,
-            "Singapore Grand Prix": 4,
-            "Russian Grand Prix": -3,
-            "Japan Grand Prix": 2,
-            "Brazil Grand Prix": 5,
-            "Abu Dhabi Grand Prix": -6,
-            "Mexico Grand Prix": 1,
-            "Bahrain Grand Prix": 5,
-            "Spain Grand Prix": 0,
-            "United States Grand Prix": -6
-        },
-        "2020": {
-            "Austria Grand Prix": 5,
-            "Styrian Grand Prix": -7,
-            "Hungary Grand Prix": -10,
-            "Great Britain Grand Prix": 4,
-            "70th Anniversary Grand Prix": -4,
-            "Belgium Grand Prix": 4,
-            "Italy Grand Prix": 9,
-            "Tuscan Grand Prix": -4,
-            "Russian Grand Prix": 0,
-            "Eifel Grand Prix": 6,
-            "Portuguese Grand Prix": 4,
-            "Emilia Romagna Grand Prix": -16,
-            "Turkish Grand Prix": 2,
-            "Abu Dhabi Grand Prix": 2,
-            "Bahrain Grand Prix": -2,
-            "Spain Grand Prix": 1
-        },
-        "2021": {
-            "Emilia Romagna Grand Prix": -2,
-            "Portuguese Grand Prix": -1,
-            "Monaco Grand Prix": 0,
-            "Azerbaijan Grand Prix": 1,
-            "French Grand Prix": -1,
-            "Styrian Grand Prix": -14,
-            "Austria Grand Prix": -3,
-            "Great Britain Grand Prix": 1,
-            "Hungary Grand Prix": 0,
-            "Belgium Grand Prix": 0,
-            "Netherlands Grand Prix": 0,
-            "Italy Grand Prix": -13,
-            "Russian Grand Prix": -1,
-            "Turkish Grand Prix": -1,
-            "Mexico Grand Prix": 1,
-            "São Paulo Grand Prix": -2,
-            "Qatar Grand Prix": -7,
-            "Saudi Arabia Grand Prix": 0,
-            "Abu Dhabi Grand Prix": 7,
-            "Bahrain Grand Prix": -12,
-            "Spain Grand Prix": 2,
-            "United States Grand Prix": -11
-        },
-        "2022": {
-            "Saudi Arabia Grand Prix": 1,
-            "Australia Grand Prix": 2,
-            "Emilia Romagna Grand Prix": 5,
-            "Miami Grand Prix": -11,
-            "Monaco Grand Prix": 6,
-            "Azerbaijan Grand Prix": 1,
-            "Canada Grand Prix": 2,
-            "Great Britain Grand Prix": -5,
-            "Austria Grand Prix": -5,
-            "French Grand Prix": 4,
-            "Hungary Grand Prix": 7,
-            "Belgium Grand Prix": 3,
-            "Netherlands Grand Prix": 0,
-            "Italy Grand Prix": 1,
-            "Singapore Grand Prix": -3,
-            "Japan Grand Prix": -1,
-            "Mexico Grand Prix": 3,
-            "São Paulo Grand Prix": -2,
-            "Abu Dhabi Grand Prix": 3,
-            "Bahrain Grand Prix": -10,
-            "Spain Grand Prix": 1,
-            "United States Grand Prix": -1
-        },
-        "2023": {
-            "Saudi Arabia Grand Prix": 1,
-            "Australia Grand Prix": -4,
-            "Azerbaijan Grand Prix": 5,
-            "Miami Grand Prix": -3,
-            "Monaco Grand Prix": 0,
-            "Canada Grand Prix": 5,
-            "Austria Grand Prix": -1,
-            "Great Britain Grand Prix": -8,
-            "Hungary Grand Prix": -5,
-            "Belgium Grand Prix": 1,
-            "Netherlands Grand Prix": 9,
-            "Italy Grand Prix": 2,
-            "Singapore Grand Prix": 6,
-            "Japan Grand Prix": 2,
-            "Qatar Grand Prix": -5,
-            "Mexico Grand Prix": 0,
-            "São Paulo Grand Prix": 6,
-            "Las Vegas Grand Prix": -6,
-            "Abu Dhabi Grand Prix": -3,
-            "Bahrain Grand Prix": 11,
-            "Spain Grand Prix": -6,
-            "United States Grand Prix": 1
-        },
-        "2024": {
-            "Saudi Arabia Grand Prix": -2,
-            "Australia Grand Prix": 4,
-            "Japan Grand Prix": 1,
-            "China Grand Prix": 2,
-            "Miami Grand Prix": 0,
-            "Emilia Romagna Grand Prix": -1,
-            "Monaco Grand Prix": 0,
-            "Canada Grand Prix": 6,
-            "Austria Grand Prix": 3,
-            "Great Britain Grand Prix": 0,
-            "Hungary Grand Prix": 0,
-            "Belgium Grand Prix": -1,
-            "Netherlands Grand Prix": 0,
-            "Italy Grand Prix": -1,
-            "Azerbaijan Grand Prix": 3,
-            "Singapore Grand Prix": 1,
-            "Mexico Grand Prix": -2,
-            "São Paulo Grand Prix": 12,
-            "Las Vegas Grand Prix": -17,
-            "Qatar Grand Prix": 6,
-            "Abu Dhabi Grand Prix": -1,
-            "Bahrain Grand Prix": 2,
-            "Spain Grand Prix": -2,
-            "United States Grand Prix": -5
-        },
-        "2025": {
-            "Australia Grand Prix": -2,
-            "China Grand Prix": -4,
-            "Japan Grand Prix": -2,
-            "Saudi Arabia Grand Prix": -11,
-            "Miami Grand Prix": 5,
-            "Emilia Romagna Grand Prix": -3,
-            "Monaco Grand Prix": -2,
-            "Canada Grand Prix": 5,
-            "Austria Grand Prix": -3,
-            "Great Britain Grand Prix": 4,
-            "Belgium Grand Prix": 3,
-            "Hungary Grand Prix": -2,
-            "Netherlands Grand Prix": -3,
-            "Italy Grand Prix": 3,
-            "Azerbaijan Grand Prix": 0,
-            "Singapore Grand Prix": -1,
-            "Mexico Grand Prix": 3,
-            "São Paulo Grand Prix": -1,
-            "Las Vegas Grand Prix": -3,
-            "Qatar Grand Prix": -7,
-            "Abu Dhabi Grand Prix": 0,
-            "Bahrain Grand Prix": -2,
-            "Spain Grand Prix": 0,
-            "United States Grand Prix": -5
-        },
-        "2026": {
-            "Australia Grand Prix": 4,
-            "China Grand Prix": 1,
-            "Japan Grand Prix": 0,
-            "Miami Grand Prix": -12,
-            "Canada Grand Prix": 6,
-            "Monaco Grand Prix": 2,
-            "Barcelona-Catalunya Grand Prix": 7,
-            "Austria Grand Prix": -2,
-            "Great Britain Grand Prix": 5,
-            "Belgium Grand Prix": -1,
-            "Hungary Grand Prix": 0,
-            "Netherlands Grand Prix": 1,
-            "Italy Grand Prix": -6,
-            "Spain Grand Prix": 2,
-            "Azerbaijan Grand Prix": -11,
-            "Bahrain Grand Prix (Malaysia)": -7,
-            "Singapore Grand Prix": -4,
-            "United States Grand Prix": 0,
-            "Mexico Grand Prix": -8,
-            "Brazil Grand Prix": 1,
-            "Las Vegas Grand Prix": 3,
-            "Qatar Grand Prix": -2,
-            "Abu Dhabi Grand Prix": 2
-        }
-    },
-    "driverQualifyingTimes": {
-        "2017": {
-            "QualiTimes": {
-                "Malaysian Grand Prix": [
-                    "1:32.547",
-                    "1:32.558",
-                    "N/A"
-                ],
-                "Japan Grand Prix": [
-                    "1:31.317",
-                    "N/A",
-                    "N/A"
-                ],
-                "Brazil Grand Prix": [
-                    "1:10.686",
-                    "N/A",
-                    "N/A"
-                ],
-                "Abu Dhabi Grand Prix": [
-                    "1:39.724",
-                    "N/A",
-                    "N/A"
-                ]
-            }
-        },
-        "2018": {
-            "QualiTimes": {
-                "Australia Grand Prix": [
-                    "1:25.295",
-                    "N/A",
-                    "N/A"
-                ],
-                "China Grand Prix": [
-                    "1:34.101",
-                    "N/A",
-                    "N/A"
-                ],
-                "Azerbaijan Grand Prix": [
-                    "1:44.496",
-                    "N/A",
-                    "N/A"
-                ],
-                "Monaco Grand Prix": [
-                    "1:12.941",
-                    "1:12.313",
-                    "1:12.221"
-                ],
-                "Canada Grand Prix": [
-                    "1:13.047",
-                    "N/A",
-                    "N/A"
-                ],
-                "French Grand Prix": [
-                    "1:32.447",
-                    "1:32.460",
-                    "N/A"
-                ],
-                "Austria Grand Prix": [
-                    "1:05.011",
-                    "1:04.874",
-                    "N/A"
-                ],
-                "Great Britain Grand Prix": [
-                    "1:28.399",
-                    "1:28.343",
-                    "N/A"
-                ],
-                "German Grand Prix": [
-                    "1:13.749",
-                    "N/A",
-                    "N/A"
-                ],
-                "Hungary Grand Prix": [
-                    "1:18.577",
-                    "1:31.286",
-                    "1:37.591"
-                ],
-                "Belgium Grand Prix": [
-                    "1:44.221",
-                    "1:43.844",
-                    "N/A"
-                ],
-                "Italy Grand Prix": [
-                    "1:21.834",
-                    "1:21.667",
-                    "1:21.350"
-                ],
-                "Singapore Grand Prix": [
-                    "1:39.614",
-                    "1:39.691",
-                    "N/A"
-                ],
-                "Russian Grand Prix": [
-                    "1:34.383",
-                    "N/A",
-                    "N/A"
-                ],
-                "Japan Grand Prix": [
-                    "1:30.137",
-                    "1:29.810",
-                    "1:30.093"
-                ],
-                "Brazil Grand Prix": [
-                    "1:09.046",
-                    "1:08.616",
-                    "1:09.029"
-                ],
-                "Abu Dhabi Grand Prix": [
-                    "1:38.166",
-                    "N/A",
-                    "N/A"
-                ],
-                "Mexico Grand Prix": [
-                    "1:16.828",
-                    "N/A",
-                    "N/A"
-                ],
-                "Bahrain Grand Prix": [
-                    "1:30.121",
-                    "1:29.836",
-                    "1:29.329"
-                ],
-                "Spain Grand Prix": [
-                    "1:18.550",
-                    "1:18.463",
-                    "N/A"
-                ],
-                "United States Grand Prix": [
-                    "1:34.850",
-                    "N/A",
-                    "N/A"
-                ]
-            }
-        },
-        "2019": {
-            "QualiTimes": {
-                "Australia Grand Prix": [
-                    "1:23.020",
-                    "N/A",
-                    "N/A"
-                ],
-                "China Grand Prix": [
-                    "1:33.863",
-                    "1:32.948",
-                    "1:32.930"
-                ],
-                "Azerbaijan Grand Prix": [
-                    "N/A",
-                    "N/A",
-                    "N/A"
-                ],
-                "Monaco Grand Prix": [
-                    "1:11.740",
-                    "1:11.457",
-                    "1:11.041"
-                ],
-                "Canada Grand Prix": [
-                    "1:12.023",
-                    "1:11.196",
-                    "1:11.079"
-                ],
-                "French Grand Prix": [
-                    "1:31.152",
-                    "1:30.421",
-                    "1:30.184"
-                ],
-                "Austria Grand Prix": [
-                    "1:04.412",
-                    "1:03.988",
-                    "1:04.199"
-                ],
-                "Great Britain Grand Prix": [
-                    "1:26.273",
-                    "1:26.038",
-                    "1:25.590"
-                ],
-                "German Grand Prix": [
-                    "1:12.991",
-                    "1:12.385",
-                    "1:12.522"
-                ],
-                "Hungary Grand Prix": [
-                    "1:16.716",
-                    "1:16.393",
-                    "1:15.450"
-                ],
-                "Belgium Grand Prix": [
-                    "1:46.435",
-                    "N/A",
-                    "N/A"
-                ],
-                "Italy Grand Prix": [
-                    "1:20.508",
-                    "1:21.125",
-                    "N/A"
-                ],
-                "Singapore Grand Prix": [
-                    "1:39.085",
-                    "1:38.699",
-                    "N/A"
-                ],
-                "Russian Grand Prix": [
-                    "1:34.456",
-                    "1:33.950",
-                    "N/A"
-                ],
-                "Japan Grand Prix": [
-                    "1:29.411",
-                    "1:28.779",
-                    "1:28.836"
-                ],
-                "Brazil Grand Prix": [
-                    "1:08.909",
-                    "1:08.770",
-                    "1:08.837"
-                ],
-                "Abu Dhabi Grand Prix": [
-                    "1:37.198",
-                    "1:37.089",
-                    "N/A"
-                ],
-                "Mexico Grand Prix": [
-                    "1:17.065",
-                    "1:16.679",
-                    "1:16.586"
-                ],
-                "Bahrain Grand Prix": [
-                    "1:29.900",
-                    "1:29.526",
-                    "N/A"
-                ],
-                "Spain Grand Prix": [
-                    "1:17.862",
-                    "1:16.932",
-                    "1:16.708"
-                ],
-                "United States Grand Prix": [
-                    "1:33.556",
-                    "1:33.715",
-                    "1:33.601"
-                ]
-            }
-        },
-        "2020": {
-            "QualiTimes": {
-                "Austria Grand Prix": [
-                    "1:04.603",
-                    "1:04.305",
-                    "N/A"
-                ],
-                "Styrian Grand Prix": [
-                    "1:20.192",
-                    "1:18.744",
-                    "1:21.028"
-                ],
-                "Hungary Grand Prix": [
-                    "1:15.767",
-                    "1:15.508",
-                    "N/A"
-                ],
-                "Great Britain Grand Prix": [
-                    "1:26.343",
-                    "1:26.501",
-                    "N/A"
-                ],
-                "70th Anniversary Grand Prix": [
-                    "1:27.154",
-                    "1:26.523",
-                    "1:26.534"
-                ],
-                "Belgium Grand Prix": [
-                    "1:43.262",
-                    "1:42.745",
-                    "N/A"
-                ],
-                "Italy Grand Prix": [
-                    "1:20.145",
-                    "1:19.909",
-                    "1:20.177"
-                ],
-                "Tuscan Grand Prix": [
-                    "1:17.125",
-                    "N/A",
-                    "N/A"
-                ],
-                "Russian Grand Prix": [
-                    "1:33.734",
-                    "1:33.139",
-                    "1:33.000"
-                ],
-                "Eifel Grand Prix": [
-                    "1:27.072",
-                    "1:26.776",
-                    "N/A"
-                ],
-                "Portuguese Grand Prix": [
-                    "1:17.209",
-                    "1:17.367",
-                    "1:17.803"
-                ],
-                "Emilia Romagna Grand Prix": [
-                    "1:15.183",
-                    "1:14.681",
-                    "1:14.502"
-                ],
-                "Turkish Grand Prix": [
-                    "2:05.579",
-                    "1:58.556",
-                    "N/A"
-                ],
-                "Abu Dhabi Grand Prix": [
-                    "1:36.545",
-                    "1:36.282",
-                    "1:36.242"
-                ],
-                "Bahrain Grand Prix": [
-                    "54.207",
-                    "53.941",
-                    "54.154"
-                ],
-                "Spain Grand Prix": [
-                    "1:17.356",
-                    "1:16.800",
-                    "1:17.136"
-                ]
-            }
-        },
-        "2021": {
-            "QualiTimes": {
-                "Emilia Romagna Grand Prix": [
-                    "1:15.548",
-                    "1:14.927",
-                    "1:14.790"
-                ],
-                "Portuguese Grand Prix": [
-                    "1:19.464",
-                    "1:19.052",
-                    "1:19.475"
-                ],
-                "Monaco Grand Prix": [
-                    "1:11.560",
-                    "1:11.179",
-                    "1:10.900"
-                ],
-                "Azerbaijan Grand Prix": [
-                    "1:42.288",
-                    "1:41.932",
-                    "1:41.565"
-                ],
-                "French Grand Prix": [
-                    "1:31.898",
-                    "1:31.353",
-                    "1:30.868"
-                ],
-                "Styrian Grand Prix": [
-                    "1:04.765",
-                    "1:04.429",
-                    "1:04.236"
-                ],
-                "Austria Grand Prix": [
-                    "1:04.841",
-                    "1:04.412",
-                    "1:04.107"
-                ],
-                "Great Britain Grand Prix": [
-                    "1:27.600",
-                    "1:27.273",
-                    "N/A"
-                ],
-                "Hungary Grand Prix": [
-                    "1:16.874",
-                    "1:16.394",
-                    "1:16.483"
-                ],
-                "Belgium Grand Prix": [
-                    "2:00.387",
-                    "1:56.440",
-                    "2:01.164"
-                ],
-                "Netherlands Grand Prix": [
-                    "1:10.274",
-                    "1:09.541",
-                    "1:09.478"
-                ],
-                "Italy Grand Prix": [
-                    "1:21.440",
-                    "1:20.556",
-                    "1:20.260"
-                ],
-                "Russian Grand Prix": [
-                    "1:47.828",
-                    "1:46.641",
-                    "N/A"
-                ],
-                "Turkish Grand Prix": [
-                    "1:24.704",
-                    "1:23.817",
-                    "1:23.326"
-                ],
-                "Mexico Grand Prix": [
-                    "1:16.908",
-                    "1:16.955",
-                    "1:16.456"
-                ],
-                "São Paulo Grand Prix": [
-                    "1:09.347",
-                    "1:08.903",
-                    "1:08.777"
-                ],
-                "Qatar Grand Prix": [
-                    "1:22.535",
-                    "1:21.728",
-                    "1:21.640"
-                ],
-                "Saudi Arabia Grand Prix": [
-                    "1:28.401",
-                    "1:28.314",
-                    "1:28.125"
-                ],
-                "Abu Dhabi Grand Prix": [
-                    "1:23.489",
-                    "1:24.043",
-                    "N/A"
-                ],
-                "Bahrain Grand Prix": [
-                    "1:30.848",
-                    "1:30.513",
-                    "1:29.809"
-                ],
-                "Spain Grand Prix": [
-                    "1:18.190",
-                    "1:17.982",
-                    "N/A"
-                ],
-                "United States Grand Prix": [
-                    "1:34.567",
-                    "1:34.583",
-                    "1:34.118"
-                ]
-            }
-        },
-        "2022": {
-            "QualiTimes": {
-                "Saudi Arabia Grand Prix": [
-                    "1:29.891",
-                    "1:29.418",
-                    "1:29.254"
-                ],
-                "Australia Grand Prix": [
-                    "1:19.580",
-                    "1:19.226",
-                    "N/A"
-                ],
-                "Emilia Romagna Grand Prix": [
-                    "1:20.732",
-                    "N/A",
-                    "N/A"
-                ],
-                "Miami Grand Prix": [
-                    "1:30.779",
-                    "1:30.128",
-                    "1:29.690"
-                ],
-                "Monaco Grand Prix": [
-                    "1:13.660",
-                    "N/A",
-                    "N/A"
-                ],
-                "Azerbaijan Grand Prix": [
-                    "1:43.268",
-                    "1:43.129",
-                    "1:42.845"
-                ],
-                "Canada Grand Prix": [
-                    "1:34.492",
-                    "N/A",
-                    "N/A"
-                ],
-                "Great Britain Grand Prix": [
-                    "1:41.680",
-                    "1:43.702",
-                    "N/A"
-                ],
-                "Austria Grand Prix": [
-                    "1:06.589",
-                    "1:06.160",
-                    "N/A"
-                ],
-                "French Grand Prix": [
-                    "1:33.439",
-                    "N/A",
-                    "N/A"
-                ],
-                "Hungary Grand Prix": [
-                    "1:19.527",
-                    "N/A",
-                    "N/A"
-                ],
-                "Belgium Grand Prix": [
-                    "1:46.183",
-                    "1:45.827",
-                    "N/A"
-                ],
-                "Netherlands Grand Prix": [
-                    "1:11.705",
-                    "1:11.512",
-                    "N/A"
-                ],
-                "Italy Grand Prix": [
-                    "1:22.010",
-                    "1:22.062",
-                    "1:22.648"
-                ],
-                "Singapore Grand Prix": [
-                    "1:55.606",
-                    "1:53.546",
-                    "1:51.211"
-                ],
-                "Japan Grand Prix": [
-                    "1:31.322",
-                    "N/A",
-                    "N/A"
-                ],
-                "Mexico Grand Prix": [
-                    "1:20.256",
-                    "1:19.672",
-                    "N/A"
-                ],
-                "São Paulo Grand Prix": [
-                    "1:14.371",
-                    "1:11.675",
-                    "N/A"
-                ],
-                "Abu Dhabi Grand Prix": [
-                    "1:25.859",
-                    "N/A",
-                    "N/A"
-                ],
-                "Bahrain Grand Prix": [
-                    "1:32.096",
-                    "1:31.635",
-                    "1:32.338"
-                ],
-                "Spain Grand Prix": [
-                    "1:20.719",
-                    "1:20.861",
-                    "N/A"
-                ],
-                "United States Grand Prix": [
-                    "1:36.577",
-                    "1:36.740",
-                    "N/A"
-                ]
-            }
-        },
-        "2023": {
-            "QualiTimes": {
-                "Saudi Arabia Grand Prix": [
-                    "1:29.890",
-                    "1:29.411",
-                    "1:29.357"
-                ],
-                "Australia Grand Prix": [
-                    "1:18.312",
-                    "1:17.574",
-                    "1:17.675"
-                ],
-                "Azerbaijan Grand Prix": [
-                    "1:44.853",
-                    "N/A",
-                    "N/A"
-                ],
-                "Miami Grand Prix": [
-                    "1:28.061",
-                    "1:27.612",
-                    "1:27.786"
-                ],
-                "Monaco Grand Prix": [
-                    "1:13.033",
-                    "1:12.169",
-                    "1:11.933"
-                ],
-                "Canada Grand Prix": [
-                    "1:22.886",
-                    "N/A",
-                    "N/A"
-                ],
-                "Austria Grand Prix": [
-                    "1:05.515",
-                    "1:05.308",
-                    "1:05.170"
-                ],
-                "Great Britain Grand Prix": [
-                    "1:29.533",
-                    "1:28.751",
-                    "1:27.689"
-                ],
-                "Hungary Grand Prix": [
-                    "1:18.743",
-                    "1:18.217",
-                    "N/A"
-                ],
-                "Belgium Grand Prix": [
-                    "1:59.511",
-                    "1:53.671",
-                    "N/A"
-                ],
-                "Netherlands Grand Prix": [
-                    "1:21.735",
-                    "1:20.128",
-                    "N/A"
-                ],
-                "Italy Grand Prix": [
-                    "1:22.545",
-                    "N/A",
-                    "N/A"
-                ],
-                "Singapore Grand Prix": [
-                    "1:32.452",
-                    "1:32.274",
-                    "N/A"
-                ],
-                "Japan Grand Prix": [
-                    "1:30.843",
-                    "1:30.509",
-                    "N/A"
-                ],
-                "Qatar Grand Prix": [
-                    "1:25.566",
-                    "1:24.918",
-                    "1:24.553"
-                ],
-                "Mexico Grand Prix": [
-                    "1:18.945",
-                    "1:18.521",
-                    "N/A"
-                ],
-                "São Paulo Grand Prix": [
-                    "1:10.793",
-                    "1:10.567",
-                    "N/A"
-                ],
-                "Las Vegas Grand Prix": [
-                    "1:34.272",
-                    "1:33.494",
-                    "1:33.239"
-                ],
-                "Abu Dhabi Grand Prix": [
-                    "1:24.600",
-                    "1:24.078",
-                    "1:24.548"
-                ],
-                "Bahrain Grand Prix": [
-                    "1:32.181",
-                    "N/A",
-                    "N/A"
-                ],
-                "Spain Grand Prix": [
-                    "1:13.471",
-                    "1:13.186",
-                    "1:12.816"
-                ],
-                "United States Grand Prix": [
-                    "1:36.158",
-                    "1:35.496",
-                    "1:35.089"
-                ]
-            }
-        },
-        "2024": {
-            "QualiTimes": {
-                "Saudi Arabia Grand Prix": [
-                    "1:29.479",
-                    "N/A",
-                    "N/A"
-                ],
-                "Australia Grand Prix": [
-                    "1:17.982",
-                    "N/A",
-                    "N/A"
-                ],
-                "Japan Grand Prix": [
-                    "1:30.119",
-                    "N/A",
-                    "N/A"
-                ],
-                "China Grand Prix": [
-                    "1:35.287",
-                    "1:35.463",
-                    "N/A"
-                ],
-                "Miami Grand Prix": [
-                    "1:27.976",
-                    "1:28.324",
-                    "N/A"
-                ],
-                "Emilia Romagna Grand Prix": [
-                    "1:16.015",
-                    "1:16.381",
-                    "N/A"
-                ],
-                "Monaco Grand Prix": [
-                    "1:11.714",
-                    "1:10.896",
-                    "1:11.311"
-                ],
-                "Canada Grand Prix": [
-                    "1:13.289",
-                    "1:12.940",
-                    "N/A"
-                ],
-                "Austria Grand Prix": [
-                    "1:05.598",
-                    "1:05.359",
-                    "N/A"
-                ],
-                "Great Britain Grand Prix": [
-                    "1:39.804",
-                    "N/A",
-                    "N/A"
-                ],
-                "Hungary Grand Prix": [
-                    "1:18.166",
-                    "N/A",
-                    "N/A"
-                ],
-                "Belgium Grand Prix": [
-                    "1:54.911",
-                    "1:54.635",
-                    "N/A"
-                ],
-                "Netherlands Grand Prix": [
-                    "1:11.718",
-                    "1:10.815",
-                    "1:10.977"
-                ],
-                "Italy Grand Prix": [
-                    "1:20.748",
-                    "1:20.738",
-                    "N/A"
-                ],
-                "Azerbaijan Grand Prix": [
-                    "N/A",
-                    "1:43.179",
-                    "N/A"
-                ],
-                "Singapore Grand Prix": [
-                    "1:31.312",
-                    "N/A",
-                    "N/A"
-                ],
-                "Mexico Grand Prix": [
-                    "1:17.149",
-                    "1:17.048",
-                    "1:16.892"
-                ],
-                "São Paulo Grand Prix": [
-                    "1:29.420",
-                    "1:29.614",
-                    "N/A"
-                ],
-                "Las Vegas Grand Prix": [
-                    "1:33.691",
-                    "1:32.879",
-                    "1:32.664"
-                ],
-                "Qatar Grand Prix": [
-                    "1:21.843",
-                    "1:21.437",
-                    "N/A"
-                ],
-                "Abu Dhabi Grand Prix": [
-                    "1:23.548",
-                    "1:23.086",
-                    "1:22.984"
-                ],
-                "Bahrain Grand Prix": [
-                    "1:30.948",
-                    "N/A",
-                    "N/A"
-                ],
-                "Spain Grand Prix": [
-                    "1:12.651",
-                    "1:12.079",
-                    "1:11.857"
-                ],
-                "United States Grand Prix": [
-                    "1:33.550",
-                    "1:33.162",
-                    "1:33.018"
-                ]
-            }
-        },
-        "2025": {
-            "QualiTimes": {
-                "Australia Grand Prix": [
-                    "1:16.328",
-                    "1:16.112",
-                    "1:15.980"
-                ],
-                "China Grand Prix": [
-                    "1:31.992",
-                    "N/A",
-                    "N/A"
-                ],
-                "Japan Grand Prix": [
-                    "1:28.186",
-                    "1:27.822",
-                    "N/A"
-                ],
-                "Saudi Arabia Grand Prix": [
-                    "1:28.421",
-                    "1:28.025",
-                    "1:28.367"
-                ],
-                "Miami Grand Prix": [
-                    "N/A",
-                    "N/A",
-                    "N/A"
-                ],
-                "Emilia Romagna Grand Prix": [
-                    "1:15.937",
-                    "1:15.505",
-                    "1:15.787"
-                ],
-                "Monaco Grand Prix": [
-                    "1:11.994",
-                    "N/A",
-                    "N/A"
-                ],
-                "Canada Grand Prix": [
-                    "1:12.667",
-                    "N/A",
-                    "N/A"
-                ],
-                "Austria Grand Prix": [
-                    "1:05.054",
-                    "1:04.846",
-                    "1:05.649"
-                ],
-                "Great Britain Grand Prix": [
-                    "1:26.328",
-                    "1:25.711",
-                    "1:25.785"
-                ],
-                "Belgium Grand Prix": [
-                    "1:41.800",
-                    "1:41.633",
-                    "N/A"
-                ],
-                "Hungary Grand Prix": [
-                    "1:15.966",
-                    "N/A",
-                    "N/A"
-                ],
-                "Netherlands Grand Prix": [
-                    "1:09.894",
-                    "1:09.637",
-                    "N/A"
-                ],
-                "Italy Grand Prix": [
-                    "1:20.103",
-                    "N/A",
-                    "N/A"
-                ],
-                "Azerbaijan Grand Prix": [
-                    "1:43.139",
-                    "N/A",
-                    "N/A"
-                ],
-                "Singapore Grand Prix": [
-                    "1:31.261",
-                    "N/A",
-                    "N/A"
-                ],
-                "Mexico Grand Prix": [
-                    "1:17.546",
-                    "N/A",
-                    "N/A"
-                ],
-                "São Paulo Grand Prix": [
-                    "1:09.885",
-                    "1:09.857",
-                    "1:10.002"
-                ],
-                "Las Vegas Grand Prix": [
-                    "1:54.432",
-                    "1:51.760",
-                    "1:51.540"
-                ],
-                "Qatar Grand Prix": [
-                    "1:20.681",
-                    "1:20.324",
-                    "1:20.477"
-                ],
-                "Abu Dhabi Grand Prix": [
-                    "1:23.468",
-                    "N/A",
-                    "N/A"
-                ],
-                "Bahrain Grand Prix": [
-                    "1:31.462",
-                    "1:30.643",
-                    "1:30.216"
-                ],
-                "Spain Grand Prix": [
-                    "1:13.081",
-                    "1:12.611",
-                    "1:12.199"
-                ],
-                "United States Grand Prix": [
-                    "1:33.599",
-                    "1:33.651",
-                    "N/A"
-                ]
-            }
-        },
-        "2026": {
-            "year": "2026",
-            "QualiTimes": {
-                "Australia Grand Prix": [
-                    "1:21.138",
-                    "1:20.501",
-                    "N/A"
-                ],
-                "China Grand Prix": [
-                    "1:33.788",
-                    "1:33.003",
-                    "1:32.873"
-                ],
-                "Japan Grand Prix": [
-                    "1:30.584",
-                    "1:29.874",
-                    "1:29.691"
-                ],
-                "Miami Grand Prix": [
-                    "1:29.914",
-                    "1:29.070",
-                    "1:28.810"
-                ],
-                "Canada Grand Prix": [
-                    "1:14.698",
-                    "1:14.187",
-                    "N/A"
-                ],
-                "Monaco Grand Prix": [
-                    "1:14.469",
-                    "1:13.762",
-                    "1:13.226"
-                ],
-                "Barcelona-Catalunya Grand Prix": [
-                    "1:16.599",
-                    "1:16.261",
-                    "N/A"
-                ],
-                "Austria Grand Prix": [
-                    "1:08.038",
-                    "1:07.223",
-                    "N/A"
-                ],
-                "Great Britain Grand Prix": [
-                    "1:30.345",
-                    "1:30.063",
-                    "N/A"
-                ],
-                "Belgium Grand Prix": [
-                    "1:46.679",
-                    "1:46.331",
-                    "N/A"
-                ],
-                "Hungary Grand Prix": [
-                    "1:19.741",
-                    "1:18.844",
-                    "N/A"
-                ],
-                "Netherlands Grand Prix": [
-                    "1:13.115",
-                    "1:12.616",
-                    "N/A"
-                ],
-                "Italy Grand Prix": [
-                    "1:22.612",
-                    "1:22.077",
-                    "1:21.786"
-                ],
-                "Spain Grand Prix": [
-                    "1:34.246",
-                    "1:33.753",
-                    "N/A"
-                ],
-                "Azerbaijan Grand Prix": [
-                    "1:44.489",
-                    "1:44.106",
-                    "1:44.047"
-                ],
-                "Bahrain Grand Prix (Malaysia)": [
-                    "1:37.174",
-                    "1:36.410",
-                    "1:37.210"
-                ],
-                "Singapore Grand Prix": [
-                    "1:33.182",
-                    "1:32.602",
-                    "1:32.225"
-                ],
-                "United States Grand Prix": [
-                    "1:35.969",
-                    "1:35.080",
-                    "N/A"
-                ],
-                "Mexico Grand Prix": [
-                    "1:18.194",
-                    "1:17.278",
-                    "1:17.153"
-                ],
-                "Brazil Grand Prix": [
-                    "1:33.449",
-                    "N/A",
-                    "N/A"
-                ],
-                "Las Vegas Grand Prix": [
-                    "1:35.718",
-                    "1:34.559",
-                    "1:35.105"
-                ],
-                "Qatar Grand Prix": [
-                    "",
-                    "",
-                    "N/A"
-                ],
-                "Abu Dhabi Grand Prix": [
-                    "1:25.503",
-                    "1:25.169",
-                    "N/A"
-                ]
-            }
-        }
-    },
-    "avgRacePositions": {
-        "2017": 13.6,
-        "2018": 12.857142857142858,
-        "2019": 9.333333333333334,
-        "2020": 10.625,
-        "2021": 9.363636363636363,
-        "2022": 12.454545454545455,
-        "2023": 10.681818181818182,
-        "2024": 12.875,
-        "2025": 14.583333333333334,
-        "2026": 11.08695652173913
-    },
-    "avgQualiPositions": {
-        "2017": 16.5,
-        "2018": 12.904761904761905,
-        "2019": 9.857142857142858,
-        "2020": 10.25,
-        "2021": 6.818181818181818,
-        "2022": 12.5,
-        "2023": 11.045454545454545,
-        "2024": 13.208333333333334,
-        "2025": 13.416666666666666,
-        "2026": 10.26086956521739
-    },
-    "rates": {
-        "wins": {
-            "2017": 0.0,
-            "2018": 0.0,
-            "2019": 0.0,
-            "2020": 0.0625,
-            "2021": 0.0,
-            "2022": 0.0,
-            "2023": 0.0,
-            "2024": 0.0,
-            "2025": 0.0,
-            "2026": 0.0
-        },
-        "podiums": {
-            "2017": 0.0,
-            "2018": 0.0,
-            "2019": 0.047619047619047616,
-            "2020": 0.0625,
-            "2021": 0.045454545454545456,
-            "2022": 0.0,
-            "2023": 0.045454545454545456,
-            "2024": 0.041666666666666664,
-            "2025": 0.0,
-            "2026": 0.0
-        },
-        "poles": {
-            "2017": 0.0,
-            "2018": 0.0,
-            "2019": 0.0,
-            "2020": 0.0,
-            "2021": 0.0,
-            "2022": 0.0,
-            "2023": 0.0,
-            "2024": 0.0,
-            "2025": 0.0,
-            "2026": 0.043478260869565216
-        },
-        "DNFs": {
-            "2017": 0.0,
-            "2018": 0.23809523809523808,
-            "2019": 0.14285714285714285,
-            "2020": 0.1875,
-            "2021": 0.18181818181818182,
-            "2022": 0.13636363636363635,
-            "2023": 0.13636363636363635,
-            "2024": 0.5416666666666666,
-            "2025": 0.5,
-            "2026": 0.0
-        }
-    },
-    "consistency": {
-        "mean": {
-            "wins": 0.1,
-            "podiums": 0.5,
-            "poles": 0.1,
-            "points": 51.2
-        },
-        "std": {
-            "wins": 0.30000000000000004,
-            "podiums": 0.5,
-            "poles": 0.30000000000000004,
-            "points": 33.03573822392955
-        },
-        "cv": {
-            "wins": 3.0000000000000004,
-            "podiums": 1.0,
-            "poles": 3.0000000000000004,
-            "points": 0.645229262186124
-        }
-    },
-    "peakSeason": {
-        "wins": {
-            "season": "2020",
-            "wins": 1
-        },
-        "podiums": {
-            "season": "2019",
-            "podiums": 1
-        },
-        "poles": {
-            "season": "2026",
-            "poles": 1
-        }
-    },
-    "ptwConRate": {
-        "2017": -1,
-        "2018": -1,
-        "2019": -1,
-        "2020": -1,
-        "2021": -1,
-        "2022": -1,
-        "2023": -1,
-        "2024": -1,
-        "2025": -1,
-        "2026": 0.0
+      "2017": 0.0,
+      "2018": 0.23809523809523808,
+      "2019": 0.14285714285714285,
+      "2020": 0.1875,
+      "2021": 0.18181818181818182,
+      "2022": 0.13636363636363635,
+      "2023": 0.13636363636363635,
+      "2024": 0.5416666666666666,
+      "2025": 0.5,
+      "2026": 0.0
     }
+  },
+  "consistency": {
+    "mean": {
+      "wins": 0.1,
+      "podiums": 0.5,
+      "poles": 0.1,
+      "points": 51.2
+    },
+    "std": {
+      "wins": 0.30000000000000004,
+      "podiums": 0.5,
+      "poles": 0.30000000000000004,
+      "points": 33.03573822392955
+    },
+    "cv": {
+      "wins": 3.0000000000000004,
+      "podiums": 1.0,
+      "poles": 3.0000000000000004,
+      "points": 0.645229262186124
+    }
+  },
+  "peakSeason": {
+    "wins": {
+      "season": "2020",
+      "wins": 1
+    },
+    "podiums": {
+      "season": "2019",
+      "podiums": 1
+    },
+    "poles": {
+      "season": "2026",
+      "poles": 1
+    }
+  },
+  "ptwConRate": {
+    "2017": -1,
+    "2018": -1,
+    "2019": -1,
+    "2020": -1,
+    "2021": -1,
+    "2022": -1,
+    "2023": -1,
+    "2024": -1,
+    "2025": -1,
+    "2026": 0.0
+  }
 }
