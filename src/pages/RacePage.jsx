@@ -1379,80 +1379,21 @@ export function RacePage() {
 
         <div
           className={classNames(
-            selectedSession === "Race" || selectedSession === "Sprint"
+            (selectedSession === "Race" || selectedSession === "Sprint") && driverSelected
               ? "race-analytics__grid"
               : "w-full",
           )}
         >
-          {(selectedSession === "Race" || selectedSession === "Sprint") && (
+          {(selectedSession === "Race" || selectedSession === "Sprint") && driverSelected && (
             <div className="race-analytics__left">
-              {driverSelected && (
-                <SelectedDriverStats
-                  selectedDriverData={selectedDriverData}
-                  selectedDriverRaceData={selectedDriverRaceData}
-                  year={year}
-                  circuitId={circuitIdCanonical}
-                  speedUnit={speedUnit}
-                  onToggleUnit={handleUnitToggle}
-                />
-              )}
-
-              {/* Starting Grid / Race Results toggle */}
-              <div className="race-segment-control">
-                <button
-                  type="button"
-                  className={classNames("race-segment-control__btn", {
-                    "race-segment-control__btn--active": showStartingGrid,
-                  })}
-                  onClick={() => setShowStartingGrid(true)}
-                >
-                  Starting Grid
-                </button>
-                <button
-                  type="button"
-                  className={classNames("race-segment-control__btn", {
-                    "race-segment-control__btn--active": !showStartingGrid,
-                  })}
-                  onClick={() => setShowStartingGrid(false)}
-                >
-                  Race Results
-                </button>
-              </div>
-
-              <div className="flex flex-col w-full">
-                {showStartingGrid ? (
-                  <StartingGrid
-                    mode="grid"
-                    className="w-full transition-all"
-                    raceResults={fullRaceResults}
-                    startingGrid={startingGrid}
-                    year={year}
-                    driverCode={driverCode}
-                    driverNumber={driverNumber}
-                    driversDetails={driversDetails}
-                    driversColor={driversColor}
-                    driverTeamMap={driverTeamMap}
-                  />
-                ) : (
-                  <>
-                    <StartingGrid
-                      mode="results"
-                      className="hidden md:block w-full transition-all"
-                      raceResults={fullRaceResults}
-                      startingGrid={startingGrid}
-                      year={year}
-                      driverCode={driverCode}
-                      driverNumber={driverNumber}
-                      driversDetails={driversDetails}
-                      driversColor={driversColor}
-                      driverTeamMap={driverTeamMap}
-                    />
-                    <div className="md:hidden race-glass-card w-full h-fit overflow-hidden p-2">
-                      {driverButtons(false)}
-                    </div>
-                  </>
-                )}
-              </div>
+              <SelectedDriverStats
+                selectedDriverData={selectedDriverData}
+                selectedDriverRaceData={selectedDriverRaceData}
+                year={year}
+                circuitId={circuitIdCanonical}
+                speedUnit={speedUnit}
+                onToggleUnit={handleUnitToggle}
+              />
             </div>
           )}
 
@@ -1466,6 +1407,109 @@ export function RacePage() {
             )}
           </div>
         </div>
+
+        {(selectedSession === "Race" || selectedSession === "Sprint") && (
+          <div className="w-full">
+            {showStartingGrid ? (
+              <StartingGrid
+                mode="grid"
+                layout="wide"
+                className="w-full transition-all"
+                raceResults={fullRaceResults}
+                startingGrid={startingGrid}
+                year={year}
+                driverCode={driverCode}
+                driverNumber={driverNumber}
+                driversDetails={driversDetails}
+                driversColor={driversColor}
+                driverTeamMap={driverTeamMap}
+                headerAction={
+                  <div className="race-segment-control !p-[0.3rem]">
+                    <button
+                      type="button"
+                      className={classNames("race-segment-control__btn !py-[0.6rem] !px-[1.2rem]", {
+                        "race-segment-control__btn--active": showStartingGrid,
+                      })}
+                      onClick={() => setShowStartingGrid(true)}
+                    >
+                      Starting Grid
+                    </button>
+                    <button
+                      type="button"
+                      className={classNames("race-segment-control__btn !py-[0.6rem] !px-[1.2rem]", {
+                        "race-segment-control__btn--active": !showStartingGrid,
+                      })}
+                      onClick={() => setShowStartingGrid(false)}
+                    >
+                      Race Results
+                    </button>
+                  </div>
+                }
+              />
+            ) : (
+              <>
+                <StartingGrid
+                  mode="results"
+                  layout="wide"
+                  className="hidden md:block w-full transition-all"
+                  raceResults={fullRaceResults}
+                  startingGrid={startingGrid}
+                  year={year}
+                  driverCode={driverCode}
+                  driverNumber={driverNumber}
+                  driversDetails={driversDetails}
+                  driversColor={driversColor}
+                  driverTeamMap={driverTeamMap}
+                  headerAction={
+                    <div className="race-segment-control !p-[0.3rem]">
+                      <button
+                        type="button"
+                        className={classNames("race-segment-control__btn !py-[0.6rem] !px-[1.2rem]", {
+                          "race-segment-control__btn--active": showStartingGrid,
+                        })}
+                        onClick={() => setShowStartingGrid(true)}
+                      >
+                        Starting Grid
+                      </button>
+                      <button
+                        type="button"
+                        className={classNames("race-segment-control__btn !py-[0.6rem] !px-[1.2rem]", {
+                          "race-segment-control__btn--active": !showStartingGrid,
+                        })}
+                        onClick={() => setShowStartingGrid(false)}
+                      >
+                        Race Results
+                      </button>
+                    </div>
+                  }
+                />
+                <div className="md:hidden race-glass-card w-full h-fit overflow-hidden p-2">
+                  <div className="race-segment-control mb-2">
+                    <button
+                      type="button"
+                      className={classNames("race-segment-control__btn", {
+                        "race-segment-control__btn--active": showStartingGrid,
+                      })}
+                      onClick={() => setShowStartingGrid(true)}
+                    >
+                      Starting Grid
+                    </button>
+                    <button
+                      type="button"
+                      className={classNames("race-segment-control__btn", {
+                        "race-segment-control__btn--active": !showStartingGrid,
+                      })}
+                      onClick={() => setShowStartingGrid(false)}
+                    >
+                      Race Results
+                    </button>
+                  </div>
+                  {driverButtons(false)}
+                </div>
+              </>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

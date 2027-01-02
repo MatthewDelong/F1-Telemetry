@@ -53,7 +53,6 @@ export const SelectedDriverStats = (props) => {
                     width={120}
                     height={120}
                 />
-                <ChampionBadge code={selectedDriverData?.acronym} year={year} size="lg" style={{ top: "0px", left: "0px", right: "auto" }} />
                 <img
                     alt=""
                     className="absolute -bottom-16 left-32"
@@ -67,6 +66,18 @@ export const SelectedDriverStats = (props) => {
                     width={150}
                 />
                 <div className="-ml-32 w-full">
+                    <ChampionBadge
+                        code={selectedDriverData?.acronym}
+                        year={year}
+                        size="lg"
+                        style={{
+                            position: "relative",
+                            top: "auto",
+                            left: "auto",
+                            right: "auto",
+                            marginBottom: "0.6rem",
+                        }}
+                    />
                     <h3 className="tracking-xs text-sm uppercase gradient-text-medium -mb-8">
                         {selectedDriverData?.first_name}
                     </h3>

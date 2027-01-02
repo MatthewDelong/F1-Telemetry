@@ -45,8 +45,9 @@
     gap: 1.2rem 2rem;
     padding: 1.2rem 1.8rem;
     border-radius: 1.6rem;
-    background: rgba(12, 13, 20, 0.82);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: linear-gradient(180deg, rgba(35, 8, 12, 0.88) 0%, rgba(12, 13, 20, 0.85) 100%);
+    border: 1px solid rgba(239, 68, 68, 0.22);
+    border-top: 2px solid rgba(225, 6, 0, 0.65);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
@@ -220,9 +221,9 @@
   &__grid {
     display: flex;
     gap: 1.6rem;
-    height: calc(100dvh - 17.5rem);
-    min-height: 48rem;
-    max-height: 76rem;
+    height: calc(100dvh - 15.5rem);
+    min-height: 52rem;
+    max-height: 84rem;
 
     @media (max-width: 639px) {
       flex-direction: column;
@@ -275,12 +276,13 @@
 
 /* ─── Glass Leaderboard Panel ─── */
 .race-leaderboard-glass {
-  background: rgba(12, 13, 20, 0.82);
+  background: linear-gradient(180deg, rgba(30, 8, 12, 0.82) 0%, rgba(10, 11, 16, 0.88) 100%);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-top: 2px solid rgba(225, 6, 0, 0.55);
   border-radius: 1.6rem;
-  padding: 1.2rem;
+  padding: 1rem;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
   display: flex;
   flex-direction: column;
@@ -365,12 +367,13 @@
 
 /* ─── Reusable Glass Card ─── */
 .race-glass-card {
-  background: rgba(12, 13, 20, 0.78);
+  background: linear-gradient(180deg, rgba(28, 8, 12, 0.72) 0%, rgba(10, 11, 16, 0.86) 100%);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.18);
+  border-top: 2px solid rgba(225, 6, 0, 0.45);
   border-radius: 1.6rem;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
 }
 
 /* ─── Segmented Control ─── */

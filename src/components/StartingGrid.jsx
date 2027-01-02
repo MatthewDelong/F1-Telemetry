@@ -14,9 +14,12 @@ export const StartingGrid = (props) => {
     className,
     driverTeamMap,
     mode = "grid",
+    layout = "vertical",
+    headerAction = null,
   } = props;
 
   const isResults = mode === "results";
+  const isWide = layout === "wide";
 
   const entries = isResults
     ? [...(raceResults || [])]
@@ -45,17 +48,26 @@ export const StartingGrid = (props) => {
         "race-glass-card py-20 px-16 h-fit",
       )}
     >
-      <div className="flex items-center justify-between pb-12 mb-20 border-b border-white/10">
-        <h3 className="font-display text-sm sm:text-base font-bold uppercase tracking-widest text-white/80">
-          {isResults ? "Race Results" : "Starting Grid"}
-        </h3>
-        {entries.length > 0 && (
-          <span className="text-xs uppercase tracking-wider text-white/40">
-            {entries.length} Cars
-          </span>
-        )}
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-12 mb-20 border-b border-white/10">
+        <div className="flex items-center gap-3">
+          <h3 className="font-display text-sm sm:text-base font-bold uppercase tracking-widest text-white/80">
+            {isResults ? "Race Results" : "Starting Grid"}
+          </h3>
+          {entries.length > 0 && (
+            <span className="text-xs uppercase tracking-wider text-white/40">
+              {entries.length} Cars
+            </span>
+          )}
+        </div>
+        {headerAction}
       </div>
-      <ul className="flex flex-col w-fit m-auto">
+      <ul
+        className={classNames(
+          isWide
+            ? "flex flex-col w-fit m-auto md:w-full md:grid md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 md:gap-4"
+            : "flex flex-col w-fit m-auto",
+        )}
+      >
         {entries.map((gridPosition, index) => {
             const currentDriverAcronym = driversDetails[gridPosition.driver_number] || gridPosition.driver_acronym || "";
             const isSelected = String(driverNumber) === String(gridPosition.driver_number);
@@ -130,11 +142,17 @@ export const StartingGrid = (props) => {
             return (
               <li
                 key={index}
-                className="text-center w-fit max-sm:even:-mt-[5rem] sm:even:-mt-[8rem] max-sm:even:ml-[6rem] sm:even:ml-[8rem] even:mb-12 relative group min-h-[100px] sm:min-h-[120px]"
+                className={classNames(
+                  "text-center relative group",
+                  isWide
+                    ? "w-fit max-md:even:-mt-[5rem] max-md:even:ml-[6rem] max-md:even:mb-12 max-md:min-h-[100px] md:w-full md:flex md:flex-col md:items-center md:justify-end md:py-3 md:px-2 md:rounded-xl md:bg-white/[0.02] md:border md:border-white/5"
+                    : "w-fit max-sm:even:-mt-[5rem] sm:even:-mt-[8rem] max-sm:even:ml-[6rem] sm:even:ml-[8rem] even:mb-12 min-h-[100px] sm:min-h-[120px]",
+                )}
               >
                 <div
                   className={classNames(
-                    "border-x-2 border-t-2 border-solid max-sm:w-40 sm:w-48 font-display h-32 ml-4 transition-colors",
+                    "border-x-2 border-t-2 border-solid font-display h-32 transition-colors",
+                    isWide ? "max-md:w-40 max-md:ml-4 md:w-20 md:h-12" : "max-sm:w-40 sm:w-48 ml-4",
                     isSelected ? "border-white" : "border-neutral-700",
                   )}
                   style={{
@@ -144,7 +162,10 @@ export const StartingGrid = (props) => {
 
                 <img
                   alt=""
-                  className="-mt-32 drop-shadow-[0_0_14px_rgba(0,0,0,0.75)]"
+                  className={classNames(
+                    "drop-shadow-[0_0_14px_rgba(0,0,0,0.75)]",
+                    isWide ? "max-md:-mt-32 md:-mt-10 md:w-[46px]" : "-mt-32",
+                  )}
                   src={
                     parseInt(year, 10) >= 2023
                       ? `/images/${parseInt(year, 10) === 2023 ? "2024" : year}/carTopView/${getCarTopView(currentDriverAcronym, gridPosition.driver_number)}.png`
@@ -161,11 +182,10 @@ export const StartingGrid = (props) => {
 
                 <div
                   className={classNames(
-                    "font-display leading-none text-14 sm:text-18",
-                    "absolute top-1/2 -translate-y-1/2",
-                    "flex flex-col",
-                    "group-odd:right-[90%] group-even:left-[90%]",
-                    "group-odd:items-end group-even:items-start",
+                    "font-display leading-none text-14 sm:text-18 flex",
+                    isWide
+                      ? "max-md:absolute max-md:top-1/2 max-md:-translate-y-1/2 max-md:flex-col max-md:group-odd:right-[90%] max-md:group-even:left-[90%] max-md:group-odd:items-end max-md:group-even:items-start md:mt-2 md:flex-row md:items-center md:gap-2 md:text-sm"
+                      : "absolute top-1/2 -translate-y-1/2 flex-col group-odd:right-[90%] group-even:left-[90%] group-odd:items-end group-even:items-start",
                   )}
                 >
                   <p className="text-neutral-500">
