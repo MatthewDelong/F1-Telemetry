@@ -13,17 +13,11 @@ import "./Footer.scss";
 const currentYear = getCurrentYear();
 
 export const Footer = ({ className }) => {
-  const location = useLocation().pathname;
-  const hideFooter = location.startsWith("/race/");
-
   return (
     <footer
       className={classNames(
         "site-footer text-white pb-10 w-full relative z-20 snap-start scroll-mt-[100px]",
         className,
-        {
-          hidden: hideFooter,
-        },
       )}
     >
       <div className="divider-glow-dark" />

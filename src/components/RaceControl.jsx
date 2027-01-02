@@ -84,7 +84,7 @@ const RaceControl = ({ messages, isLive = false }) => {
                 </span>
               </div>
               
-              <div className="flex items-center gap-12 sm:w-12 shrink-0 justify-center">
+              <div className="flex items-center gap-12 sm:w-12 shrink-0 justify-start sm:justify-center">
                 <FontAwesomeIcon 
                   icon={getIcon(msg.category)} 
                   className={classNames(
